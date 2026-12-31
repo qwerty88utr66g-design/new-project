@@ -1,0 +1,55 @@
+STUDYOS STUDENT PLANNER v1.2.1
+MASTER WORKLOAD + 2027 ROADMAP UPDATE
+
+ASOSIY DAVR:       23.12.2026 – 31.05.2027
+KALENDAR:          160 ketma-ket sana
+YILLIK ROADMAP:    01.01.2027 – 31.12.2027 (alohida)
+VAQT MINTAQASI:    Asia/Tashkent
+
+1. ZIP arxivni oddiy papkaga to‘liq chiqarib oling.
+2. Windows: run_studyos.bat faylini ikki marta bosing.
+   macOS/Linux: ./run_studyos.sh buyrug‘ini ishga tushiring.
+3. Terminalda ko‘rsatilgan localhost manzilini brauzerda oching.
+4. Ilovada mavjud 5 ta bo‘lim bor: Bugun, Kalendar, Rejalar,
+   Faoliyatlar va Natijalar.
+5. Rejalar bo‘limida uchta operatsion kun rejimi va alohida 2027
+   yillik rivojlanish roadmap'ini ko‘rasiz.
+6. Natijalar → Backup/Settings bo‘limida IndexedDB/PWA holatini
+   tekshiring va JSON zaxira nusxasini StudyOS papkasidan tashqarida saqlang.
+
+TARIXIY MA’LUMOTLAR:
+- 23–30 dekabr 2026 jadval bloklari saqlangan.
+- 31 dekabr 2026 — bloklari yo‘q, qulflangan to‘liq dam olish kuni.
+- Yangi workload qoidalari 1 yanvar 2027 dan boshlanadi.
+- 1 yanvar review ixtiyoriy; bajarmaslik progressni kamaytirmaydi.
+- 2027 yillik roadmap 160 kunlik operatsion kalendarni uzaytirmaydi.
+
+YAKUNIY YUKLAMA:
+- Qishki/maktabsiz standart kun: Python/IOAI 130 + ikkinchi ECA 45 min;
+  matematika 80 min (Dush/Chor/Juma) yoki 105 min (Sesh/Pay/Shan);
+  English 190 min va undan alohida Personal Writing 30 min.
+- Maktab kuni: Dush/Chor/Juma Python/IOAI 90 + ikkinchi ECA 30 min;
+  Sesh/Pay/Shan Python/IOAI 120 min; matematika 80 yoki 105 min;
+  English 180 min va undan alohida Personal Writing 30 min.
+- Yakshanba: Python 60, matematika 60, English review 60,
+  Personal Writing 30, haftalik review 20 min; ikkinchi ECA yo‘q.
+- Uy ishlari standart bloki 40 min.
+
+SHAXSIY BACKUP:
+- 31.12.2026 dagi shaxsiy JSON backup alohida berilgan va ushbu
+  ommaviy GitHub ZIP ichiga kiritilmagan.
+- Mavjud brauzer ma’lumotlarini saqlang; Reset tugmasini ishlatmang.
+- Yangi brauzer profili yoki boshqa qurilmaga o‘tayotganda Natijalar /
+  Backup/Settings ichidagi mavjud JSON Import funksiyasidan foydalaning.
+  Importdan so‘ng 22 ta tarixiy yozuv borligini tekshiring.
+
+MUHIM:
+index.html faylini file:// orqali ochmang. IndexedDB va Service Worker
+uchun localhost yoki HTTPS kerak. GitHub Pages uchun ZIP ichidagi barcha
+fayllarni repository rootiga chiqaring va rootdagi index.html ni ishga tushiring.
+
+QA:
+21/21 canonical unit tests, 23/23 Chromium integration checks va
+6/6 Service Worker simulation checks PASS (jami 50/50).
+Haqiqiy Chrome/Edge qurilmadagi install/offline PWA qabul sinovi hali
+foydalanuvchi qurilmasida bajarilishi kerak; LOCAL_PWA_CHECKLIST.md ga qarang.

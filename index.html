@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5f1">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="StudyOS">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<meta name="description" content="StudyOS — shaxsiy o‘quv rejalashtirish, vazifalar, tahlil va xavfsiz mahalliy ma’lumotlar boshqaruvi.">
+<title>StudyOS — Student Learning Planner v1.2.1</title>
+<style>
+:root{color-scheme:light;--ink:#121212;--paper:#F6F5F1;--surface:#fff;--line:#D9D8D2;--muted:#6D6C66;--signal:#F04B3D;--forest:#173E31;--cobalt:#2D50D7;--sand:#E9D9C8;--yellow:#F1D25C;--lavender:#D8C8F1;--charcoal:#111216;--success:#247A57;--warning:#A65B12;--danger:#B23A32;--info:#2D50D7;--font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--r1:2px;--r2:4px;--r3:8px;--r4:10px;--r5:16px;--shadow:0 8px 24px rgba(18,18,18,.06);--shadow2:0 18px 50px rgba(18,18,18,.14)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--font);font-feature-settings:"ss01" on}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(240,75,61,.55);outline-offset:3px}a{color:inherit;text-decoration:none}.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.tiny{font-size:11px}.small{font-size:13px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:750;color:var(--muted)}.display{font-size:clamp(34px,4vw,60px);line-height:.98;letter-spacing:-.065em;font-weight:760}.display-sm{font-size:clamp(27px,3vw,42px);line-height:1;letter-spacing:-.055em;font-weight:750}.section-title{font-size:22px;line-height:1.1;letter-spacing:-.04em;font-weight:740}.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.55)}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 14px;min-height:40px;border-radius:var(--r4);font-size:12px;font-weight:720;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s,background .18s,border-color .18s}.btn:hover{transform:translateY(-1px);border-color:#aaa}.btn-dark{background:var(--ink);color:white;border-color:var(--ink)}.btn-dark:hover{background:#303030}.btn-signal{background:var(--signal);color:white;border-color:var(--signal)}.btn-ghost{background:transparent}.btn-sm{padding:7px 10px;font-size:11px}.icon{width:18px;height:18px;display:inline-grid;place-items:center;font-size:16px;line-height:1}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:#fff;border-right:1px solid var(--line);padding:25px 17px 18px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 28px}.brand-mark{width:34px;height:34px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:850;letter-spacing:-.08em;border-radius:3px}.brand-name{font-size:17px;letter-spacing:-.055em;font-weight:820}.brand-sub{font:9px var(--mono);color:var(--muted);letter-spacing:.08em}.side-label{padding:0 10px;margin:12px 0 8px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#92918b;font-weight:800}.nav{display:grid;gap:4px}.nav-btn{border:0;background:transparent;color:#66655f;display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:5px;text-align:left;font-size:12px;font-weight:670;width:100%}.nav-btn:hover{background:#f5f4f0;color:var(--ink)}.nav-btn.active{background:#171717;color:#fff}.nav-symbol{font-size:16px;width:18px;text-align:center}.nav-count{margin-left:auto;font:10px var(--mono);opacity:.65}.sidebar-bottom{margin-top:auto}.sidebar-date{border-top:1px solid var(--line);padding:16px 8px 0;margin-top:16px}.side-date-big{font-size:23px;letter-spacing:-.05em;font-weight:780}.sidebar-note{font-size:10px;color:var(--muted);margin-top:5px}.side-profile{display:flex;align-items:center;gap:9px;padding:14px 8px 2px}.avatar{width:30px;height:30px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:11px;font-weight:800}.profile-name{font-size:11px;font-weight:730}.profile-sub{font-size:9px;color:var(--muted)}
+.main{margin-left:248px;min-height:100vh}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,58px);background:rgba(246,245,241,.9);position:sticky;top:0;z-index:15;backdrop-filter:blur(14px)}.crumb{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--muted)}.crumb strong{color:var(--ink)}.top-actions{display:flex;align-items:center;gap:9px}.top-date{font:11px var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:#fff}.offline-chip{font-size:10px;font-weight:750;color:var(--success);display:flex;align-items:center;gap:7px}.offline-chip .dot{width:6px;height:6px}.content{max-width:1500px;margin:0 auto;padding:38px clamp(22px,4vw,58px) 80px}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:26px}.page-index{font:11px var(--mono);color:var(--signal);letter-spacing:.08em;margin-bottom:10px}.page-desc{max-width:630px;color:var(--muted);font-size:13px;margin:12px 0 0}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.section-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:30px 0 14px}.section-row h2{margin:0;font-size:17px;letter-spacing:-.035em}.section-kicker{font:10px var(--mono);color:var(--muted)}.grid{display:grid;gap:14px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r3);box-shadow:var(--shadow)}.card-pad{padding:20px}.card-title{font-size:13px;font-weight:760;letter-spacing:-.02em}.card-sub{font-size:11px;color:var(--muted);margin-top:3px}.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);min-height:272px;background:var(--charcoal);color:#fff;border-radius:4px;overflow:hidden;position:relative}.hero-copy{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;min-height:272px;position:relative;z-index:1}.hero .eyebrow{color:rgba(255,255,255,.58)}.hero h1{font-size:clamp(38px,5.4vw,72px);line-height:.92;letter-spacing:-.075em;margin:17px 0 14px;max-width:650px}.hero-lead{max-width:470px;color:rgba(255,255,255,.68);font-size:13px;margin:0}.hero-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:27px}.hero .pill{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:white}.hero-art{position:relative;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--forest);overflow:hidden}.hero-art:before{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(255,255,255,.17);border-radius:50%;right:-65px;top:-100px}.hero-art:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(255,255,255,.17);border-radius:50%;left:-70px;bottom:-110px}.focus-card{width:min(100%,350px);background:#f7f5ef;color:var(--ink);padding:21px;border-radius:3px;z-index:1;box-shadow:0 20px 50px rgba(0,0,0,.2)}.focus-top{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);color:var(--muted)}.focus-card h3{font-size:24px;line-height:1.02;letter-spacing:-.055em;margin:25px 0 7px}.focus-time{font:12px var(--mono);color:var(--forest)}.focus-line{height:5px;background:#deddd6;margin:19px 0 0;overflow:hidden}.focus-line span{display:block;height:100%;width:0;background:var(--signal)}.metric{padding:17px 18px;min-height:105px}.metric-label{font-size:10px;color:var(--muted);font-weight:700}.metric-value{font-size:31px;letter-spacing:-.065em;font-weight:780;line-height:1.15;margin-top:8px}.metric-foot{font-size:10px;color:var(--muted);margin-top:3px}.schedule-layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(270px,.72fr);gap:14px;align-items:start}.timeline{padding:4px 19px 13px}.time-row{display:grid;grid-template-columns:74px 16px minmax(0,1fr) auto;gap:11px;align-items:start;padding:12px 0;border-bottom:1px solid #eeede8}.time-row:last-child{border-bottom:0}.time-label{font:10px var(--mono);color:var(--muted);padding-top:2px}.time-rail{display:flex;flex-direction:column;align-items:center;height:100%;min-height:28px}.time-dot{width:8px;height:8px;border-radius:50%;background:#b7b5ad;border:2px solid #fff;box-shadow:0 0 0 1px #c9c7bf;margin-top:4px}.time-row.study .time-dot{background:var(--signal);box-shadow:0 0 0 1px var(--signal)}.time-copy strong{font-size:11px;display:block;line-height:1.35}.time-copy small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.duration{font:10px var(--mono);color:var(--muted);white-space:nowrap}.task-list{padding:6px 18px 14px}.task-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #efeee9}.task-row:last-child{border-bottom:0}.check-btn{width:44px;height:44px;min-width:44px;min-height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;color:transparent;font-size:0;padding:0;position:relative}.check-btn:before{content:"";position:absolute;width:18px;height:18px;left:13px;top:13px;border:1.5px solid #aaa89f;border-radius:50%;background:#fff}.check-btn.done:before{background:var(--forest);border-color:var(--forest)}.check-btn.done:after{content:"✓";position:absolute;left:17px;top:12px;color:#fff;font-size:11px;font-weight:800}.check-btn.done{background:var(--forest);border-color:var(--forest)}.task-title{font-size:11px;font-weight:740;line-height:1.35}.task-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:5px;font-size:9px;color:var(--muted)}.task-tag{padding:2px 6px;background:#f0efea;border-radius:3px}.task-action{font-size:10px;border:0;background:transparent;color:var(--muted);padding:3px}.task-action:hover{color:var(--ink)}.task-row.is-done .task-title{text-decoration:line-through;color:#8c8a82}.empty-note{text-align:center;padding:28px 15px;color:var(--muted);font-size:11px}.focus-panel{background:var(--sand);border:0;padding:21px}.focus-panel .big-number{font:40px var(--mono);letter-spacing:-.08em}.focus-panel h3{font-size:19px;letter-spacing:-.04em;margin:9px 0 5px}.focus-panel p{font-size:11px;color:#61594f;margin:0}.progress-track{height:6px;background:rgba(18,18,18,.12);border-radius:99px;margin:16px 0 7px;overflow:hidden}.progress-fill{height:100%;background:var(--ink);width:0;border-radius:99px;transition:width .2s}.progress-caption{display:flex;justify-content:space-between;font-size:9px;color:#61594f}
+/* calendar */.calendar-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:15px;align-items:start}.calendar-card{padding:21px}.calendar-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.month-label{font-size:22px;font-weight:780;letter-spacing:-.05em}.month-nav{display:flex;gap:6px}.month-nav button{width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:#fff}.month-nav button:disabled{opacity:.3;cursor:not-allowed}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.day-name{text-align:center;font-size:9px;color:var(--muted);font-weight:750;padding:6px 0}.cal-cell{min-height:78px;border:1px solid #eeede8;background:#fff;border-radius:4px;padding:8px 7px;text-align:left;position:relative;color:var(--ink);min-width:0}.cal-cell:hover{border-color:#8c8a82}.cal-cell.outside{opacity:.34;background:#f7f6f2}.cal-cell.disabled{opacity:.3;cursor:default}.cal-cell.selected{border:2px solid var(--signal);padding:7px 6px;background:#fffaf8}.cal-cell .day-num{font:12px var(--mono);font-weight:700}.cal-cell .day-mode{display:block;font-size:8px;color:var(--muted);margin-top:11px;line-height:1.2}.cal-cell .cell-mark{position:absolute;right:7px;top:8px;width:6px;height:6px;border-radius:50%;background:#aaa}.cal-cell[data-mode="winter_standard"] .cell-mark{background:var(--forest)}.cal-cell[data-mode="school_day"] .cell-mark{background:var(--cobalt)}.cal-cell[data-mode="no_school_regular"] .cell-mark{background:#c69b62}.cal-cell[data-mode="sunday_light"] .cell-mark{background:var(--lavender)}.cal-cell[data-mode="holiday_unplanned"]{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}.cal-cell[data-mode="holiday_unplanned"] .day-mode{color:rgba(255,255,255,.62)}.cal-cell[data-mode="holiday_unplanned"] .cell-mark{background:var(--yellow)}.cal-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:17px}.legend-item{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:9px}.legend-dot{width:7px;height:7px;border-radius:50%}.day-detail{padding:20px;position:sticky;top:85px}.detail-date{font:34px var(--mono);letter-spacing:-.08em}.detail-weekday{font-size:11px;color:var(--muted)}.detail-title{font-size:18px;font-weight:760;letter-spacing:-.04em;margin:15px 0 5px}.detail-row{border-top:1px solid #efeee9;padding:12px 0;font-size:11px;display:flex;justify-content:space-between;gap:10px}.detail-row span:first-child{color:var(--muted)}
+/* plans */.plan-card{overflow:hidden}.plan-band{height:8px;background:var(--forest)}.plan-band.blue{background:var(--cobalt)}.plan-band.sand{background:#c8a989}.plan-body{padding:22px}.plan-index{font:42px var(--mono);letter-spacing:-.08em;color:#b6b4ac}.plan-title{font-size:20px;letter-spacing:-.05em;font-weight:780;margin:8px 0}.plan-period{font:10px var(--mono);color:var(--muted)}.plan-copy{font-size:11px;color:var(--muted);min-height:49px;margin:13px 0}.plan-stats{display:flex;gap:18px;border-top:1px solid #efeee9;padding-top:13px;margin-top:14px}.plan-stat strong{font:16px var(--mono);display:block}.plan-stat span{font-size:9px;color:var(--muted)}.schedule-table{width:100%;border-collapse:collapse;font-size:11px}.schedule-table th{text-align:left;padding:10px 12px;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line)}.schedule-table td{padding:10px 12px;border-bottom:1px solid #eeede8;vertical-align:top}.schedule-table td:first-child{font:10px var(--mono);white-space:nowrap;color:var(--muted)}.schedule-table tr:last-child td{border-bottom:0}
+/* ECA */.eca-card{overflow:hidden;min-height:230px}.eca-top{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 18px 0}.eca-num{font:38px var(--mono);letter-spacing:-.09em;line-height:1}.eca-color{width:28px;height:28px;border-radius:50%}.eca-content{padding:12px 18px 18px}.eca-content h3{font-size:18px;letter-spacing:-.05em;line-height:1.1;margin:5px 0 8px}.eca-content p{font-size:10px;color:var(--muted);min-height:40px;margin:0}.eca-meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eeede8;margin-top:16px;padding-top:12px;font-size:9px;color:var(--muted)}.eca-goal{font-size:10px;font-weight:730;color:var(--ink);margin-top:10px}.tag-line{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.tag{background:#f1f0eb;padding:4px 7px;border-radius:3px;font-size:9px;color:#55534d}
+/* analytics */.metric-large{padding:20px}.metric-large .metric-value{font-size:37px}.chart{height:190px;display:flex;align-items:flex-end;gap:9px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.bar-group{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:7px;min-width:0}.bar{width:min(100%,28px);height:2px;background:#d8d6ce;border-radius:3px 3px 0 0;min-height:2px;position:relative}.bar.has{background:var(--forest)}.bar-label{font:9px var(--mono);color:var(--muted)}.heatmap{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin-top:14px}.heat-cell{aspect-ratio:1;border-radius:2px;background:#eeede8;border:1px solid #e7e5de;position:relative}.heat-cell.level1{background:#c8d8cf;border-color:#c8d8cf}.heat-cell.level2{background:#8db5a0;border-color:#8db5a0}.heat-cell.level3{background:#4f8c6d;border-color:#4f8c6d}.heat-cell.level4{background:var(--forest);border-color:var(--forest)}.heat-cell.today{outline:2px solid var(--signal);outline-offset:1px}.heat-legend{display:flex;justify-content:flex-end;align-items:center;gap:5px;font-size:9px;color:var(--muted);margin-top:10px}.heat-legend span{width:10px;height:10px;border-radius:2px;background:#eeede8}.formula{background:#f3f2ed;padding:15px;border-radius:4px;font:12px var(--mono);line-height:1.8}.progress-line{height:5px;background:#eeede8;border-radius:99px;overflow:hidden;margin-top:7px}.progress-line i{display:block;height:100%;background:var(--forest);width:0}
+/* errors */.error-row{padding:15px 0;border-bottom:1px solid #eeede8}.error-row:last-child{border-bottom:0}.error-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.error-name{font-size:12px;font-weight:760}.error-detail{font-size:10px;color:var(--muted);margin-top:5px}.status-chip{font-size:9px;padding:4px 7px;border-radius:3px;background:#f3eadc;color:#795019;white-space:nowrap}.status-chip.resolved{background:#e5eee8;color:var(--success)}.status-chip.practicing{background:#e8ecfa;color:var(--cobalt)}.status-chip.retest{background:#f8e8e5;color:var(--danger)}
+/* settings */.setting-row{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:15px 0;border-bottom:1px solid #eeede8}.setting-row:last-child{border:0}.setting-name{font-size:12px;font-weight:730}.setting-desc{font-size:10px;color:var(--muted);margin-top:3px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:10px;font-weight:740;color:#53514a}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:4px;background:#fff;padding:10px 11px;font-size:12px;color:var(--ink)}.field textarea{min-height:70px;resize:vertical}.field input[type=range]{padding:0;accent-color:var(--signal)}
+/* modal and toast */.modal-backdrop{position:fixed;inset:0;background:rgba(18,18,18,.48);backdrop-filter:blur(4px);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(100%,520px);max-height:min(90vh,780px);overflow:auto;background:var(--paper);border-radius:var(--r5);box-shadow:var(--shadow2);padding:25px}.modal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}.modal h2{font-size:26px;letter-spacing:-.06em;line-height:1;margin:5px 0 8px}.modal-close{border:1px solid var(--line);background:#fff;border-radius:4px;width:44px;height:44px}.rating-group{display:grid;grid-template-columns:repeat(5,44px);gap:6px}.rating-btn{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:4px;font:11px var(--mono)}.rating-btn.selected{background:var(--ink);color:#fff;border-color:var(--ink)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;right:24px;bottom:24px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px;border-radius:5px;font-size:11px;box-shadow:var(--shadow2);opacity:0;transform:translateY(10px);pointer-events:none;transition:.22s}.toast.show{opacity:1;transform:translateY(0)}.mobile-nav{display:none}.hidden{display:none!important}.divider{height:1px;background:var(--line);margin:18px 0}.holiday-banner{background:#191919;color:#fff;padding:22px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:20px}.holiday-banner h3{font-size:24px;letter-spacing:-.05em;margin:5px 0}.holiday-banner p{font-size:11px;color:rgba(255,255,255,.65);margin:0}.holiday-symbol{font:58px var(--mono);color:var(--yellow);letter-spacing:-.1em}.notice{background:#fff6e8;border:1px solid #eed8b5;padding:12px 14px;border-radius:4px;font-size:10px;color:#775326}.demo-note{font-size:9px;color:var(--muted);font-style:italic}
+@media(max-width:1120px){.sidebar{width:220px}.main{margin-left:220px}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .75fr}.content{padding-left:26px;padding-right:26px}}
+@media(max-width:850px){.sidebar{display:none}.main{margin:0}.topbar{padding:0 20px;height:58px}.content{padding:26px 20px 100px}.mobile-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:7px 6px calc(7px + env(safe-area-inset-bottom));z-index:40;backdrop-filter:blur(14px)}.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:9px;display:grid;gap:3px;place-items:center;padding:4px 0;min-height:44px}.mobile-nav button.active{color:var(--ink);font-weight:800}.mobile-nav .nav-symbol{font-size:17px}.hero{grid-template-columns:1fr}.hero-copy{min-height:245px}.hero-art{min-height:200px}.focus-card{width:100%;max-width:440px}.schedule-layout,.calendar-layout{grid-template-columns:1fr}.day-detail{position:static}.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.page-head{align-items:flex-start;flex-direction:column}.head-actions{width:100%}.head-actions .btn{flex:1}}
+@media(max-width:560px){.btn{min-height:44px}.btn-sm{min-height:40px}.topbar{padding:0 14px}.content{padding:22px 14px 95px}.top-date{display:none}.crumb{font-size:10px}.offline-chip{font-size:9px}.display{font-size:42px}.hero-copy{padding:24px;min-height:230px}.hero h1{font-size:48px}.hero-art{min-height:185px;padding:15px}.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}.metric{min-height:88px}.metric-value{font-size:27px}.calendar-card{padding:12px}.calendar-grid{gap:3px}.cal-cell{min-height:57px;padding:6px 4px}.cal-cell.selected{padding:5px 3px}.cal-cell .day-mode{font-size:7px;margin-top:7px}.cal-cell .day-num{font-size:11px}.calendar-toolbar{align-items:flex-start}.month-label{font-size:18px}.calendar-layout .grid{gap:9px}.time-row{grid-template-columns:55px 12px minmax(0,1fr) auto;gap:7px}.time-label,.duration{font-size:9px}.timeline{padding:2px 12px 8px}.task-list{padding:4px 12px 10px}.card-pad{padding:15px}.heatmap{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.holiday-banner{align-items:flex-start}.holiday-symbol{font-size:38px}.plan-body{padding:17px}.schedule-table th,.schedule-table td{padding:8px 7px;font-size:10px}.modal{padding:20px}.top-actions .btn{padding:7px 8px}.page-desc{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
+<link rel="stylesheet" href="./stage9.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" aria-label="Asosiy navigatsiya">
+  <div class="brand"><div class="brand-mark">S.</div><div><div class="brand-name">StudyOS</div><div class="brand-sub">STUDENT LEARNING PLANNER</div></div></div>
+  <div class="side-label">Workspace</div>
+  <nav class="nav" id="sideNav" aria-label="Asosiy bo‘limlar">
+    <button class="nav-btn active" data-route="today"><span class="nav-symbol">◫</span> Bugun</button>
+    <button class="nav-btn" data-route="calendar"><span class="nav-symbol">▦</span> Kalendar <span class="nav-count">160</span></button>
+    <button class="nav-btn" data-route="plans"><span class="nav-symbol">☷</span> Rejalar <span class="nav-count">03</span></button>
+    <button class="nav-btn" data-route="activities"><span class="nav-symbol">◇</span> Faoliyatlar <span class="nav-count">06</span></button>
+    <button class="nav-btn" data-route="results"><span class="nav-symbol">⌁</span> Natijalar</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-date"><div class="eyebrow">Reja davri</div><div class="side-date-big num">160 <span style="font-size:11px;color:var(--muted);letter-spacing:0">KUN</span></div><div class="sidebar-note">23.12.2026 — 31.05.2027<br>Asia / Tashkent</div></div>
+    <div class="side-profile"><div class="avatar">S</div><div><div class="profile-name">Personal workspace</div><div class="profile-sub">Student workspace · v1.2.1</div></div></div>
+  </div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="crumb"><span>STUDYOS</span><span>/</span><strong id="crumbCurrent">Bugun</strong></div>
+    <div class="top-actions"><span class="offline-chip"><i class="dot"></i> StudyOS · v1.2.1</span><span class="top-date" id="topDate">23.12.2026 · CHORSHANBA</span><button class="btn btn-sm" id="quickAddBtn">＋ Vazifa</button></div>
+  </header>
+  <div class="content" id="viewRoot" aria-live="polite"></div>
+</main>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobil navigatsiya">
+  <button class="active" data-route="today"><span class="nav-symbol">◫</span>Bugun</button>
+  <button data-route="calendar"><span class="nav-symbol">▦</span>Kalendar</button>
+  <button data-route="plans"><span class="nav-symbol">☷</span>Rejalar</button>
+  <button data-route="activities"><span class="nav-symbol">◇</span>Faoliyatlar</button>
+  <button data-route="results"><span class="nav-symbol">⌁</span>Natijalar</button>
+</nav>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalContent"></section></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+// Capture legacy local data before Stage 5 performs its boot-time compatibility save.
+window.__STUDYOS_PREBOOT_STORAGE = {};
+try {
+  for (const key of ['studyos_core_app_v2', 'studyos_stage3_prototype_v1']) {
+    window.__STUDYOS_PREBOOT_STORAGE[key] = localStorage.getItem(key);
+  }
+} catch (error) { window.__STUDYOS_PREBOOT_STORAGE_ERROR = String(error); }
+</script>
+<script src="./schedule-source.js"></script>
+<script>
+const DATA = window.STUDYOS_DATA;
+/* Canonical schedule source SHA-256: feb3f83f8129e54fb308ec963e7024f8466bd9d2ff0d8c42ceb08c00883a738c */
+const _LEGACY_DATA_REMOVED = true;
+/* previous embedded calendar is replaced by schedule-source.js */
+// CANONICAL_DATA_INJECTION_COMPLETE
+const __CANONICAL_CONTINUATION = true;
+/* DATA is assigned once from the canonical SSOT. */
+// End canonical data injection
+const CAL = DATA.calendar;
+const REQ = DATA.requirements;
+const TEMPLATES = REQ.schedule_templates;
+const SINGLE_SOURCE = DATA.canonical;
+const STORAGE_KEY = 'studyos_stage3_prototype_v1';
+const WEEKDAYS=['Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba','Yakshanba'];
+const MONTHS=['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+const ECA=[
+ {id:'pwa',n:'01',name:'Independent Data-Driven Product Development',short:'Independent PWA',color:'var(--forest)',bg:'#e4ece6',desc:'Aniq foydalanuvchi muammosini hal qiladigan kichik, ishlaydigan mahsulot; avval MVP, keyin bitta real pilot guruh va feedback.',goal:'Bitta barqaror MVP va isbotlanadigan real foydalanish',skills:['Python backend','SQL / ETL','API','Testing & deployment'],next:'Muammo, foydalanuvchi va MVP chegarasini aniqlash'},
+ {id:'ioai',n:'02',name:'Python / IOAI Preparation',short:'Python + IOAI',color:'var(--cobalt)',bg:'#e7ebfb',desc:'Python fundamenti, algoritmik fikrlash va matematika orqali 2028-yilgi AI olimpiadasiga bosqichma-bosqich tayyorgarlik.',goal:'IOAI 2028 uchun diagnostika bilan tekshiriladigan tayyorgarlik',skills:['Python','Algorithms','Probability / Statistics','ML foundations'],next:'Python fundamentals va mustaqil problem solving'},
+ {id:'data',n:'03',name:'Open-Data Analysis & Data Journalism',short:'Open-Data Analysis',color:'#b88b65',bg:'#f1e7dc',desc:'O‘zbekiston va mahalliy hududlarga oid ochiq ma’lumotlarni tekshirish, tozalash, tahlil qilish va tushunarli tarzda izohlash.',goal:'2–3 chuqur, qayta ishlab bo‘ladigan tahlil',skills:['Data cleaning','SQL','Visualization','Research writing'],next:'Ishonchli dataset va aniq research question tanlash'},
+ {id:'club',n:'04',name:'IT/AI Community Club',short:'Community Club',color:'#8b72bb',bg:'#eee8f7',desc:'Qishloq va tuman o‘quvchilariga bepul IT, Python va AI ta’limi; kichik pilotdan boshlab sifatli mentorlikni rivojlantirish.',goal:'Avval 5–10 o‘quvchilik barqaror pilot; 30–50 uzoq muddatli maqsad',skills:['Teaching','Leadership','Python basics','Sustainability'],next:'Pilot guruh va sodda, amaliy dars dasturini tayyorlash'}
+];
+let state=loadState();
+let route='today';
+function initialSelectedDate(){const source=SINGLE_SOURCE.date_range||{start:'2026-12-23',end:'2027-05-31'};let today=window.__STUDYOS_TEST_TODAY__||'';if(!today){const parts=new Intl.DateTimeFormat('en',{timeZone:SINGLE_SOURCE.timezone||'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));today=`${values.year}-${values.month}-${values.day}`}if(today<source.start)return source.start;if(today>source.end)return source.end;return today}
+let selectedDate=initialSelectedDate();
+let monthCursor=selectedDate.slice(0,7)+'-01';
+let modalReturnFocus=null;
+let focusTimer={remaining:1500,running:false,interval:null};
+function loadState(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');return {schema:1,records:v.records||{},customTasks:v.customTasks||[],errors:v.errors||[],reviews:v.reviews||{},focusSessions:v.focusSessions||[],settings:v.settings||{}}}catch(e){return {schema:1,records:{},customTasks:[],errors:[],reviews:{},focusSessions:[],settings:{}}}}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){toast('Brauzer xotirasiga yozib bo‘lmadi. JSON backup oling.')}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateObj(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
+function isoDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fmtDate(s,withYear=true){const d=dateObj(s);return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${withYear?d.getFullYear():''}`.replace(/\.$/,'')}
+function weekday(s){return WEEKDAYS[(dateObj(s).getDay()+6)%7]}
+function calRow(s){return CAL.find(x=>x.date===s)}
+function modeInfo(s){const r=calRow(s);if(!r)return {mode:'outside',label:'Davrdan tashqarida',phase:'',note:''};let mode=r.schedule_template;let label=r.day_type; if(mode==='winter_light'){mode='sunday_light';label=r.day_type} return {mode,label,phase:r.phase,note:r.calendar_flags||r.public_holiday_event||''}}
+function scheduleFor(s){const m=modeInfo(s).mode;if(m==='holiday_unplanned')return [];if(m==='winter_standard')return TEMPLATES.winter_standard;if(m==='school_day')return TEMPLATES.school_day;if(m==='no_school_regular')return TEMPLATES.no_school_regular;if(m==='sunday_light')return TEMPLATES.sunday_light;return []}
+function blockDuration(start,end){const [sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);let n=eh*60+em-(sh*60+sm);if(n<0)n+=1440;return n}
+function durationLabel(m){if(m<60)return `${m} daq`;const h=Math.floor(m/60),r=m%60;return r?`${h} soat ${r} daq`:`${h} soat`}
+function taskCategory(title){const t=title.toLowerCase();if(t.includes('python')||t.includes('ioai')||t.includes('eca')||t.includes('pwa')||t.includes('open-data')||t.includes('club'))return 'ECA';if(t.includes('matematika'))return 'Matematika';if(t.includes('writing'))return 'Writing';if(t.includes('ingliz')||t.includes('english'))return 'English';if(t.includes('review'))return 'Review';return 'Boshqa'}
+function addMinutes(hhmm,minutes){let [h,m]=hhmm.split(':').map(Number);let total=h*60+m+minutes;return `${String(Math.floor(total/60)%24).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`}
+function expandedSchedule(s){const row=calRow(s);if(row&&Array.isArray(row.blocks))return row.blocks.map(b=>[b.start,b.end,b.title]);const base=scheduleFor(s);return base.map(b=>[b[0],b[1],b[2]])}
+function plannedTasks(s){if(modeInfo(s).mode==='holiday_unplanned')return [];const row=calRow(s),out=[];if(row&&Array.isArray(row.blocks)){row.blocks.forEach(b=>{if(!b.trackable)return;const cat=taskCategory(b.title);const allowed=s<'2027-01-01'?['ECA','Matematika','English','Review']:['ECA','Matematika','English','Writing','Review'];if(allowed.includes(cat)){out.push({id:`${s}|${b.start}|${b.title}`,date:s,start:b.start,end:b.end,title:b.title,category:cat,minutes:Number(b.minutes)||blockDuration(b.start,b.end),custom:false})}})}else{expandedSchedule(s).forEach(b=>{const [start,end,title]=b;const cat=taskCategory(title);if(['ECA','Matematika','English','Review'].includes(cat))out.push({id:`${s}|${start}|${title}`,date:s,start,end,title,category:cat,minutes:blockDuration(start,end),custom:false})})}state.customTasks.filter(t=>t.date===s).forEach(t=>out.push({...t,custom:true}));return out}
+function recordFor(id){return state.records[id]||null}
+function completionStats(s){const tasks=plannedTasks(s);let done=tasks.filter(t=>recordFor(t.id)?.status==='completed').length;return {total:tasks.length,done,pct:tasks.length?Math.round(done/tasks.length*100):0}}
+function modeLabel(s){const m=modeInfo(s);if(m.mode==='winter_standard')return 'Qishki maxsus reja';if(m.mode==='school_day')return 'Maktab bor kun';if(m.mode==='no_school_regular')return 'Maktab yo‘q kun';if(m.mode==='sunday_light')return 'Yengil yakshanba';if(m.mode==='holiday_unplanned')return 'Bayram / rejasiz dam';return m.label}
+function shortMode(s){const m=modeInfo(s).mode;return ({winter_standard:'Qishki kun',school_day:'Maktab kuni',no_school_regular:'Maktabsiz',sunday_light:'Yengil',holiday_unplanned:'Bayram'})[m]||'—'}
+function updateHeader(){document.getElementById('crumbCurrent').textContent=({today:'Bugun',calendar:'Kalendar',plans:'Rejalar',eca:'ECA Studio',analytics:'Analitika',errors:'Error Log',settings:'Sozlamalar',more:'Bo‘limlar'})[route]||'Bugun';document.getElementById('topDate').textContent=`${fmtDate(selectedDate)} · ${weekday(selectedDate).toUpperCase()}`;document.querySelectorAll('[data-route]').forEach(b=>b.classList.toggle('active',b.dataset.route===route));}
+function pageHead(index,title,desc,actions=''){return `<div class="page-head"><div><div class="page-index">${index} / STUDYOS</div><h1 class="display-sm">${title}</h1><p class="page-desc">${desc}</p></div><div class="head-actions">${actions}</div></div>`}
+function modePill(s){const m=modeInfo(s).mode;const c=({winter_standard:'var(--forest)',school_day:'var(--cobalt)',no_school_regular:'#b88b65',sunday_light:'#8b72bb',holiday_unplanned:'var(--yellow)'})[m]||'#888';return `<span class="pill"><i class="dot" style="color:${c}"></i>${esc(modeLabel(s))}</span>`}
+function renderToday(){const s=selectedDate,m=modeInfo(s),tasks=plannedTasks(s),stats=completionStats(s),schedule=expandedSchedule(s),isHoliday=m.mode==='holiday_unplanned';if(isHoliday){return `${pageHead('01','Bugun — dam olish ham rejaning bir qismi','Bu sana maxsus rejasiz bayram kuni sifatida belgilangan. Majburiy vazifalar yo‘q; bajarilmagan hisoblanmaydi.','<button class="btn" data-action="go-calendar">Kalendarni ochish ↗</button>')}<section class="holiday-banner"><div><div class="eyebrow" style="color:#ddd">31 DEKABR · MAXSUS ISTISNO</div><h3>Yangi yil arafasi. Rejasiz kun.</h3><p>Python, matematika, English va ECA topshiriqlari belgilanmagan. Tracking va streak uchun jarima yo‘q.</p></div><div class="holiday-symbol">31</div></section><div class="grid grid-3" style="margin-top:14px"><div class="card metric"><div class="metric-label">Rejalashtirilgan vazifalar</div><div class="metric-value num">00</div><div class="metric-foot">Majburiy vazifa yo‘q</div></div><div class="card metric"><div class="metric-label">Rejalashtirilgan o‘qish</div><div class="metric-value num">00:00</div><div class="metric-foot">Dam olish kuni</div></div><div class="card metric"><div class="metric-label">Streak ta’siri</div><div class="metric-value">Yo‘q</div><div class="metric-foot">Jarima qo‘llanmaydi</div></div></div><div class="card card-pad" style="margin-top:14px"><div class="eyebrow">KUNLIK ESLATMA</div><h2 class="section-title" style="margin:8px 0">Bugun dam ol. Ertaga yangi bosqich.</h2><p class="small muted">Bu shaxsiy reja istisnosi; rasmiy davlat bayrami sifatida belgilangan sana emas. Boshqa kalendar sanalari o‘zgartirilmagan.</p></div>`}
+const focus=tasks.find(t=>t.category==='ECA')||tasks.find(t=>t.category==='Matematika')||tasks[0];const totalMinutes=tasks.reduce((a,t)=>a+t.minutes,0);const doneMinutes=tasks.filter(t=>recordFor(t.id)?.status==='completed').reduce((a,t)=>a+t.minutes,0);
+return `${pageHead('01','Bir kun. Aniq maqsad.','Bugungi jadval, asosiy fokus va bajarilishi kerak bo‘lgan vazifalar bitta joyda.','<button class="btn" data-action="go-calendar">Kalendar ↗</button><button class="btn btn-dark" data-action="add-task">＋ Vazifa qo‘shish</button>')}
+<section class="hero"><div class="hero-copy"><div><div class="eyebrow">${fmtDate(s)} · ${weekday(s)} · REJA BOSHLANISHI</div><h1>Bugun<br>nimaga e’tibor<br>beramiz?</h1><p class="hero-lead">Python va IOAI — asosiy texnik fokus. Matematika va English esa barqaror poydevor.</p></div><div class="hero-meta">${modePill(s)}<span class="pill">${stats.done}/${stats.total} vazifa bajarildi</span></div></div><div class="hero-art"><div class="focus-card"><div class="focus-top"><span>ASOSIY FOKUS</span><span>01 / 04</span></div><h3>${esc(focus?.title||'Bugungi vazifalar')}</h3><div class="focus-time">${focus?`${focus.start} — ${focus.end} · ${durationLabel(focus.minutes)}`:'Dam olish / moslashuv'}</div><div class="focus-line"><span style="width:${stats.pct}%"></span></div><div class="focus-top" style="margin-top:9px"><span>DAILY COMPLETION</span><b>${stats.pct}%</b></div></div></div></section>
+<div class="grid grid-4" style="margin-top:14px"><div class="card metric"><div class="metric-label">Bugungi o‘quv bloklari</div><div class="metric-value num">${tasks.length.toString().padStart(2,'0')}</div><div class="metric-foot">Rejadagi vazifalar</div></div><div class="card metric"><div class="metric-label">Rejalashtirilgan vaqt</div><div class="metric-value num">${durationLabel(totalMinutes)}</div><div class="metric-foot">Faqat kuzatiladigan bloklar</div></div><div class="card metric"><div class="metric-label">Bajarilgan vaqt</div><div class="metric-value num">${durationLabel(doneMinutes)}</div><div class="metric-foot">Saqlangan natijalar</div></div><div class="card metric"><div class="metric-label">Bajarilish</div><div class="metric-value num">${stats.pct}%</div><div class="metric-foot">${stats.done} / ${stats.total} vazifa</div></div></div>
+<div class="section-row"><h2>Kunlik boshqaruv</h2><span class="section-kicker">SCHEDULE / TASKS</span></div>
+<div class="schedule-layout"><section class="card"><div class="card-pad" style="padding-bottom:8px"><div class="card-title">Kun tartibi</div><div class="card-sub">Vaqt bloklari · ${esc(modeLabel(s))}</div></div><div class="timeline">${schedule.map((b,i)=>{let [a,z,t]=b;let dur=blockDuration(a,z),study=['ECA','Matematika','English','Review'].includes(taskCategory(t));return `<div class="time-row ${study?'study':''}"><div class="time-label">${a}<br>${z}</div><div class="time-rail"><i class="time-dot"></i></div><div class="time-copy"><strong>${esc(t)}</strong><small>${esc(taskCategory(t))}</small></div><div class="duration">${durationLabel(dur)}</div></div>`}).join('')}</div></section>
+<section class="card"><div class="card-pad" style="padding-bottom:8px"><div class="card-title">Bugungi vazifalar</div><div class="card-sub">Bajarganingdan keyin sifat va foydalilikni bahola.</div></div><div class="task-list">${tasks.map(t=>{const r=recordFor(t.id),done=r?.status==='completed';return `<div class="task-row ${done?'is-done':''}"><button class="check-btn ${done?'done':''}" data-action="complete-task" data-id="${esc(t.id)}" aria-label="${done?'Bajarilgan':'Bajarildi deb belgilash'}">${done?'✓':''}</button><div><div class="task-title">${esc(t.title)}</div><div class="task-meta"><span class="task-tag">${esc(t.category)}</span><span>${t.start}–${t.end}</span>${done?`<span>· ${r.quality}/10 sifat</span>`:''}</div></div><button class="task-action" data-action="score-task" data-id="${esc(t.id)}">${done?'Bahoni ko‘r':'Baholash'}</button></div>`}).join('')||'<div class="empty-note">Bugun uchun rejalashtirilgan o‘quv vazifasi yo‘q.</div>'}</div></section></div>
+<div class="section-row"><h2>Fokus taymeri</h2><span class="section-kicker">POMODORO / 25:00</span></div><section class="card card-pad" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><div class="eyebrow">FOCUS SESSION</div><div class="display-sm num" id="timerDisplay" style="margin-top:7px">${timerText()}</div><div class="card-sub">25 daqiqa fokus · 5 daqiqa tanaffus — namunaviy interval.</div></div><div style="display:flex;gap:8px"><button class="btn btn-dark" id="timerToggle">Boshlash</button><button class="btn" id="timerReset">Qayta boshlash</button></div></section>`}
+function renderCalendar(){const [yy,mm]=monthCursor.split('-').map(Number),first=new Date(yy,mm-1,1,12),offset=(first.getDay()+6)%7,days=new Date(yy,mm,0).getDate(),rows=[];for(let i=0;i<offset;i++)rows.push(null);for(let d=1;d<=days;d++)rows.push(`${yy}-${String(mm).padStart(2,'0')}-${String(d).padStart(2,'0')}`);while(rows.length%7)rows.push(null);const min='2026-12',max='2027-05';const prevD=new Date(yy,mm-2,1,12),nextD=new Date(yy,mm,1,12);const prev=`${prevD.getFullYear()}-${String(prevD.getMonth()+1).padStart(2,'0')}`,next=`${nextD.getFullYear()}-${String(nextD.getMonth()+1).padStart(2,'0')}`;const canPrev=prev>=min,canNext=next<=max;const sel=calRow(selectedDate),det=modeInfo(selectedDate),selectedTasks=plannedTasks(selectedDate);return `${pageHead('02','160 kunlik kalendar','Har bir sana o‘z rejimiga ega. Sana tanla — o‘sha kunning jadvali va vazifalari ko‘rinadi.','<button class="btn" data-action="select-start">23-dekabrga qaytish</button>')}<div class="calendar-layout"><section class="card calendar-card"><div class="calendar-toolbar"><div><div class="eyebrow">MONTH VIEW · ${String(yy)}</div><div class="month-label">${MONTHS[mm-1]} ${yy}</div></div><div class="month-nav"><button data-action="month-prev" ${canPrev?'':'disabled'} aria-label="Oldingi oy">←</button><button data-action="month-next" ${canNext?'':'disabled'} aria-label="Keyingi oy">→</button></div></div><div class="calendar-grid">${['Du','Se','Cho','Pa','Ju','Sha','Ya'].map(x=>`<div class="day-name">${x}</div>`).join('')}${rows.map(s=>{if(!s)return '<div></div>';const row=calRow(s),m=modeInfo(s),inside=!!row,selected=s===selectedDate;return `<button class="cal-cell ${inside?'':'disabled'} ${selected?'selected':''}" data-action="select-date" data-date="${s}" data-mode="${m.mode}" ${inside?'':'disabled'} aria-label="${fmtDate(s)} ${weekday(s)} ${modeLabel(s)}"><span class="day-num">${Number(s.slice(-2))}</span><i class="cell-mark"></i><span class="day-mode">${esc(shortMode(s))}</span></button>`}).join('')}</div><div class="cal-legend"><span class="legend-item"><i class="legend-dot" style="background:var(--forest)"></i>Qishki</span><span class="legend-item"><i class="legend-dot" style="background:var(--cobalt)"></i>Maktab</span><span class="legend-item"><i class="legend-dot" style="background:#c69b62"></i>Maktabsiz</span><span class="legend-item"><i class="legend-dot" style="background:var(--lavender)"></i>Yengil</span><span class="legend-item"><i class="legend-dot" style="background:var(--charcoal)"></i>31-dekabr istisno</span></div></section>
+<aside class="card day-detail"><div class="eyebrow">SELECTED DATE</div><div class="detail-date">${fmtDate(selectedDate,false)}</div><div class="detail-weekday">${weekday(selectedDate)} · ${selectedDate.slice(0,4)}</div><div style="margin-top:12px">${modePill(selectedDate)}</div><h3 class="detail-title">${esc(det.label||'')}</h3><div class="detail-row"><span>Davr</span><b>${esc(det.phase||'')}</b></div><div class="detail-row"><span>Vazifalar</span><b>${det.mode==='holiday_unplanned'?'00':String(selectedTasks.length).padStart(2,'0')}</b></div><div class="detail-row"><span>Reja holati</span><b>${det.mode==='holiday_unplanned'?'Dam olish':'Reja mavjud'}</b></div><div class="detail-row"><span>Izoh</span><b style="max-width:150px;text-align:right">${esc(det.note||'—')}</b></div><button class="btn btn-dark" style="width:100%;margin-top:15px" data-action="open-selected-day">Shu kunni ochish ↗</button></aside></div><div class="notice" style="margin-top:14px">31-dekabr yagona shaxsiy rejasiz bayram istisnosi. U completion foizi va streak hisobidan chiqariladi. 1-yanvar Stage 2 kalendaridagi yengil qishki kun sifatida saqlangan.</div>`}
+function renderPlans(){
+ const plans=REQ.plans||[];
+ const cards=[
+  {id:'winter_special',n:'01',title:'Qishki maxsus reja',period:'23.12.2026 — 17.01.2027',count:'26 kun',desc:'23–30 dekabr tarixiy jadvali o‘zgarmaydi; 31 dekabr to‘liq dam. 1 yanvar ixtiyoriy yengil review; 2–17 yanvar yangilangan qishki yuklama.',band:'',focus:'Python / IOAI',time:'ECA 175 min'},
+  {id:'school_day',n:'02',title:'Maktab bor kunlari',period:'18.01.2027 — 25.05.2027',count:'Dushanba–shanba',desc:'Maktab, ertalabki ECA rotatsiyasi, 80/105 daqiqalik matematika va English 180 daqiqa. Personal Writing alohida.',band:'blue',focus:'Maktab + ECA',time:'ECA 120 min'},
+  {id:'no_school',n:'03',title:'Maktab yo‘q standart kunlari',period:'Ta’til / tasdiqlangan maktab dami / 26–31 may',count:'Moslashuvchan',desc:'Python 130 min, ikkinchi ECA 45 min, matematika 80/105 min va English 190 min. Yakshanba alohida yengil.',band:'sand',focus:'Python / IOAI',time:'ECA 175 min'}
+ ];
+ const schedule=expandedSchedule(selectedDate);
+ const annual=REQ.annual_roadmap||{tracks:[],eca:[]};
+ const monthName=m=>m;
+ const trackHtml=(track)=>`<details class="card" style="padding:16px;margin:10px 0"><summary style="cursor:pointer;font-weight:760">${esc(track.title)}</summary><div class="grid grid-2" style="margin-top:14px">${(track.months||[]).map(m=>`<div style="border-top:1px solid var(--line);padding:10px 0"><div class="eyebrow">${esc(monthName(m.month))} 2027</div><div style="font-size:12px;font-weight:700;margin:5px 0">${esc(m.focus)}</div><div class="small muted"><b>Milestone:</b> ${esc(m.milestone)}</div></div>`).join('')}</div></details>`;
+ const ecaHtml=(track)=>`<article class="card card-pad" style="margin:10px 0"><div class="eyebrow">FOUR EXISTING ECA / ${esc(track.id.toUpperCase())}</div><h3 style="font-size:15px;margin:6px 0 12px">${esc(track.title)}</h3><div class="grid grid-2">${(track.phases||[]).map(p=>`<div style="border-top:1px solid var(--line);padding:10px 0"><div class="eyebrow">${esc(p.period)}</div><div class="small" style="margin-top:5px">${esc(p.focus)}</div></div>`).join('')}</div></article>`;
+ return `${pageHead('03','Rejalar va 2027 roadmap','Uchta operational rejim 160 kunlik kalendarga xizmat qiladi. 2027-yil iyun–dekabr rivojlanish yo‘l xaritasi alohida qoladi.','<button class="btn" data-action="go-calendar">Kalendarni ko‘r ↗</button>')}
+ <div class="grid grid-3">${cards.map(c=>`<article class="card plan-card"><div class="plan-band ${c.band}"></div><div class="plan-body"><div class="plan-index">${c.n}</div><div class="eyebrow">${c.id==='winter_special'?'WINTER MODE':c.id==='school_day'?'SCHOOL MODE':'NO-SCHOOL MODE'}</div><h2 class="plan-title">${c.title}</h2><div class="plan-period">${c.period}</div><p class="plan-copy">${c.desc}</p><div class="plan-stats"><div class="plan-stat"><strong>${c.count}</strong><span>Davomiylik</span></div><div class="plan-stat"><strong>${c.time}</strong><span>Kunlik ECA</span></div></div><div class="tag-line"><span class="tag">${c.focus}</span><span class="tag">Uyqu 8–8 soat 20 min; Sunday 8 soat</span></div></div></article>`).join('')}</div>
+ <div class="section-row"><h2>Tanlangan kun jadvali</h2><span class="section-kicker">${fmtDate(selectedDate)} · ${esc(modeLabel(selectedDate))}</span></div><section class="card"><div class="card-pad" style="padding-bottom:5px"><div class="card-title">${esc(modeLabel(selectedDate))}</div><div class="card-sub">Har bir sana uchun date-expanded canonical bloklar ko‘rsatiladi. 23–30 dekabr tarixiy bloklar saqlangan.</div></div><div style="overflow-x:auto"><table class="schedule-table"><thead><tr><th>Vaqt</th><th>Mashg‘ulot</th><th>Davomiylik</th></tr></thead><tbody>${schedule.map(b=>`<tr><td>${b[0]}–${b[1]}</td><td>${esc(b[2])}</td><td>${durationLabel(blockDuration(b[0],b[1]))}</td></tr>`).join('')||'<tr><td colspan="3">Bu sana rejasiz dam olish kuni.</td></tr>'}</tbody></table></div></section>
+ <div class="section-row"><h2>2027-yil yillik rivojlanish roadmap'i</h2><span class="section-kicker">01 JAN — 31 DEC 2027 · SEPARATE FROM 160-DAY CALENDAR</span></div><div class="notice">Operational calendar 31.05.2027 da tugaydi. 01.06–31.12 rivojlanish milestone'lari shu Rejalar bo‘limida alohida ko‘rsatiladi; yangi kalendar sanalari yoki majburiy kunlik vazifalar yaratilmaydi. Har bir milestone diagnostika va mavjud kurs/syllabus nashriga qarab tekshiriladi.</div>
+ <div class="section-row"><h2>Akademik yo‘nalishlar</h2><span class="section-kicker">MONTHLY MILESTONES</span></div>${(annual.tracks||[]).map(trackHtml).join('')}
+ <div class="section-row"><h2>To‘rtta ECA — yillik rivojlanish</h2><span class="section-kicker">FOUR TRACKS · NO NEW ECA</span></div>${(annual.eca||[]).map(ecaHtml).join('')}
+ <div class="notice" style="margin-top:14px">Python: CS50P rasmiy kursi; AI 50 faqat chiqarilgan materiallar; IOAI 2028 syllabus e’lon qilingach moslashtiriladi. IELTS 7.0–7.5 maqsad, kafolat emas; SAT bosqichi IELTS tayyorgarligi/imtihoni natijasiga bog‘liq.</div>`
+}
+function renderEca(){return `${pageHead('04','ECA Studio','To‘rtta faoliyat — to‘rtta alohida natija yo‘li. Har birida keyingi qadam, kerakli ko‘nikmalar va real ta’sir mezonlari bor.','<button class="btn btn-dark" data-action="add-task">＋ ECA vazifasi</button>')}<div class="grid grid-2">${ECA.map(x=>`<article class="card eca-card"><div class="eca-top"><div><div class="eyebrow">EXTRACURRICULAR / ${x.n}</div><div class="eca-num">${x.n}</div></div><div class="eca-color" style="background:${x.bg};border:1px solid ${x.color}22"></div></div><div class="eca-content"><h3>${x.name}</h3><p>${x.desc}</p><div class="eca-goal">Maqsad: ${x.goal}</div><div class="tag-line">${x.skills.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="eca-meta"><span>NAVBATDAGI QADAM</span><button class="task-action" data-action="eca-next" data-id="${x.id}">Tafsilot ↗</button></div><div class="small" style="margin-top:7px;font-weight:650">${x.next}</div></div></article>`).join('')}</div><div class="section-row"><h2>Faoliyatlar bo‘yicha ishlash tamoyili</h2><span class="section-kicker">QUALITY OVER QUANTITY</span></div><div class="grid grid-3"><div class="card card-pad"><div class="eyebrow">01 / PRIORITY</div><h3 class="section-title" style="margin:10px 0">Python + IOAI</h3><p class="small muted">Ertalabki asosiy texnik blok. Python fundamenti, algoritmik fikrlash va keyinchalik ML.</p></div><div class="card card-pad"><div class="eyebrow">02 / EVIDENCE</div><h3 class="section-title" style="margin:10px 0">Real natija</h3><p class="small muted">PWA foydalanuvchilari, qayta ishlatiladigan tahlil kodi, maqolalar va ishlaydigan kichik loyihalar.</p></div><div class="card card-pad"><div class="eyebrow">03 / IMPACT</div><h3 class="section-title" style="margin:10px 0">Barqarorlik</h3><p class="small muted">IT/AI Club o‘quvchilari, muntazam mashg‘ulotlar, o‘quvchi loyihalari va klubning davomiyligi.</p></div></div>`}
+function allLoggedTasks(){return Object.entries(state.records).map(([id,r])=>({id,...r})).filter(x=>x.status==='completed'||x.status==='partial'||x.status==='missed')}
+function renderAnalytics(){const logged=allLoggedTasks(),completed=logged.filter(x=>x.status==='completed'),denom=logged.filter(x=>['completed','partial','missed'].includes(x.status)).length;const C=denom?completed.length/denom*100:null;const Q=completed.length?completed.reduce((a,x)=>a+(Number(x.quality)||0),0)/completed.length*10:null;const U=completed.length?completed.reduce((a,x)=>a+(Number(x.usefulness)||0),0)/completed.length*10:null;const overall=C===null?null:.5*C+.3*Q+.2*U;const fmt=x=>x===null?'—':`${Math.round(x)}%`;const bars=[];for(let w=5;w>=0;w--){const end=dateObj(selectedDate);end.setDate(end.getDate()-w*7);const start=new Date(end);start.setDate(start.getDate()-6);let c=completed.filter(t=>t.date>=isoDate(start)&&t.date<=isoDate(end)).length;bars.push({label:`${String(start.getDate()).padStart(2,'0')}.${String(start.getMonth()+1).padStart(2,'0')}`,v:c})}const max=Math.max(1,...bars.map(x=>x.v));return `${pageHead('05','Natija — raqamlar bilan','Bu sahifa faqat qayd etilgan real vazifalarni hisoblaydi. Hali bajarilgan ishlar yo‘q bo‘lsa, foiz uydirilmaydi.','<button class="btn" data-action="export-csv">CSV eksport ↗</button>')}<div class="grid grid-4"><div class="card metric-large"><div class="metric-label">Umumiy indeks</div><div class="metric-value num">${fmt(overall)}</div><div class="metric-foot">50% completion · 30% quality · 20% usefulness</div></div><div class="card metric-large"><div class="metric-label">Bajarilish</div><div class="metric-value num">${fmt(C)}</div><div class="metric-foot">Ko‘rib chiqilgan vazifalar asosida</div></div><div class="card metric-large"><div class="metric-label">O‘rtacha sifat</div><div class="metric-value num">${Q===null?'—':`${(Q/10).toFixed(1)}/10`}</div><div class="metric-foot">Bajarilgan vazifalar</div></div><div class="card metric-large"><div class="metric-label">O‘rtacha foydalilik</div><div class="metric-value num">${U===null?'—':`${(U/10).toFixed(1)}/10`}</div><div class="metric-foot">Bajarilgan vazifalar</div></div></div><div class="grid grid-2" style="margin-top:14px"><section class="card card-pad"><div class="card-title">Haftalik bajarilgan vazifalar</div><div class="card-sub">Tanlangan sana atrofidagi olti haftalik ko‘rinish.</div><div class="chart">${bars.map(b=>`<div class="bar-group"><div class="bar ${b.v?'has':''}" style="height:${Math.max(2,b.v/max*125)}px" title="${b.v} ta bajarilgan vazifa"></div><span class="bar-label">${b.label}</span></div>`).join('')}</div><p class="demo-note">Ma’lumotlar vazifalar baholangandan keyin to‘planadi. Bo‘sh ustun — nol qayd.</p></section><section class="card card-pad"><div class="card-title">Hisoblash formulasi</div><div class="card-sub">Kelajakdagi vazifalar denominatorga kiritilmaydi.</div><div class="formula" style="margin-top:18px">INDEX = 0.50 × C<br>+ 0.30 × Q<br>+ 0.20 × U</div><div class="small muted" style="margin-top:12px">C — completion foizi<br>Q — sifatning 100 ballik ekvivalenti<br>U — foydalilikning 100 ballik ekvivalenti</div><div class="notice" style="margin-top:14px">Skipped/cancelled vazifalar hisobdan chiqariladi. Rescheduled vazifa yangi sanaga ko‘chadi.</div></section></div><div class="section-row"><h2>160 kunlik faollik xaritasi</h2><span class="section-kicker">HEATMAP / ${logged.length} QAYD</span></div><section class="card card-pad"><div class="card-title">Kunlik izchillik</div><div class="card-sub">Rang faqat saqlangan faoliyatni bildiradi; kelajakdagi kunlar uchun natija ko‘rsatilmaydi.</div><div class="heatmap">${CAL.map(r=>{const n=engineModeInfo(r.date).mode==='holiday_unplanned'?0:Object.values(state.records).filter(x=>x.date===r.date&&x.status==='completed').length;const level=n?Math.min(4,n):0;return `<button class="heat-cell ${level?'level'+level:''} ${r.date===selectedDate?'today':''}" data-action="heat-date" data-date="${r.date}" title="${fmtDate(r.date)} · ${n} bajarilgan vazifa" aria-label="${fmtDate(r.date)}: ${n} vazifa"></button>`}).join('')}</div><div class="heat-legend">Kam <span></span><span style="background:#c8d8cf"></span><span style="background:#8db5a0"></span><span style="background:#4f8c6d"></span><span style="background:var(--forest)"></span> Ko‘p</div></section><div class="section-row"><h2>Haftalik review</h2><span class="section-kicker">REFLECT / ADJUST</span></div><section class="card card-pad"><div class="grid grid-2"><div><div class="eyebrow">HAFTALIK XULOSA</div><h3 class="section-title" style="margin:9px 0">Nima o‘rganding?</h3><p class="small muted">Natijalarni yoz, muammolarni aniqlab, keyingi haftani yaxshila.</p><div class="field"><label for="reviewWins">Haftadagi yutuqlar</label><textarea id="reviewWins" placeholder="Masalan: Python'da functions mavzusini mustaqil tushuntira oldim."></textarea></div><div class="field"><label for="reviewBlockers">Qiyinchiliklar</label><textarea id="reviewBlockers" placeholder="Qaysi mavzu yoki vazifa qiyin bo‘ldi?"></textarea></div><div class="field"><label for="reviewNext">Keyingi haftaning asosiy fokusi</label><input id="reviewNext" placeholder="Bitta aniq ustuvorlik"></div><button class="btn btn-dark" data-action="save-review">Review saqlash</button></div><div class="card" style="background:#f5f4ef;box-shadow:none;padding:18px"><div class="eyebrow">REVIEW HISTORY</div><div id="reviewHistory" class="small muted" style="margin-top:12px">Hozircha haftalik review yo‘q.</div></div></div></section>`}
+function renderErrors(){return `${pageHead('06','Error Log','Xatoni faqat belgilash emas — sababini topish, tuzatish va qayta sinovdan o‘tkazish.','<button class="btn btn-dark" data-action="add-error">＋ Xato yozish</button>')}<div class="grid grid-3"><div class="card metric"><div class="metric-label">Jami yozuvlar</div><div class="metric-value num">${state.errors.length}</div><div class="metric-foot">Saqlangan xatolar</div></div><div class="card metric"><div class="metric-label">Ochiq</div><div class="metric-value num">${state.errors.filter(x=>x.status==='Open').length}</div><div class="metric-foot">Hali tuzatilmagan</div></div><div class="card metric"><div class="metric-label">Yopilgan</div><div class="metric-value num">${state.errors.filter(x=>x.status==='Resolved').length}</div><div class="metric-foot">Qayta testdan o‘tgan</div></div></div><section class="card card-pad" style="margin-top:14px"><div class="card-title">Xatolar ro‘yxati</div><div class="card-sub">Har bir yozuvda sabab, tuzatish va qayta test sanasi bo‘lishi kerak.</div><div style="margin-top:12px">${state.errors.map((e,i)=>`<article class="error-row"><div class="error-head"><div><div class="error-name">${esc(e.topic)} <span class="muted" style="font-weight:500">· ${esc(e.subject)}</span></div><div class="error-detail">${esc(e.description)}</div></div><span class="status-chip ${e.status==='Resolved'?'resolved':e.status==='Practicing'?'practicing':e.status==='Ready for retest'?'retest':''}">${esc(e.status)}</span></div><div class="grid grid-2" style="margin-top:10px"><div><div class="eyebrow">ASOSIY SABAB</div><div class="small">${esc(e.cause||'—')}</div></div><div><div class="eyebrow">TUZATISH</div><div class="small">${esc(e.fix||'—')}</div></div></div><div class="error-detail">Qayta test: ${esc(e.retest||'Sana belgilanmagan')}</div><div style="display:flex;gap:7px;margin-top:9px"><button class="btn btn-sm" data-action="cycle-error" data-id="${e.id}">Statusni o‘zgartirish</button><button class="btn btn-sm btn-ghost" data-action="delete-error" data-id="${e.id}">O‘chirish</button></div></article>`).join('')||'<div class="empty-note">Hozircha Error Log bo‘sh. Xato uchrasa, uni sabab va tuzatish bilan yozib qo‘y.</div>'}</div></section>`}
+function renderSettings(){return `${pageHead('07','Sozlamalar','Ish maydoni, mahalliy saqlash, zaxira nusxa va rejalashtirish qoidalari.','<button class="btn" data-action="export-json">JSON backup ↗</button>')}<div class="grid grid-2"><section class="card card-pad"><div class="card-title">Workspace sozlamalari</div><div class="setting-row"><div><div class="setting-name">Standart boshlanish sanasi</div><div class="setting-desc">Ilova 31-dekabr 2026 holatidan ochiladi; 23–30 dekabr tarixiy qaydlari saqlangan.</div></div><span class="mono small">31.12.2026</span></div><div class="setting-row"><div><div class="setting-name">Vaqt mintaqasi</div><div class="setting-desc">Mahalliy vaqt va sanalar.</div></div><span class="mono small">Asia/Tashkent</span></div><div class="setting-row"><div><div class="setting-name">Asosiy saqlash</div><div class="setting-desc">StudyOS Student Planner — vazifalar, fokus, analitika va xatolar IndexedDB’da saqlanadi; localStorage eski relizlar bilan moslik uchun saqlanadi.</div></div><span class="pill">IndexedDB</span></div><div class="setting-row"><div><div class="setting-name">Ma’lumotlar holati</div><div class="setting-desc">Ushbu qurilma va brauzerga tegishli.</div></div><span class="pill">Local only</span></div><div class="notice" style="margin-top:14px">StudyOS Student Planner v1.2.1 — kalendar, uchta reja, vazifalar, faoliyatlar, natijalar va IndexedDB saqlash tizimi faol. Offline PWA Service Worker orqali ishlaydi; bulutli sinxronlash ushbu relizga kiritilmagan.</div></section><section class="card card-pad"><div class="card-title">Ma’lumotlarni boshqarish</div><p class="small muted">Vazifa natijalari, baholar, xatolar va haftalik review brauzerda saqlanadi. Qurilmani almashtirishdan oldin backup oling.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn btn-dark" data-action="export-json">JSON yuklab olish</button><button class="btn" data-action="import-json">JSON tiklash</button><input type="file" id="importFile" accept="application/json" class="hidden"></div><div class="divider"></div><button class="btn" data-action="reset-data">Ish ma’lumotlarini tozalash</button><p class="demo-note" style="margin-top:12px">Tozalash vazifalar, baholar, fokus, xatolar va review natijalarini o‘chiradi. Kalendar va reja shablonlari saqlanadi.</p></section></div>`}
+function renderMore(){return `${pageHead('—','Boshqa bo‘limlar','Qo‘shimcha boshqaruv oynalari.','')}<div class="grid grid-2"><button class="card card-pad" data-action="route-errors" style="text-align:left"><div class="eyebrow">06</div><h2 class="section-title">Error Log ↗</h2><p class="small muted">Xatolar, sabablar va retest.</p></button><button class="card card-pad" data-action="route-settings" style="text-align:left"><div class="eyebrow">07</div><h2 class="section-title">Sozlamalar ↗</h2><p class="small muted">Backup, restore va workspace qoidalari.</p></button><button class="card card-pad" data-action="route-analytics" style="text-align:left"><div class="eyebrow">05</div><h2 class="section-title">Analitika ↗</h2><p class="small muted">Progress, heatmap va weekly review.</p></button></div>`}
+function render(){updateHeader();const root=document.getElementById('viewRoot');root.innerHTML=({today:renderToday,calendar:renderCalendar,plans:renderPlans,eca:renderEca,analytics:renderAnalytics,errors:renderErrors,settings:renderSettings,more:renderMore})[route]();bindDynamic();}
+function navigate(r){route=r;render();window.scrollTo({top:0,behavior:'smooth'})}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2500)}
+function openModal(content){modalReturnFocus=document.activeElement;document.getElementById('modalContent').innerHTML=content;document.getElementById('modalBackdrop').classList.add('open');const f=document.querySelector('#modalContent input, #modalContent button, #modalContent textarea');if(f)f.focus()}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open');if(modalReturnFocus?.focus)modalReturnFocus.focus()}
+function ratingControl(name,label,initial=8){return `<div class="field"><label>${label}</label><div class="rating-group" data-rating-group="${name}">${Array.from({length:10},(_,i)=>`<button type="button" class="rating-btn ${i+1===initial?'selected':''}" data-rating="${i+1}">${i+1}</button>`).join('')}</div></div>`}
+function scoreTask(id){let t=plannedTasks(selectedDate).find(x=>x.id===id);let old=recordFor(id)||{};if(!t){toast('Vazifa topilmadi.');return}openModal(`<div class="modal-top"><div><div class="eyebrow">TASK QUALITY / ${esc(t.category)}</div><h2 id="modalTitle">Ish sifatini baholash</h2><div class="small muted">${esc(t.title)} · ${t.start}–${t.end}</div></div><button class="modal-close" data-action="close-modal" aria-label="Yopish">×</button></div><div class="divider"></div>${ratingControl('quality','Bajarish sifati',old.quality||8)}${ratingControl('usefulness','Foydalilik',old.usefulness||8)}<div class="field"><label for="actualMinutes">Haqiqiy sarflangan vaqt (daqiqa)</label><input id="actualMinutes" type="number" min="0" max="1440" value="${old.actualMinutes??t.minutes}"></div><div class="field"><label for="taskReflection">Qisqa izoh (ixtiyoriy)</label><textarea id="taskReflection" placeholder="Nima yaxshi chiqdi? Nimani yaxshilash kerak?">${esc(old.note||'')}</textarea></div><div class="modal-actions"><button class="btn" data-action="close-modal">Bekor qilish</button><button class="btn btn-dark" data-action="save-score" data-id="${esc(id)}">Bajarildi deb saqlash</button></div>`);}
+function addTaskModal(){if(modeInfo(selectedDate).mode==='holiday_unplanned'){toast('Tanlangan sana rejasiz dam olish kuni. Rejali vazifa qo‘shilmaydi.');return}openModal(`<div class="modal-top"><div><div class="eyebrow">QUICK CAPTURE</div><h2 id="modalTitle">Yangi vazifa</h2><div class="small muted">Tanlangan sana: ${fmtDate(selectedDate)}</div></div><button class="modal-close" data-action="close-modal">×</button></div><div class="field"><label for="newTaskTitle">Vazifa nomi</label><input id="newTaskTitle" placeholder="Masalan: Python — 5 ta function mashqi" maxlength="100" required></div><div class="grid grid-2"><div class="field"><label for="newTaskCategory">Yo‘nalish</label><select id="newTaskCategory"><option>Python / IOAI</option><option>PWA</option><option>Open-Data</option><option>IT/AI Club</option><option>Matematika</option><option>English</option><option>Writing</option><option>Boshqa</option></select></div><div class="field"><label for="newTaskMinutes">Rejalashtirilgan daqiqa</label><input id="newTaskMinutes" type="number" min="5" max="600" value="30"></div></div><div class="field"><label for="newTaskDate">Sana</label><input id="newTaskDate" type="date" min="2026-12-23" max="2027-05-31" value="${selectedDate}"></div><div class="modal-actions"><button class="btn" data-action="close-modal">Bekor qilish</button><button class="btn btn-dark" data-action="save-new-task">Vazifani qo‘shish</button></div>`)}
+function addErrorModal(){openModal(`<div class="modal-top"><div><div class="eyebrow">ERROR LOG ENTRY</div><h2 id="modalTitle">Xatoni qayd etish</h2></div><button class="modal-close" data-action="close-modal">×</button></div><div class="field"><label for="errSubject">Fan / yo‘nalish</label><select id="errSubject"><option>Python / IOAI</option><option>Matematika</option><option>English</option><option>PWA</option><option>Open-Data</option><option>IT/AI Club</option></select></div><div class="field"><label for="errTopic">Mavzu</label><input id="errTopic" placeholder="Masalan: for loop" required></div><div class="field"><label for="errDesc">Xato tavsifi</label><textarea id="errDesc" placeholder="Noto‘g‘ri nima qilindi?" required></textarea></div><div class="field"><label for="errCause">Asosiy sabab</label><textarea id="errCause" placeholder="Nimani noto‘g‘ri tushunding?" ></textarea></div><div class="field"><label for="errFix">Tuzatish / to‘g‘ri qoida</label><textarea id="errFix" placeholder="Qanday tuzatish kerak?" ></textarea></div><div class="field"><label for="errRetest">Qayta test sanasi</label><input id="errRetest" type="date" min="2026-12-23" max="2027-05-31"></div><div class="modal-actions"><button class="btn" data-action="close-modal">Bekor qilish</button><button class="btn btn-dark" data-action="save-error">Xatoni saqlash</button></div>`)}
+function bindDynamic(){const rev=state.reviews[weekKey(selectedDate)]||{};const w=document.getElementById('reviewWins');if(w){w.value=rev.wins||'';document.getElementById('reviewBlockers').value=rev.blockers||'';document.getElementById('reviewNext').value=rev.next||'';const hist=document.getElementById('reviewHistory');const entries=Object.entries(state.reviews).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4);hist.innerHTML=entries.length?entries.map(([k,v])=>`<div style="padding:9px 0;border-bottom:1px solid #ddd"><b>${esc(k)}</b><div>${esc(v.next||'Keyingi fokus belgilanmagan')}</div></div>`).join(''):'Hozircha haftalik review yo‘q.'}const tg=document.getElementById('timerToggle');if(tg)tg.textContent=focusTimer.running?'Pauza':'Boshlash';}
+function weekKey(s){const d=dateObj(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return isoDate(d)}
+function timerText(){const m=Math.floor(focusTimer.remaining/60),s=focusTimer.remaining%60;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+function timerTick(){if(focusTimer.remaining>0){focusTimer.remaining--;const el=document.getElementById('timerDisplay');if(el)el.textContent=timerText()}else{clearInterval(focusTimer.interval);focusTimer.running=false;state.focusSessions.push({date:selectedDate,minutes:25});saveState();toast('Fokus sessiyasi yakunlandi. Tanaffus vaqti!');const b=document.getElementById('timerToggle');if(b)b.textContent='Boshlash'}}
+function toggleTimer(){if(focusTimer.running){clearInterval(focusTimer.interval);focusTimer.running=false}else{focusTimer.running=true;focusTimer.interval=setInterval(timerTick,1000)}const b=document.getElementById('timerToggle');if(b)b.textContent=focusTimer.running?'Pauza':'Boshlash'}
+function resetTimer(){clearInterval(focusTimer.interval);focusTimer.running=false;focusTimer.remaining=1500;const el=document.getElementById('timerDisplay');if(el)el.textContent=timerText();const b=document.getElementById('timerToggle');if(b)b.textContent='Boshlash'}
+function saveScore(id){const q=Number(document.querySelector('[data-rating-group="quality"] .selected')?.dataset.rating||0),u=Number(document.querySelector('[data-rating-group="usefulness"] .selected')?.dataset.rating||0),minutes=Math.max(0,Math.min(1440,Number(document.getElementById('actualMinutes').value)||0));const t=plannedTasks(selectedDate).find(x=>x.id===id);if(!t)return;state.records[id]={date:selectedDate,status:'completed',quality:q,usefulness:u,actualMinutes:minutes,note:document.getElementById('taskReflection').value.trim(),updatedAt:new Date().toISOString(),title:t.title,category:t.category};saveState();closeModal();render();toast('Vazifa va baholar saqlandi.')}
+function exportJSON(){const blob=new Blob([JSON.stringify({app:'StudyOS Stage 3 Prototype',version:1,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'});downloadBlob(blob,'studyos-backup.json');toast('JSON backup tayyor.')}
+function exportCSV(){const rows=[['date','task','category','status','quality','usefulness','actual_minutes','note']];for(const [id,r] of Object.entries(state.records))rows.push([r.date,r.title||id,r.category||'',r.status,r.quality||'',r.usefulness||'',r.actualMinutes||'',r.note||'']);const csv=rows.map(row=>row.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'studyos-progress.csv');toast('CSV eksport qilindi.')}
+function downloadBlob(blob,name){const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function importJSON(){document.getElementById('importFile')?.click()}
+function routeAction(r){navigate(r)}
+function handleAction(btn){const a=btn.dataset.action,id=btn.dataset.id,date=btn.dataset.date;switch(a){case'go-calendar':navigate('calendar');break;case'add-task':addTaskModal();break;case'complete-task':scoreTask(id);break;case'score-task':scoreTask(id);break;case'close-modal':closeModal();break;case'save-score':saveScore(id);break;case'select-date':if(date){selectedDate=date;monthCursor=date.slice(0,7)+'-01';render()}break;case'heat-date':if(date){selectedDate=date;navigate('calendar')}break;case'month-prev':{const d=dateObj(monthCursor);d.setMonth(d.getMonth()-1);monthCursor=isoDate(d);render()}break;case'month-next':{const d=dateObj(monthCursor);d.setMonth(d.getMonth()+1);monthCursor=isoDate(d);render()}break;case'select-start':selectedDate='2026-12-23';monthCursor='2026-12-01';render();break;case'open-selected-day':navigate('today');break;case'save-new-task':{const title=document.getElementById('newTaskTitle').value.trim(),date=document.getElementById('newTaskDate').value,category=document.getElementById('newTaskCategory').value,minutes=Number(document.getElementById('newTaskMinutes').value);if(!title||!CAL.some(x=>x.date===date)||minutes<5||minutes>600){toast('Vazifa nomi, sana va vaqtni tekshiring.');return}state.customTasks.push({id:`custom|${date}|${Date.now()}`,date,start:'—',end:'—',title,category,minutes,custom:true});saveState();selectedDate=date;closeModal();render();toast('Yangi vazifa qo‘shildi.');break}case'add-error':addErrorModal();break;case'save-error':{const topic=document.getElementById('errTopic').value.trim(),description=document.getElementById('errDesc').value.trim();if(!topic||!description){toast('Mavzu va xato tavsifini kiriting.');return}state.errors.unshift({id:'err-'+Date.now(),subject:document.getElementById('errSubject').value,topic,description,cause:document.getElementById('errCause').value.trim(),fix:document.getElementById('errFix').value.trim(),retest:document.getElementById('errRetest').value,status:'Open',createdAt:new Date().toISOString()});saveState();closeModal();render();toast('Xato Error Log’ga saqlandi.');break}case'cycle-error':{const e=state.errors.find(x=>x.id===id);if(e){const states=['Open','Practicing','Ready for retest','Resolved'];e.status=states[(states.indexOf(e.status)+1)%states.length];saveState();render();toast('Error Log statusi yangilandi.')}break}case'delete-error':state.errors=state.errors.filter(x=>x.id!==id);saveState();render();toast('Yozuv o‘chirildi.');break;case'save-review':{state.reviews[weekKey(selectedDate)]={wins:document.getElementById('reviewWins').value.trim(),blockers:document.getElementById('reviewBlockers').value.trim(),next:document.getElementById('reviewNext').value.trim(),updatedAt:new Date().toISOString()};saveState();render();toast('Haftalik review saqlandi.');break}case'export-json':exportJSON();break;case'export-csv':exportCSV();break;case'import-json':importJSON();break;case'reset-data':if(confirm('Saqlangan vazifalar, baholar, fokus, xatolar va reviewlarni o‘chirasizmi?')){state={schema:1,records:{},customTasks:[],errors:[],reviews:{},focusSessions:[],settings:{}};saveState();render();toast('Ish ma’lumotlari tozalandi.')}break;case'route-errors':navigate('errors');break;case'route-settings':navigate('settings');break;case'route-analytics':navigate('analytics');break;case'eca-next':{const e=ECA.find(x=>x.id===id);if(e){openModal(`<div class="modal-top"><div><div class="eyebrow">ECA / NEXT MILESTONE</div><h2 id="modalTitle">${esc(e.short)}</h2></div><button class="modal-close" data-action="close-modal">×</button></div><p class="small muted">${esc(e.desc)}</p><div class="divider"></div><div class="eyebrow">NAVBATDAGI QADAM</div><h3 class="section-title" style="margin:8px 0">${esc(e.next)}</h3><div class="eyebrow" style="margin-top:20px">UZОQ MUDDATLI MAQSAD</div><p class="small">${esc(e.goal)}</p><div class="tag-line">${e.skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div><div class="modal-actions"><button class="btn btn-dark" data-action="close-modal">Tushunarli</button></div>`)}break}}
+}
+document.addEventListener('click',e=>{const routeBtn=e.target.closest('[data-route]');if(routeBtn){const r=routeBtn.dataset.route;if(r==='more')navigate('more');else navigate(r);return}const action=e.target.closest('[data-action]');if(action){handleAction(action);return}const rating=e.target.closest('[data-rating]');if(rating){const group=rating.closest('[data-rating-group]');group.querySelectorAll('[data-rating]').forEach(b=>b.classList.toggle('selected',b===rating));return}});
+document.getElementById('quickAddBtn').addEventListener('click',addTaskModal);
+document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('viewRoot').addEventListener('click',e=>{if(e.target.id==='timerToggle')toggleTimer();if(e.target.id==='timerReset')resetTimer()});
+
+document.getElementById('viewRoot').addEventListener('change',()=>{});
+document.addEventListener('change',async e=>{if(e.target.id!=='importFile')return;const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v.state||!v.state.records||!v.state.errors)throw new Error('invalid');if(confirm('JSON backupdagi ma’lumotlarni joriy StudyOS ma’lumotlari bilan almashtirasizmi?')){state={schema:1,records:v.state.records||{},customTasks:v.state.customTasks||[],errors:v.state.errors||[],reviews:v.state.reviews||{},focusSessions:v.state.focusSessions||[],settings:v.state.settings||{}};saveState();render();toast('Backup muvaffaqiyatli tiklandi.')}}catch(err){toast('JSON backup noto‘g‘ri formatda.')}e.target.value=''});
+function init(){const valid=CAL.some(x=>x.date===selectedDate);if(!valid)selectedDate=CAL[0].date;monthCursor=selectedDate.slice(0,7)+'-01';render();}
+// StudyOS Stage 4 — deterministic calendar and schedule engine.
+const ENGINE_VERSION='1.2.1';
+const ENGINE_RANGE={start:SINGLE_SOURCE.date_range.start,end:SINGLE_SOURCE.date_range.end,days:SINGLE_SOURCE.date_range.inclusive_days};
+const ENGINE_FIXED_OVERRIDES=Object.fromEntries((SINGLE_SOURCE.special_date_overrides||[]).map(x=>[x.date,x]));
+const ENGINE_ALLOWED_OVERRIDES=new Set(['school_day','no_school_regular','sunday_light','holiday_unplanned']);
+const ENGINE_ROTATIONS=SINGLE_SOURCE.rotations;
+const ENGINE_DAY_MAP=new Map(SINGLE_SOURCE.days.map(d=>[d.date,d]));
+function engineUserOverrides(){return state.settings?.dateOverrides||{}}
+function engineModeInfo(iso){
+ const row=ENGINE_DAY_MAP.get(iso); if(!row)return {mode:'outside',templateId:null,label:'Davrdan tashqarida',phase:'',note:'',source:'outside',locked:false,calendarMode:null,verificationStatus:'not_applicable',verificationIds:[]};
+ const fixed=ENGINE_FIXED_OVERRIDES[iso];
+ if(fixed)return {mode:'holiday_unplanned',templateId:'holiday_unplanned',label:fixed.label,phase:row.phase,note:fixed.note||row.calendar_note||'',source:'fixed_personal_exception',locked:true,calendarMode:'holiday_unplanned',reason:fixed.note||'',verificationStatus:row.verification_status,verificationIds:row.verification_ids||[]};
+ const ov=engineUserOverrides()[iso];
+ if(ov&&ENGINE_ALLOWED_OVERRIDES.has(ov.mode)){
+  const names={school_day:'Qo‘lda: maktab bor kuni',no_school_regular:'Qo‘lda: maktab yo‘q kuni',sunday_light:'Qo‘lda: yengil kun',holiday_unplanned:'Qo‘lda: rejasiz dam olish'};
+  return {mode:ov.mode,templateId:ov.mode,label:names[ov.mode],phase:row.phase,note:ov.reason||'',source:'user_date_override',locked:false,calendarMode:ov.mode,reason:ov.reason||'',baseTemplate:row.effective_mode,verificationStatus:row.verification_status,verificationIds:row.verification_ids||[]};
+ }
+ const labels={winter_standard:'Qishki standart kun',school_day:'Maktab kuni',no_school_regular:'Maktabsiz kun',sunday_light:'Yengil kun',holiday_unplanned:'Rejasiz dam olish'};
+ const pending=row.verification_status==='pending_verification';
+ return {mode:row.effective_mode,templateId:row.effective_mode,label:labels[row.effective_mode]||row.day_type,phase:row.phase,note:row.calendar_note||'',source:row.mode_source,locked:!!row.locked_override,calendarMode:row.effective_mode,reason:row.calendar_note||'',verificationStatus:row.verification_status,verificationIds:row.verification_ids||[],pending};
+}
+function engineMakeBlock(iso,start,end,title,category='Boshqa',trackable=false,kind='routine'){
+ const a=parseClock(start),z=parseClock(end);let minutes=z-a;if(minutes<=0)minutes+=1440;
+ return {date:iso,start,end,title,minutes,category,trackable,kind};
+}
+function engineBuildFromTemplate(iso,templateId){
+ const d=new Date(iso+'T12:00:00');const day=SINK_WEEKDAYS[(d.getDay()+6)%7];const out=[];
+ const add=(a,b,t,c='Boshqa',tr=false,k='routine')=>out.push(engineMakeBlock(iso,a,b,t,c,tr,k));
+ const addStudy=(a,b,t,c)=>add(a,b,t,c,true,'study');
+ if(templateId==='holiday_unplanned')return out;
+ if(templateId==='school_day'){
+  add('21:00','05:00','Uyqu — 8 soat','Boshqa',false,'sleep');add('05:00','05:20','Uyg‘onish va tayyorgarlik');
+  let cursor='05:20';for(const seg of (ENGINE_ROTATIONS.school_day[day]||[])){const end=engineAddClock(cursor,seg.minutes);addStudy(cursor,end,seg.title,'ECA');cursor=end;}
+  add('07:20','07:50','Nonushta va maktabga tayyorgarlik');add('07:50','13:15','Maktab — 325 daqiqa','Boshqa',false,'school');add('13:15','13:55','Tushlik va dam — 40 daqiqa');
+  if(SINGLE_SOURCE.tutoring_days.includes(day)){addStudy('14:00','15:45','Matematika to‘garagi — 105 daqiqa','Matematika');add('15:45','16:00','Review — 15 daqiqa','Review',false,'review');add('16:00','16:40','Uy ishlari — 40 daqiqa');addStudy('16:40','16:55','English Listening — 15 daqiqa','English');add('16:55','17:05','O‘tish / tayyorgarlik — 10 daqiqa');}
+  else{addStudy('14:00','15:20','Mustaqil matematika — 80 daqiqa','Matematika');add('15:20','15:45','Review — 25 daqiqa','Review',false,'review');addStudy('15:45','16:00','English Listening — 15 daqiqa','English');add('16:00','16:40','Uy ishlari — 40 daqiqa');add('16:40','17:05','Tanaffus / o‘tish — 25 daqiqa');}
+  addStudy('17:05','19:00','English — asosiy blok, 115 daqiqa','English');add('19:00','19:05','O‘tish — 5 daqiqa');add('19:05','19:35','Kechki ovqat — 30 daqiqa');add('19:35','19:40','O‘tish — 5 daqiqa');addStudy('19:40','20:10','Personal Writing — 30 daqiqa','Writing');addStudy('20:10','21:00','English kursi va homework — 50 daqiqa','English');
+ } else if(templateId==='winter_standard'||templateId==='no_school_regular'){
+  add('21:40','06:00','Uyqu — 8 soat 20 daqiqa','Boshqa',false,'sleep');add('06:00','06:20','Uyg‘onish va tayyorgarlik');addStudy('06:20','08:30','Python + IOAI — 130 daqiqa','ECA');add('08:30','09:15','Nonushta va dam — 45 daqiqa');
+  const sec=ENGINE_ROTATIONS.winter_and_no_school[day];addStudy('09:15','10:00',(sec?.title||'Ikkinchi ECA')+' — 45 daqiqa','ECA');add('10:00','10:45','Tanaffus — 45 daqiqa');add('10:45','11:00','Tayyorgarlik / o‘tish — 15 daqiqa');add('11:00','12:30','Futbol / sayr / faol dam — 90 daqiqa');add('12:30','13:55','Tushlik va dam — 85 daqiqa');
+  if(SINGLE_SOURCE.tutoring_days.includes(day)){addStudy('14:00','15:45','Matematika to‘garagi — 105 daqiqa','Matematika');add('15:45','16:00','Matematika review / Error Log — 15 daqiqa','Review',false,'review');}
+  else{addStudy('14:00','15:20','Mustaqil matematika — 80 daqiqa','Matematika');add('15:20','16:00','Review va Error Log — 40 daqiqa','Review',false,'review');}
+  add('16:00','16:40','Uy ishlari — 40 daqiqa');add('16:40','17:05','Moslashuvchan vaqt / dam — 25 daqiqa');addStudy('17:05','19:00','English — asosiy blok, 115 daqiqa','English');add('19:00','19:05','O‘tish — 5 daqiqa');add('19:05','19:35','Kechki ovqat — 30 daqiqa');add('19:35','19:40','O‘tish — 5 daqiqa');addStudy('19:40','20:10','Personal Writing — 30 daqiqa','Writing');addStudy('20:10','21:25','English kursi va mustaqil amaliyot — 75 daqiqa','English');add('21:25','21:40','Uyquga tayyorgarlik — 15 daqiqa');
+ } else if(templateId==='sunday_light'){
+  add('22:00','06:00','Uyqu — 8 soat','Boshqa',false,'sleep');add('06:00','06:20','Uyg‘onish va tayyorgarlik');addStudy('06:20','07:20','Python / IOAI — yengil review, 60 daqiqa','ECA');add('07:20','08:30','Nonushta va dam — 70 daqiqa');addStudy('08:30','09:30','Matematika review — 60 daqiqa','Matematika');add('09:30','11:30','Futbol / oila / faol dam — 120 daqiqa');add('11:30','12:10','Uy ishlari — 40 daqiqa');add('12:10','12:30','Erkin vaqt — 20 daqiqa');add('12:30','14:00','Tushlik va dam — 90 daqiqa');addStudy('14:00','15:00','English review — 60 daqiqa','English');addStudy('15:00','15:30','Personal Writing — 30 daqiqa','Writing');add('15:30','16:00','Tanaffus — 30 daqiqa');add('16:00','16:50','Ixtiyoriy o‘qish — 50 daqiqa','Boshqa',false,'routine');add('16:50','18:20','Oila / sport / erkin vaqt — 90 daqiqa');add('18:20','19:05','Erkin vaqt — 45 daqiqa');add('19:05','19:35','Kechki ovqat — 30 daqiqa');add('19:35','19:40','O‘tish — 5 daqiqa');add('19:40','20:00','Haftalik review — 20 daqiqa','Review',true,'review');add('20:00','22:00','Erkin vaqt va uyquga tayyorgarlik — 120 daqiqa');
+ }
+ return out;
+}
+const SINK_WEEKDAYS=['Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba','Yakshanba'];
+function engineAddClock(start,minutes){const [h,m]=start.split(':').map(Number);const total=h*60+m+minutes;return `${String(Math.floor(total/60)%24).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`;}
+function engineBuildBlocks(iso){
+ const info=engineModeInfo(iso);if(info.mode==='outside'||info.mode==='holiday_unplanned')return [];
+ const row=ENGINE_DAY_MAP.get(iso);
+ if(info.source!=='user_date_override' && row)return row.blocks.map(b=>({...b}));
+ return engineBuildFromTemplate(iso,info.templateId);
+}
+function engineScheduleFor(iso){return engineBuildBlocks(iso).map(b=>[b.start,b.end,b.title])}
+function engineExpandedSchedule(iso){return engineScheduleFor(iso)}
+function enginePlannedTasks(iso){
+ const info=engineModeInfo(iso);if(info.mode==='holiday_unplanned'||info.mode==='outside')return [];
+ const out=engineBuildBlocks(iso).filter(b=>b.trackable).map(b=>({id:`${iso}|${b.start}|${b.title}`,date:iso,start:b.start,end:b.end,title:b.title,category:b.category,minutes:b.minutes,custom:false}));
+ state.customTasks.filter(t=>t.date===iso).forEach(t=>out.push({...t,custom:true}));return out;
+}
+function engineDailyFocus(iso){
+ const info=engineModeInfo(iso);if(info.mode==='holiday_unplanned'||info.mode==='outside')return null;
+ const winter=(SINGLE_SOURCE.winter_curriculum||[]).find(x=>x.date===iso);
+ if(winter)return {kind:'winter_curriculum',eyebrow:'QISHKI PYTHON YO‘L XARITASI',title:winter.topic,deliverable:winter.deliverable};
+ if(SINGLE_SOURCE.transition_day?.date===iso)return {kind:'transition',eyebrow:'O‘TISH KUNI',title:'Maktab jadvaliga qaytish',deliverable:SINGLE_SOURCE.transition_day.tasks.join(' · ')};
+ const eca=engineBuildBlocks(iso).filter(b=>b.category==='ECA');
+ if(info.mode==='school_day')return {kind:'daily_rotation',eyebrow:'MAKTAB KUNI ECA ROTATSIYASI',title:'Python / IOAI asosiy blok',deliverable:eca.map(x=>`${x.title} (${x.minutes} min)`).join(' + ')};
+ if(info.mode==='no_school_regular'||info.mode==='winter_standard')return {kind:'daily_rotation',eyebrow:'PYTHON / IOAI + QO‘SHIMCHA ECA',title:'Mustaqil texnik ish va navbatdagi yo‘nalish',deliverable:eca.map(x=>`${x.title} (${x.minutes} min)`).join(' + ')};
+ if(info.mode==='sunday_light')return {kind:'light_day',eyebrow:'YENGIL KUN',title:'Takrorlash va tiklanish',deliverable:'Python 60 min · Matematika 60 min · English review 60 min · Personal Writing 30 min · haftalik review 20 min; ixtiyoriy o‘qish progressni kamaytirmaydi.'};
+ return null;
+}
+function engineModeLabel(iso){const i=engineModeInfo(iso);return i.locked&&i.mode==='holiday_unplanned'?'31-dekabr — rejasiz dam':i.label+(i.pending?' · tekshiruv kutilmoqda':'')}
+function engineShortMode(iso){const i=engineModeInfo(iso);if(i.source==='user_date_override')return 'Qo‘lda';return ({winter_standard:'Qishki',school_day:'Maktab',no_school_regular:'Maktabsiz',sunday_light:'Yengil',holiday_unplanned:'Dam'})[i.mode]||'—'}
+function engineTotals(iso){const all=engineBuildBlocks(iso),tasks=all.filter(x=>x.trackable),sum=key=>tasks.filter(x=>x.category===key).reduce((n,x)=>n+x.minutes,0);return {blocks:all,tasks,taskCount:tasks.length,trackedMinutes:tasks.reduce((n,x)=>n+x.minutes,0),eca:sum('ECA'),math:sum('Matematika'),english:sum('English'),writing:sum('Writing'),review:sum('Review'),sleep:all.filter(x=>x.kind==='sleep').reduce((n,x)=>n+x.minutes,0),overlaps:engineOverlapCheck(all)};}
+function engineOverlapCheck(blocks){const clockMinutes=value=>{const parts=String(value||'0:0').split(':').map(Number);return (parts[0]||0)*60+(parts[1]||0)};const seg=[];for(const b of blocks){const a=clockMinutes(b.start),z=clockMinutes(b.end);const pieces=z>a?[[a,z]]:[[a,1440],[0,z]];for(const [x,y] of pieces)if(y>x)seg.push({x,y,title:b.title});}seg.sort((a,b)=>a.x-b.x||a.y-b.y);const errors=[];let active=null;for(const current of seg){if(active&&current.x<active.y){errors.push([active.title,current.title]);if(current.y>active.y)active=current;}else active=current;}return errors;}
+function engineAllDiagnostics(){const counts={},issues=[],dayRows=[];for(const row of CAL){const info=engineModeInfo(row.date),t=engineTotals(row.date);counts[info.mode]=(counts[info.mode]||0)+1;const applyFinalWorkload=row.date>='2027-01-01';if(applyFinalWorkload&&info.mode!=='holiday_unplanned'){const expectedSleep=info.mode==='school_day'?480:info.mode==='sunday_light'?480:500;if(t.sleep!==expectedSleep)issues.push(`${row.date}: uyqu ${t.sleep} daqiqa, ${expectedSleep} bo‘lishi kerak`);}if(t.overlaps.length)issues.push(`${row.date}: vaqt bloklari ustma-ust tushgan`);if(!applyFinalWorkload){dayRows.push({date:row.date,mode:info.mode,taskCount:t.taskCount,trackedMinutes:t.trackedMinutes,sleep:t.sleep,overlaps:t.overlaps.length,historicalPreserved:true});continue;}if(info.mode==='school_day'){const tutoring=SINGLE_SOURCE.tutoring_days.includes(row.weekday);const expectedMath=tutoring?105:80;const expectedEca=120;if(t.eca!==expectedEca||t.math!==expectedMath||t.english!==180||t.writing!==30)issues.push(`${row.date}: maktab rejimi ECA/math/English/Writing totals mos emas (${t.eca}/${t.math}/${t.english}/${t.writing})`);}
+ else if(info.mode==='winter_standard'||info.mode==='no_school_regular'){const tutoring=SINGLE_SOURCE.tutoring_days.includes(row.weekday);const expectedMath=tutoring?105:80;if(t.eca!==175||t.math!==expectedMath||t.english!==190||t.writing!==30)issues.push(`${row.date}: maktabsiz rejim totals mos emas (${t.eca}/${t.math}/${t.english}/${t.writing})`);}
+ else if(info.mode==='sunday_light'&&row.date!=='2027-01-01'){if(t.eca!==60||t.math!==60||t.english!==60||t.writing!==30||t.review!==20)issues.push(`${row.date}: yakshanba yengil totals mos emas`);}
+ else if(row.date==='2027-01-01'){if(t.taskCount!==0||t.trackedMinutes!==0)issues.push('2027-01-01: yengil review majburiy vazifa sifatida hisoblanmasligi kerak');}
+ if(info.mode==='holiday_unplanned'&&(t.taskCount||t.trackedMinutes||t.blocks.length))issues.push(`${row.date}: rejasiz kunda vazifa/blok topildi`);dayRows.push({date:row.date,mode:info.mode,taskCount:t.taskCount,trackedMinutes:t.trackedMinutes,sleep:t.sleep,overlaps:t.overlaps.length,verificationStatus:row.verification_status});}return {version:ENGINE_VERSION,range:ENGINE_RANGE,count:CAL.length,uniqueDates:new Set(CAL.map(x=>x.date)).size,modeCounts:counts,issueCount:issues.length,issues,days:dayRows};}
+
+// ---- Stage 4 engine integration into the approved Stage 3 UI ----
+const stage3ModeInfo=modeInfo; modeInfo=engineModeInfo;
+const stage3ScheduleFor=scheduleFor; scheduleFor=engineScheduleFor;
+const stage3ExpandedSchedule=expandedSchedule; expandedSchedule=engineExpandedSchedule;
+const stage3PlannedTasks=plannedTasks; plannedTasks=enginePlannedTasks;
+const stage3ModeLabel=modeLabel; modeLabel=engineModeLabel;
+const stage3ShortMode=shortMode; shortMode=engineShortMode;
+// Exclude any date marked as unplanned rest from completion/quality denominators.
+const stage3AllLoggedTasks=allLoggedTasks;
+allLoggedTasks=function(){return stage3AllLoggedTasks().filter(x=>engineModeInfo(x.date).mode!=='holiday_unplanned');};
+
+function engineEscape(s){return esc(String(s??''))}
+function engineDateInfoPanel(iso){
+ const f=engineDailyFocus(iso); if(!f)return '';
+ return `<section class="card card-pad s9-focus-card"><div class="eyebrow">${engineEscape(f.eyebrow)}</div><div class="s9-focus-title">${engineEscape(f.title)}</div><p class="small muted" style="margin:8px 0 0">${engineEscape(f.deliverable)}</p></section>`;
+}
+const stage3RenderToday=renderToday;
+renderToday=function(){
+ const info=engineModeInfo(selectedDate);
+ // Only the fixed December 31 gets the New Year banner. User-created rest days are generic.
+ if(info.mode==='holiday_unplanned' && selectedDate!=='2026-12-31'){
+   const reason=info.reason||info.note||'Qo‘lda kiritilgan sana istisnosi.';
+   return `${pageHead('01','Bugun — rejasiz dam olish',`${fmtDate(selectedDate)} sanasi rejasiz dam olish sifatida belgilangan. Majburiy vazifalar yo‘q; bajarilmagan hisoblanmaydi.`,`<button class="btn" data-action="go-calendar">Kalendarni ochish ↗</button>`)}<section class="holiday-banner"><div><div class="eyebrow" style="color:#ddd">${fmtDate(selectedDate)} · SANA ISTISNOSI</div><h3>Bugun rejasiz dam olish kuni.</h3><p>Python, matematika, English va ECA bo‘yicha majburiy topshiriqlar belgilanmagan. Tracking va streak uchun jarima yo‘q.</p></div><div class="holiday-symbol">休</div></section><div class="grid grid-3" style="margin-top:14px"><div class="card metric"><div class="metric-label">Rejalashtirilgan vazifalar</div><div class="metric-value num">00</div><div class="metric-foot">Majburiy vazifa yo‘q</div></div><div class="card metric"><div class="metric-label">Rejalashtirilgan o‘qish</div><div class="metric-value num">00:00</div><div class="metric-foot">Dam olish kuni</div></div><div class="card metric"><div class="metric-label">Streak ta’siri</div><div class="metric-value">Yo‘q</div><div class="metric-foot">Jarima qo‘llanmaydi</div></div></div><div class="card card-pad" style="margin-top:14px"><div class="eyebrow">ISTISNO SABABI</div><p class="small muted">${engineEscape(reason)}</p></div>`;
+ }
+ let out=stage3RenderToday();
+ const panel=engineDateInfoPanel(selectedDate);
+ if(panel&&out.includes('<div class="section-row"><h2>Kunlik boshqaruv</h2>'))out=out.replace('<div class="section-row"><h2>Kunlik boshqaruv</h2>',panel+'<div class="section-row"><h2>Kunlik boshqaruv</h2>');
+ return out;
+};
+
+const stage3RenderCalendar=renderCalendar;
+renderCalendar=stage3RenderCalendar;
+
+
+const stage3Render=render;
+render=stage3Render;
+const stage3UpdateHeader=updateHeader;
+updateHeader=stage3UpdateHeader;
+const stage3RenderMore=renderMore;
+renderMore=stage3RenderMore;
+;
+
+init();
+</script>
+<style>
+/* Stage 5 — Core Application UI */
+.s5-task-toolbar{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:14px;margin-top:14px}.s5-task-toolbar .field{margin:0}.s5-task-manager{padding:8px 18px}.s5-task-row{display:grid;grid-template-columns:78px minmax(0,1fr) minmax(180px,auto);gap:15px;align-items:center;padding:15px 0;border-bottom:1px solid #eeede8}.s5-task-row:last-child{border-bottom:0}.s5-task-row.is-complete .s5-task-title{text-decoration:line-through;color:#777}.s5-task-date b,.s5-task-date span{display:block}.s5-task-date b{font:14px var(--mono);font-weight:700}.s5-task-date span{font-size:10px;color:var(--muted);margin-top:3px}.s5-task-title{font-size:13px;font-weight:760;letter-spacing:-.02em;line-height:1.35}.s5-task-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:6px}.s5-track-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--track-color)}.s5-task-note{font-size:11px;color:#777;margin-top:5px}.s5-task-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.s5-task-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.s5-status{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:750;background:#efeee9;color:#666}.s5-status.in_progress{background:#e7edf9;color:#2448ad}.s5-status.completed{background:#e3eee6;color:#1b6845}.s5-status.skipped,.s5-status.cancelled{background:#f0ece7;color:#81766b}.s5-priority{padding:3px 6px;border-radius:4px;font-size:9px;font-weight:750}.s5-priority.high{background:#fae7e4;color:#a53c32}.s5-empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:13px}.s5-footnote{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}.s5-score-intro{font-size:12px;color:var(--muted);margin:4px 0 16px}.s5-help{display:block;font-size:10px;color:var(--muted);margin-top:5px}.s5-pomodoro{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:center;background:#fffdf9}.s5-pomo-left{min-width:0}.s5-timer-display{font-size:clamp(44px,7vw,76px);font-weight:800;letter-spacing:-.08em;line-height:1;margin:12px 0}.s5-pomo-controls{min-width:0}.s5-pomo-presets,.s5-pomo-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.s5-pomo-controls .field{margin-bottom:10px}.s5-progress{height:7px;background:#ebe9e2;border-radius:999px;overflow:hidden;margin:14px 0 8px}.s5-progress>span{display:block;height:100%;border-radius:inherit;transition:width .2s ease}.s5-tracker-grid{margin-top:16px}.s5-tracker-card{padding:19px;position:relative;overflow:hidden}.s5-tracker-accent{height:5px;position:absolute;inset:0 0 auto}.s5-tracker-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-top:4px}.s5-tracker-head h3{font-size:18px;letter-spacing:-.04em;margin:6px 0}.s5-tracker-number{font:30px var(--mono);font-weight:780;letter-spacing:-.08em}.s5-tracker-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}.s5-tracker-stats b,.s5-tracker-stats span{display:block}.s5-tracker-stats b{font:17px var(--mono);font-weight:750}.s5-tracker-stats span{font-size:10px;color:var(--muted);margin-top:3px}.s5-tracker-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #eeede8;padding-top:12px;margin-top:14px;font-size:10px;color:var(--muted)}.s5-mini-track{text-align:left;width:100%;border:1px solid var(--line);cursor:pointer;min-width:0}.s5-mini-track b{display:block;font-size:12px;margin-top:7px}.s5-task-list-footer{padding:0 18px 15px}.s5-today-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.s5-eca-stats{margin-top:12px}
+@media(max-width:1050px){.s5-task-row{grid-template-columns:64px minmax(0,1fr)}.s5-task-side{grid-column:2;align-items:flex-start}.s5-task-actions{justify-content:flex-start}.s5-tracker-foot{align-items:flex-start;flex-direction:column}}
+@media(max-width:800px){.s5-task-toolbar{grid-template-columns:1fr}.s5-pomodoro{grid-template-columns:1fr}.s5-task-row{grid-template-columns:55px minmax(0,1fr);gap:10px}.s5-task-side{grid-column:1/-1;padding-left:65px}.s5-task-actions .btn{min-height:44px}.s5-tracker-grid{grid-template-columns:1fr}.s5-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s5-eca-stats{grid-template-columns:1fr 1fr}.s5-tracker-stats{gap:10px}.s5-task-manager{padding:8px 12px}}
+@media(max-width:420px){.s5-pomo-buttons .btn{flex:1}.s5-pomo-presets .btn{flex:1}.s5-eca-stats{grid-template-columns:1fr}.s5-task-meta{gap:6px}.s5-task-actions{gap:5px}}
+</style>
+
+<script>
+/* StudyOS Stage 5 — Core Application Layer
+   Extends the validated Stage 4 schedule engine without changing the approved calendar. */
+(function () {
+  'use strict';
+
+  const S5_VERSION = '1.2.1';
+  const S5_STORAGE_KEY = 'studyos_core_app_v2';
+  const S5_VALID_STATUSES = new Set(['pending', 'in_progress', 'completed', 'skipped', 'cancelled']);
+  const S5_TRACKS = [
+    { id: 'ioai', title: 'Python / IOAI', group: 'ECA', color: '#2D50D7', description: 'Python fundamenti, algoritmlar va AI olimpiadasi tayyorgarligi.' },
+    { id: 'pwa', title: 'Independent PWA', group: 'ECA', color: '#173E31', description: 'Offline-first mahsulot, backend, SQL, API va deployment.' },
+    { id: 'data', title: 'Open-Data Blog', group: 'ECA', color: '#B88B65', description: 'Ma’lumot yig‘ish, tozalash, tahlil va data storytelling.' },
+    { id: 'club', title: 'IT/AI Community Club', group: 'ECA', color: '#8B72BB', description: 'Python va AI ta’limi, mentorlik va mahalliy ta’sir.' },
+    { id: 'math', title: 'Matematika', group: 'ACADEMIC', color: '#D6B84D', description: 'To‘garak, uy vazifasi va mustaqil mustahkamlash.' },
+    { id: 'english', title: 'English', group: 'ACADEMIC', color: '#3F8A78', description: 'Kurs, Writing va boshqa til ko‘nikmalari.' }
+  ];
+  const S5_ENGLISH_TYPES = ['English kursi', 'Writing', 'Reading', 'Listening', 'Speaking', 'Grammar', 'Vocabulary'];
+  const s5OriginalRender = render;
+  const s5OriginalRenderToday = renderToday;
+  const s5OriginalUpdateHeader = updateHeader;
+  const s5OriginalHandleAction = handleAction;
+  const s5OriginalSettings = renderSettings;
+  const s5OriginalMore = renderMore;
+  const s5OriginalEca = renderEca;
+  const s5OriginalAnalytics = renderAnalytics;
+  const s5OriginalExportJSON = exportJSON;
+  const s5OriginalExportCSV = exportCSV;
+  const s5OriginalScoreTask = scoreTask;
+  const s5OriginalAddTaskModal = addTaskModal;
+
+  function s5DefaultPomodoro() {
+    return { mode: 'focus', durationSec: 1500, remainingSec: 1500, running: false, startedAt: null, elapsedBefore: 0, taskId: '', updatedAt: null };
+  }
+  function s5NormalizeState(input) {
+    const x = input && typeof input === 'object' ? input : {};
+    const norm = {
+      ...x,
+      schema: 2,
+      records: x.records && typeof x.records === 'object' ? x.records : {},
+      customTasks: Array.isArray(x.customTasks) ? x.customTasks : [],
+      errors: Array.isArray(x.errors) ? x.errors : [],
+      reviews: x.reviews && typeof x.reviews === 'object' ? x.reviews : {},
+      focusSessions: Array.isArray(x.focusSessions) ? x.focusSessions : [],
+      settings: x.settings && typeof x.settings === 'object' ? x.settings : {},
+      taskMeta: x.taskMeta && typeof x.taskMeta === 'object' ? x.taskMeta : {},
+      pomodoro: x.pomodoro && typeof x.pomodoro === 'object' ? { ...s5DefaultPomodoro(), ...x.pomodoro } : s5DefaultPomodoro(),
+      schemaVersion: 2
+    };
+    norm.customTasks = norm.customTasks.filter(t => t && typeof t === 'object' && t.id && t.date && CAL.some(d => d.date === t.date));
+    for (const [id, rec] of Object.entries(norm.records)) {
+      if (!rec || typeof rec !== 'object') { delete norm.records[id]; continue; }
+      if (!S5_VALID_STATUSES.has(rec.status)) rec.status = rec.status === 'done' ? 'completed' : 'pending';
+      if (rec.actualSeconds == null) rec.actualSeconds = Math.max(0, Number(rec.focusSeconds) || 0);
+      if (rec.focusSeconds == null) rec.focusSeconds = Math.max(0, Number(rec.actualSeconds) || 0);
+    }
+    return norm;
+  }
+
+  // Migrate any Stage 3/4 local data to the Core App namespace without discarding it.
+  try {
+    const current = JSON.parse(localStorage.getItem(S5_STORAGE_KEY) || 'null');
+    if (current && current.state) state = s5NormalizeState(current.state);
+    else if (current && current.records) state = s5NormalizeState(current);
+    else state = s5NormalizeState(state);
+  } catch (e) {
+    state = s5NormalizeState(state);
+  }
+  saveState = function () {
+    try {
+      state.schema = 2;
+      state.schemaVersion = 2;
+      const payload = JSON.stringify({ app: 'StudyOS Core App', version: S5_VERSION, savedAt: new Date().toISOString(), state });
+      localStorage.setItem(S5_STORAGE_KEY, payload);
+      // Keep the previous key up to date for backward compatibility with Stage 4 exports.
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      toast('Brauzer xotirasiga yozilmadi. JSON backup oling va joy bo‘shating.');
+    }
+  };
+  saveState();
+
+  let s5TaskScope = 'selected';
+  let s5TaskTrack = 'all';
+  let s5TaskQuery = '';
+  let s5TimerInterval = null;
+
+  function s5TrackMeta(task) {
+    const customTrack = task.trackId || task.tracker || state.taskMeta?.[task.id]?.trackId;
+    if (customTrack && S5_TRACKS.some(t => t.id === customTrack)) return customTrack;
+    const title = String(task.title || '').toLowerCase();
+    const category = String(task.category || '').toLowerCase();
+    if (title.includes('pwa')) return 'pwa';
+    if (title.includes('open-data') || title.includes('data blog')) return 'data';
+    if (title.includes('club') || title.includes('community')) return 'club';
+    if (title.includes('python') || title.includes('ioai') || category === 'eca') return 'ioai';
+    if (category.includes('matematika') || title.includes('matematika')) return 'math';
+    if (category.includes('english') || category.includes('writing') || title.includes('english') || title.includes('writing')) return 'english';
+    return 'english';
+  }
+  function s5TaskType(task) {
+    const meta = state.taskMeta?.[task.id] || {};
+    if (meta.subtype) return meta.subtype;
+    const title = String(task.title || '').toLowerCase();
+    if (title.includes('writing')) return 'Writing';
+    if (title.includes('reading')) return 'Reading';
+    if (title.includes('listening')) return 'Listening';
+    if (title.includes('speaking')) return 'Speaking';
+    if (title.includes('grammar')) return 'Grammar';
+    if (title.includes('vocabulary')) return 'Vocabulary';
+    if (task.category === 'Matematika') return 'Matematika';
+    if (task.title && task.title.includes('English kursi')) return 'English kursi';
+    return '';
+  }
+  function s5Meta(task) {
+    const meta = state.taskMeta?.[task.id] || {};
+    const trackId = s5TrackMeta(task);
+    return {
+      ...task,
+      trackId,
+      subtype: s5TaskType(task),
+      priority: meta.priority || task.priority || 'normal',
+      topic: meta.topic || task.topic || '',
+      note: meta.note || task.note || '',
+      dueDate: meta.dueDate || task.dueDate || task.date
+    };
+  }
+  function s5Record(taskOrId) {
+    const id = typeof taskOrId === 'string' ? taskOrId : taskOrId.id;
+    return state.records[id] || { status: 'pending', focusSeconds: 0, actualSeconds: 0 };
+  }
+  function s5GetAllTasks() {
+    const all = [];
+    for (const row of CAL) {
+      if (engineModeInfo(row.date).mode === 'holiday_unplanned') continue;
+      for (const task of plannedTasks(row.date)) all.push(s5Meta(task));
+    }
+    const seen = new Set();
+    return all.filter(t => { if (seen.has(t.id)) return false; seen.add(t.id); return true; });
+  }
+  function s5FindTask(id) {
+    const rec = s5GetAllTasks().find(t => t.id === id);
+    return rec ? s5Meta(rec) : null;
+  }
+  function s5Status(task) {
+    const status = s5Record(task).status || 'pending';
+    return S5_VALID_STATUSES.has(status) ? status : 'pending';
+  }
+  function s5ActualFocusSeconds(task) {
+    const r = s5Record(task);
+    return Math.max(0, Number(r.focusSeconds ?? r.actualSeconds) || 0);
+  }
+  function s5ActualMinutes(task) {
+    const r = s5Record(task);
+    if (Number.isFinite(Number(r.actualMinutesReported))) return Math.max(0, Number(r.actualMinutesReported));
+    if (Number(r.actualMinutes) > 0) return Number(r.actualMinutes);
+    return Math.ceil(s5ActualFocusSeconds(task) / 60);
+  }
+  function s5SetTaskStatus(id, status) {
+    if (!S5_VALID_STATUSES.has(status)) return false;
+    const task = s5FindTask(id);
+    if (!task) { toast('Vazifa topilmadi.'); return false; }
+    if (engineModeInfo(task.date).mode === 'holiday_unplanned') { toast('31-dekabr rejasiz dam olish kuni.'); return false; }
+    const old = s5Record(id);
+    state.records[id] = { ...old, date: task.date, title: task.title, category: task.category, status, updatedAt: new Date().toISOString() };
+    saveState();
+    return true;
+  }
+  function s5TaskScopeList() {
+    const all = s5GetAllTasks();
+    let tasks = all;
+    if (s5TaskScope === 'selected') tasks = tasks.filter(t => t.date === selectedDate);
+    else if (s5TaskScope === 'next7') {
+      const end = dateObj(selectedDate); end.setDate(end.getDate() + 6); const endIso = isoDate(end);
+      tasks = tasks.filter(t => t.date >= selectedDate && t.date <= endIso);
+    } else if (s5TaskScope === 'open') tasks = tasks.filter(t => ['pending', 'in_progress'].includes(s5Status(t)));
+    else if (s5TaskScope === 'completed') tasks = tasks.filter(t => s5Status(t) === 'completed');
+    else if (s5TaskScope === 'all') tasks = tasks;
+    if (s5TaskTrack !== 'all') tasks = tasks.filter(t => t.trackId === s5TaskTrack);
+    if (s5TaskQuery.trim()) {
+      const q = s5TaskQuery.toLowerCase().trim();
+      tasks = tasks.filter(t => [t.title, t.category, t.topic, t.subtype, t.trackId].join(' ').toLowerCase().includes(q));
+    }
+    return tasks.sort((a, b) => a.date.localeCompare(b.date) || (a.start || '').localeCompare(b.start || '') || a.title.localeCompare(b.title));
+  }
+  function s5TaskStatusLabel(status) {
+    return ({ pending: 'Kutilmoqda', in_progress: 'Jarayonda', completed: 'Bajarildi', skipped: 'O‘tkazildi', cancelled: 'Bekor qilindi' })[status] || 'Kutilmoqda';
+  }
+  function s5PriorityLabel(priority) { return ({ low: 'Past', normal: 'O‘rta', high: 'Yuqori' })[priority] || 'O‘rta'; }
+  function s5TaskRows(tasks, compact = false) {
+    return tasks.map(task => {
+      const r = s5Record(task), status = s5Status(task), done = status === 'completed';
+      const track = S5_TRACKS.find(x => x.id === task.trackId);
+      const focusMins = s5ActualFocusSeconds(task) / 60;
+      const schedule = task.start && task.end && task.start !== '—' ? `${task.start}–${task.end}` : `${task.minutes} daqiqa`;
+      const customActions = task.custom ? `<button class="btn btn-sm" data-action="s5-edit-task" data-id="${esc(task.id)}">Tahrirlash</button><button class="btn btn-sm btn-ghost" data-action="s5-delete-task" data-id="${esc(task.id)}">O‘chirish</button>` : '';
+      const statusAction = status === 'completed'
+        ? `<span class="s5-status completed">Yakunlangan</span>`
+        : status === 'in_progress'
+          ? `<button class="btn btn-sm" data-action="s5-set-status" data-id="${esc(task.id)}" data-status="pending">Kutishga qaytarish</button>`
+          : (status === 'skipped' || status === 'cancelled')
+            ? `<button class="btn btn-sm" data-action="s5-set-status" data-id="${esc(task.id)}" data-status="pending">Qayta ochish</button>`
+            : `<button class="btn btn-sm" data-action="s5-set-status" data-id="${esc(task.id)}" data-status="in_progress">Boshlash</button>`;
+      const completeAction = `<button class="btn btn-sm btn-dark" data-action="score-task" data-id="${esc(task.id)}">${done ? 'Bahoni yangilash' : 'Bajarildi + baholash'}</button>`;
+      const skipAction = status === 'skipped' || status === 'cancelled' || status === 'completed' ? ''
+        : `<button class="btn btn-sm btn-ghost" data-action="s5-set-status" data-id="${esc(task.id)}" data-status="skipped">O‘tkazish</button>`;
+      return `<article class="s5-task-row ${done ? 'is-complete' : ''}" data-task-row data-track="${esc(task.trackId)}" data-status="${status}" data-date="${task.date}">
+        <div class="s5-task-date"><b>${fmtDate(task.date, false)}</b><span>${weekday(task.date)}</span></div>
+        <div class="s5-task-main"><div class="s5-task-title">${esc(task.title)}</div><div class="s5-task-meta"><span class="s5-track-dot" style="--track-color:${track?.color || '#777'}"></span><span>${esc(track?.title || task.category)}</span><span>${esc(schedule)}</span><span>${durationLabel(task.minutes)}</span><span>Deadline: ${fmtDate(task.dueDate, false)}</span>${task.priority === 'high' ? '<span class="s5-priority high">Yuqori ustuvorlik</span>' : ''}${focusMins ? `<span>${durationLabel(Math.round(focusMins))} fokus</span>` : ''}</div>${task.topic ? `<div class="s5-task-note">${esc(task.topic)}</div>` : ''}</div>
+        <div class="s5-task-side"><span class="s5-status ${status}">${s5TaskStatusLabel(status)}</span><div class="s5-task-actions">${statusAction}${completeAction}${skipAction}${customActions}</div></div>
+      </article>`;
+    }).join('') || '<div class="s5-empty">Bu filtr bo‘yicha vazifa topilmadi.</div>';
+  }
+  function s5Stats(tasks) {
+    const relevant = tasks.filter(t => !['skipped', 'cancelled'].includes(s5Status(t)));
+    const completed = relevant.filter(t => s5Status(t) === 'completed');
+    const total = relevant.length;
+    const focusSeconds = tasks.reduce((n, t) => n + s5ActualFocusSeconds(t), 0);
+    const quality = completed.map(t => Number(s5Record(t).quality)).filter(x => x > 0);
+    return { total, completed: completed.length, inProgress: relevant.filter(t => s5Status(t) === 'in_progress').length, pct: total ? Math.round(completed.length / total * 100) : 0, focusSeconds, quality: quality.length ? quality.reduce((a, b) => a + b, 0) / quality.length : null };
+  }
+  function s5EscTrack(t) { return esc(S5_TRACKS.find(x => x.id === t)?.title || t); }
+
+  // Task modal — a custom task is clearly distinguished from schedule-generated tasks.
+  function s5TaskModal(task = null) {
+    const edit = !!task;
+    if (!edit && engineModeInfo(selectedDate).mode === 'holiday_unplanned') { toast('31-dekabr — majburiy vazifalarsiz dam olish kuni.'); return; }
+    const trackId = task ? task.trackId : 'ioai';
+    const categoryOptions = [
+      ['ioai', 'Python / IOAI'], ['pwa', 'Independent PWA'], ['data', 'Open-Data Blog'], ['club', 'IT/AI Club'],
+      ['math', 'Matematika'], ['english', 'English']
+    ];
+    const oldMeta = task ? state.taskMeta[task.id] || {} : {};
+    const r = task ? s5Record(task) : {};
+    openModal(`<div class="modal-top"><div><div class="eyebrow">${edit ? 'EDIT CUSTOM TASK' : 'TASK CAPTURE / CORE APP'}</div><h2 id="modalTitle">${edit ? 'Vazifani tahrirlash' : 'Yangi vazifa yaratish'}</h2><div class="small muted">Reja davri: 23.12.2026 — 31.05.2027</div></div><button class="modal-close" data-action="close-modal" aria-label="Yopish">×</button></div>
+      <div class="field"><label for="s5TaskTitle">Vazifa nomi *</label><input id="s5TaskTitle" maxlength="120" required value="${edit ? esc(task.title) : ''}" placeholder="Masalan: Python'da 5 ta function mashqi"></div>
+      <div class="grid grid-2"><div class="field"><label for="s5TaskTrack">Yo‘nalish *</label><select id="s5TaskTrack">${categoryOptions.map(([id,label]) => `<option value="${id}" ${id === trackId ? 'selected' : ''}>${label}</option>`).join('')}</select></div><div class="field"><label for="s5TaskSubtype">Ko‘nikma / mavzu turi</label><select id="s5TaskSubtype"><option value="">Umumiy</option>${S5_ENGLISH_TYPES.map(x => `<option ${x === (oldMeta.subtype || task?.subtype) ? 'selected' : ''}>${x}</option>`).join('')}<option>Algorithms</option><option>Python fundamentals</option><option>SQL</option><option>Data cleaning</option><option>Deployment</option></select></div></div>
+      <div class="grid grid-2"><div class="field"><label for="s5TaskDate">Rejalashtirilgan sana *</label><input id="s5TaskDate" type="date" min="2026-12-23" max="2027-05-31" value="${task ? task.date : selectedDate}" required></div><div class="field"><label for="s5TaskDue">Muddat (due date)</label><input id="s5TaskDue" type="date" min="2026-12-23" max="2027-05-31" value="${oldMeta.dueDate || task?.dueDate || task?.date || selectedDate}"></div></div>
+      <div class="grid grid-2"><div class="field"><label for="s5TaskMinutes">Rejalashtirilgan vaqt (daqiqa) *</label><input id="s5TaskMinutes" type="number" min="5" max="600" value="${task?.minutes || 30}"></div><div class="field"><label for="s5TaskPriority">Ustuvorlik</label><select id="s5TaskPriority"><option value="low" ${(oldMeta.priority || task?.priority) === 'low' ? 'selected' : ''}>Past</option><option value="normal" ${!['low', 'high'].includes(oldMeta.priority || task?.priority || 'normal') ? 'selected' : ''}>O‘rta</option><option value="high" ${(oldMeta.priority || task?.priority) === 'high' ? 'selected' : ''}>Yuqori</option></select></div></div>
+      <div class="field"><label for="s5TaskTopic">Aniq natija / qisqa izoh</label><textarea id="s5TaskTopic" maxlength="500" placeholder="Vazifa tugaganda qanday natija bo‘lishi kerak?">${esc(oldMeta.topic || task?.topic || '')}</textarea></div>
+      <div class="modal-actions"><button class="btn" data-action="close-modal">Bekor qilish</button><button class="btn btn-dark" data-action="s5-save-task" data-edit-id="${edit ? esc(task.id) : ''}">${edit ? 'O‘zgarishlarni saqlash' : 'Vazifani qo‘shish'}</button></div>`);
+  }
+  function s5SaveTask(btn) {
+    const title = document.getElementById('s5TaskTitle')?.value.trim();
+    const trackId = document.getElementById('s5TaskTrack')?.value;
+    const subtype = document.getElementById('s5TaskSubtype')?.value || '';
+    const date = document.getElementById('s5TaskDate')?.value;
+    const dueDate = document.getElementById('s5TaskDue')?.value || date;
+    const minutes = Number(document.getElementById('s5TaskMinutes')?.value);
+    const priority = document.getElementById('s5TaskPriority')?.value || 'normal';
+    const topic = document.getElementById('s5TaskTopic')?.value.trim() || '';
+    if (!title || !S5_TRACKS.some(x => x.id === trackId) || !CAL.some(x => x.date === date) || !CAL.some(x => x.date === dueDate) || dueDate < date || !Number.isInteger(minutes) || minutes < 5 || minutes > 600) {
+      toast('Vazifa nomi, yo‘nalish, sana va daqiqalarni tekshiring.'); return;
+    }
+    if (engineModeInfo(date).mode === 'holiday_unplanned') { toast('31-dekabr rejasiz dam olish kuni. Boshqa sana tanlang.'); return; }
+    const editId = btn.dataset.editId;
+    if (editId) {
+      const existing = state.customTasks.find(x => x.id === editId);
+      if (!existing) { toast('Tahrirlanadigan vazifa topilmadi.'); return; }
+      const cat = trackId === 'math' ? 'Matematika' : trackId === 'english' ? 'English' : 'ECA';
+      Object.assign(existing, { title, date, minutes, category: cat, trackId, subtype, dueDate, custom: true });
+      state.taskMeta[editId] = { ...(state.taskMeta[editId] || {}), trackId, subtype, dueDate, priority, topic };
+      if (state.records[editId]) state.records[editId].date = date;
+      selectedDate = date;
+    } else {
+      const id = `custom|${date}|${Date.now()}|${Math.random().toString(36).slice(2, 7)}`;
+      const cat = trackId === 'math' ? 'Matematika' : trackId === 'english' ? 'English' : 'ECA';
+      state.customTasks.push({ id, date, start: '—', end: '—', title, category: cat, minutes, custom: true, trackId, subtype, dueDate });
+      state.taskMeta[id] = { trackId, subtype, dueDate, priority, topic };
+      selectedDate = date;
+    }
+    monthCursor = selectedDate.slice(0, 7) + '-01'; saveState(); closeModal(); render(); toast(editId ? 'Vazifa yangilandi.' : 'Yangi vazifa qo‘shildi.');
+  }
+  function s5EditTask(id) {
+    const task = s5FindTask(id);
+    if (!task) { toast('Vazifa topilmadi.'); return; }
+    if (!task.custom) { toast('Jadvaldan yaratilgan vazifa tahrirlanmaydi. Uning o‘rniga qo‘shimcha vazifa yarating.'); return; }
+    s5TaskModal(task);
+  }
+  function s5DeleteTask(id) {
+    const task = s5FindTask(id);
+    if (!task || !task.custom) { toast('Faqat qo‘shimcha vazifani o‘chirish mumkin.'); return; }
+    if (!confirm(`“${task.title}” vazifasini va unga bog‘langan yozuvlarni o‘chirasizmi?`)) return;
+    state.customTasks = state.customTasks.filter(x => x.id !== id);
+    delete state.taskMeta[id]; delete state.records[id];
+    state.focusSessions = state.focusSessions.filter(x => x.taskId !== id);
+    saveState(); render(); toast('Qo‘shimcha vazifa o‘chirildi.');
+  }
+
+  // Completion always requires two explicit ratings; no silent default scores.
+  scoreTask = function (id) {
+    const task = s5FindTask(id);
+    if (!task) { toast('Vazifa topilmadi.'); return; }
+    if (engineModeInfo(task.date).mode === 'holiday_unplanned') { toast('Rejasiz dam olish kuniga baho qo‘yilmaydi.'); return; }
+    const old = s5Record(task), actual = s5ActualMinutes(task) || task.minutes;
+    openModal(`<div class="modal-top"><div><div class="eyebrow">TASK QUALITY / ${esc(task.trackId.toUpperCase())}</div><h2 id="modalTitle">Vazifani baholash</h2><div class="small muted">${esc(task.title)} · ${fmtDate(task.date)}</div></div><button class="modal-close" data-action="close-modal" aria-label="Yopish">×</button></div><div class="divider"></div>
+      <div class="s5-score-intro">Ishni tugatganingdan keyin sifat va foydalilikni alohida bahola. 1 — juda past, 10 — juda yuqori.</div>
+      ${ratingControl('quality', 'Bajarish sifati', Number(old.quality) || 0)}
+      ${ratingControl('usefulness', 'Maqsadga foydaliligi', Number(old.usefulness) || 0)}
+      <div class="field"><label for="actualMinutes">Haqiqiy sarflangan vaqt (daqiqa)</label><input id="actualMinutes" type="number" min="0" max="1440" value="${actual}"><small class="s5-help">Pomodoro bilan o‘lchangan fokus vaqti: ${durationLabel(Math.ceil(s5ActualFocusSeconds(task) / 60))}. Zarur bo‘lsa haqiqiy umumiy vaqtni tuzat.</small></div>
+      <div class="field"><label for="taskReflection">Natija / refleksiya</label><textarea id="taskReflection" maxlength="1000" placeholder="Nima yaratding? Qaysi xatoni tuzatding?">${esc(old.note || '')}</textarea></div>
+      <div class="modal-actions"><button class="btn" data-action="close-modal">Bekor qilish</button><button class="btn btn-dark" data-action="s5-save-score" data-id="${esc(id)}">Bajarildi deb saqlash</button></div>`);
+  };
+  function s5SaveScore(id) {
+    const task = s5FindTask(id);
+    if (!task) { toast('Vazifa topilmadi.'); return; }
+    const q = Number(document.querySelector('[data-rating-group="quality"] .selected')?.dataset.rating || 0);
+    const u = Number(document.querySelector('[data-rating-group="usefulness"] .selected')?.dataset.rating || 0);
+    const minutesRaw = document.getElementById('actualMinutes')?.value;
+    const minutes = Number(minutesRaw);
+    if (!Number.isInteger(q) || q < 1 || q > 10 || !Number.isInteger(u) || u < 1 || u > 10) { toast('Ikkala bahoni ham 1–10 oralig‘ida tanlang.'); return; }
+    if (!Number.isFinite(minutes) || minutes < 0 || minutes > 1440) { toast('Haqiqiy vaqt 0–1440 daqiqa oralig‘ida bo‘lishi kerak.'); return; }
+    const old = s5Record(task);
+    state.records[id] = { ...old, date: task.date, title: task.title, category: task.category, trackId: task.trackId, status: 'completed', quality: q, usefulness: u, actualMinutesReported: minutes, actualMinutes: minutes, note: document.getElementById('taskReflection')?.value.trim() || '', completedAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+    saveState(); closeModal(); render(); toast('Vazifa bajarildi. Sifat va foydalilik saqlandi.');
+  }
+
+  // Task manager screen.
+  function s5RenderTasks() {
+    const tasks = s5TaskScopeList();
+    const stats = s5Stats(s5GetAllTasks().filter(t => t.date === selectedDate));
+    const visible = s5TaskScope === 'all' ? tasks.slice(0, 120) : tasks;
+    const scopes = [['selected', 'Tanlangan kun'], ['next7', 'Keyingi 7 kun'], ['open', 'Ochiq vazifalar'], ['completed', 'Bajarilganlar'], ['all', 'Barcha 160 kun']];
+    return `${pageHead('05', 'Vazifalar boshqaruvi', 'Rejadagi va mustaqil vazifalarni bir joydan boshqar. Holat, ustuvorlik, muddat va natijani kuzat.', '<button class="btn btn-dark" data-action="s5-add-task">＋ Yangi vazifa</button>')}
+      <div class="grid grid-4 s5-metric-grid"><div class="card metric"><div class="metric-label">Bugungi vazifalar</div><div class="metric-value num">${stats.total}</div><div class="metric-foot">O‘tkazilganlar chiqarilgan</div></div><div class="card metric"><div class="metric-label">Bajarilgan</div><div class="metric-value num">${stats.completed}</div><div class="metric-foot">${stats.pct}% completion</div></div><div class="card metric"><div class="metric-label">Jarayonda</div><div class="metric-value num">${stats.inProgress}</div><div class="metric-foot">Boshlangan vazifalar</div></div><div class="card metric"><div class="metric-label">Fokus vaqti</div><div class="metric-value num">${durationLabel(Math.round(stats.focusSeconds / 60))}</div><div class="metric-foot">Pomodoro sessiyalaridan</div></div></div>
+      <section class="card card-pad s5-task-toolbar"><div class="field"><label for="s5TaskScope">Ko‘rinish</label><select id="s5TaskScope">${scopes.map(([v,l]) => `<option value="${v}" ${s5TaskScope === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><div class="field"><label for="s5TaskTrack">Yo‘nalish</label><select id="s5TaskTrackFilter"><option value="all" ${s5TaskTrack === 'all' ? 'selected' : ''}>Barcha yo‘nalishlar</option>${S5_TRACKS.map(t => `<option value="${t.id}" ${s5TaskTrack === t.id ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select></div><div class="field"><label for="s5TaskSearch">Qidirish</label><input id="s5TaskSearch" value="${esc(s5TaskQuery)}" placeholder="Vazifa, mavzu yoki yo‘nalish..."></div></section>
+      <div class="section-row"><h2>Vazifalar ro‘yxati</h2><span class="section-kicker">${tasks.length}${s5TaskScope === 'all' && tasks.length > 120 ? ' / dastlabki 120 tasi' : ''} TA NATIJA</span></div>
+      <section class="card s5-task-manager">${s5TaskRows(visible)}</section>
+      <div class="s5-footnote">Jadvaldan keladigan vazifalar o‘chirilmaydi yoki sanasi o‘zgartirilmaydi. Mustaqil qo‘shilgan vazifalarni tahrirlash, ko‘chirish va o‘chirish mumkin. “O‘tkazish” completion foiziga kiritilmaydi.</div>`;
+  }
+  function s5RenderTrackers() {
+    const all = s5GetAllTasks();
+    const cards = S5_TRACKS.map(track => {
+      const tasks = all.filter(t => t.trackId === track.id);
+      const activeTasks = tasks.filter(t => t.date <= selectedDate);
+      const st = s5Stats(activeTasks);
+      const completed = activeTasks.filter(t => s5Status(t) === 'completed');
+      const avg = completed.map(t => Number(s5Record(t).quality) || 0).filter(Boolean);
+      const focus = activeTasks.reduce((n,t) => n + s5ActualFocusSeconds(t), 0);
+      const custom = tasks.filter(t => t.custom).length;
+      return `<article class="card s5-tracker-card"><div class="s5-tracker-accent" style="background:${track.color}"></div><div class="s5-tracker-head"><div><div class="eyebrow">${track.group === 'ECA' ? 'EXTRACURRICULAR' : 'ACADEMIC TRACKER'}</div><h3>${esc(track.title)}</h3></div><span class="s5-tracker-number">${String(st.completed).padStart(2,'0')}</span></div><p class="small muted">${esc(track.description)}</p><div class="s5-progress"><span style="width:${st.pct}%;background:${track.color}"></span></div><div class="s5-tracker-stats"><div><b>${st.pct}%</b><span>Bajarilish · shu sanagacha</span></div><div><b>${activeTasks.length} / ${tasks.length}</b><span>O‘tgan / jami reja</span></div><div><b>${durationLabel(Math.round(focus / 60))}</b><span>Fokus vaqti</span></div><div><b>${avg.length ? (avg.reduce((a,b)=>a+b,0)/avg.length).toFixed(1)+'/10' : '—'}</b><span>O‘rtacha sifat</span></div></div><div class="s5-tracker-foot"><span>${st.inProgress} jarayonda · ${custom} mustaqil vazifa</span><button class="btn btn-sm" data-action="s5-filter-track" data-track="${track.id}">Vazifalarni ko‘r ↗</button></div></article>`;
+    }).join('');
+    return `${pageHead('06', 'Learning & ECA Trackers', 'Olti yo‘nalishning rivojlanishi alohida kuzatiladi. Rejadagi ish, bajarilish, sifat va haqiqiy fokus vaqti.', '<button class="btn" data-action="s5-add-task">＋ Vazifa qo‘shish</button>')}
+      <div class="notice">Tracker foizlari faqat tanlangan davrdagi va yakunlangan/ochiq holati qayd etilgan vazifalar asosida hisoblanadi. Kelajakdagi bajarilmagan vazifalar hozirgi sifat bahosini pasaytirmaydi.</div>
+      <div class="grid grid-2 s5-tracker-grid">${cards}</div>`;
+  }
+  function s5RenderToday() {
+    const s = selectedDate, info = engineModeInfo(s);
+    if (info.mode === 'holiday_unplanned') return s5OriginalRenderToday();
+    const tasks = s5GetAllTasks().filter(t => t.date === s);
+    const stats = s5Stats(tasks);
+    const focus = tasks.find(t => s5Status(t) === 'in_progress') || tasks.find(t => s5Status(t) === 'pending') || tasks[0];
+    const schedule = expandedSchedule(s);
+    const completedMinutes = tasks.filter(t => s5Status(t) === 'completed').reduce((n,t)=>n+s5ActualMinutes(t),0);
+    const taskRows = tasks.map(t => {
+      const r = s5Record(t), status = s5Status(t), isDone = status === 'completed';
+      return `<div class="task-row ${isDone ? 'is-done' : ''}"><button class="check-btn ${isDone ? 'done' : ''}" data-action="score-task" data-id="${esc(t.id)}" aria-label="Vazifani baholash">${isDone ? '✓' : ''}</button><div><div class="task-title">${esc(t.title)}</div><div class="task-meta"><span class="task-tag">${esc(s5EscTrack(t.trackId))}</span><span>${t.start}–${t.end}</span><span class="s5-status ${status}">${s5TaskStatusLabel(status)}</span>${isDone ? `<span>· ${r.quality}/10 sifat</span>` : ''}</div></div><div class="s5-today-actions">${status !== 'completed' ? `<button class="task-action" data-action="s5-set-status" data-id="${esc(t.id)}" data-status="in_progress">Boshlash</button>` : ''}<button class="task-action" data-action="score-task" data-id="${esc(t.id)}">${isDone ? 'Bahoni yangilash' : 'Baholash'}</button></div></div>`;
+    }).join('');
+    const totalMinutes = tasks.filter(t => !['skipped','cancelled'].includes(s5Status(t))).reduce((n,t)=>n+t.minutes,0);
+    return `${pageHead('01', 'Bir kun. Aniq maqsad.', 'Bugungi jadval, vazifalar, fokus va haqiqiy natijalar yagona ish maydonida.', '<button class="btn" data-action="go-calendar">Kalendar ↗</button><button class="btn btn-dark" data-action="s5-add-task">＋ Vazifa qo‘shish</button>')}
+      <section class="hero"><div class="hero-copy"><div><div class="eyebrow">${fmtDate(s)} · ${weekday(s)} · STUDYOS CORE APP</div><h1>Bugun<br>nimaga e’tibor<br>beramiz?</h1><p class="hero-lead">Python va IOAI — asosiy texnik fokus. Matematika va English esa barqaror poydevor.</p></div><div class="hero-meta">${modePill(s)}<span class="pill">${stats.completed}/${stats.total} vazifa bajarildi</span></div></div><div class="hero-art"><div class="focus-card"><div class="focus-top"><span>ASOSIY FOKUS</span><span>01 / 04</span></div><h3>${esc(focus?.title || 'Bugungi vazifalar')}</h3><div class="focus-time">${focus ? `${focus.start} — ${focus.end} · ${durationLabel(focus.minutes)}` : 'Dam olish / moslashuv'}</div><div class="focus-line"><span style="width:${stats.pct}%"></span></div><div class="focus-top" style="margin-top:9px"><span>DAILY COMPLETION</span><b>${stats.pct}%</b></div></div></div></section>
+      <div class="grid grid-4 s5-metric-grid" style="margin-top:14px"><div class="card metric"><div class="metric-label">Bugungi vazifalar</div><div class="metric-value num">${stats.total.toString().padStart(2,'0')}</div><div class="metric-foot">Rejalashtirilgan</div></div><div class="card metric"><div class="metric-label">Rejadagi o‘quv vaqti</div><div class="metric-value num">${durationLabel(totalMinutes)}</div><div class="metric-foot">O‘tkazilganlar chiqarilgan</div></div><div class="card metric"><div class="metric-label">Haqiqiy fokus</div><div class="metric-value num">${durationLabel(Math.round(stats.focusSeconds / 60))}</div><div class="metric-foot">Pomodoro orqali o‘lchangan</div></div><div class="card metric"><div class="metric-label">Bajarilish</div><div class="metric-value num">${stats.pct}%</div><div class="metric-foot">${stats.completed} / ${stats.total}</div></div></div>
+      <div class="section-row"><h2>Kunlik boshqaruv</h2><span class="section-kicker">SCHEDULE / TASKS</span></div>
+      <div class="schedule-layout"><section class="card"><div class="card-pad" style="padding-bottom:8px"><div class="card-title">Kun tartibi</div><div class="card-sub">Vaqt bloklari · ${esc(modeLabel(s))}</div></div><div class="timeline">${schedule.map(b=>{const [a,z,t]=b,dur=blockDuration(a,z),study=['ECA','Matematika','English','Review'].includes(taskCategory(t));return `<div class="time-row ${study?'study':''}"><div class="time-label">${a}<br>${z}</div><div class="time-rail"><i class="time-dot"></i></div><div class="time-copy"><strong>${esc(t)}</strong><small>${esc(taskCategory(t))}</small></div><div class="duration">${durationLabel(dur)}</div></div>`}).join('')}</div></section>
+      <section class="card"><div class="card-pad" style="padding-bottom:8px"><div class="card-title">Bugungi vazifalar</div><div class="card-sub">Boshlash, bajarish va sifatini baholash.</div></div><div class="task-list">${taskRows || '<div class="empty-note">Bugun uchun o‘quv vazifalari yo‘q.</div>'}</div><div class="s5-task-list-footer"><button class="btn btn-sm" data-action="s5-open-tasks">Barcha vazifalar ↗</button></div></section></div>
+      ${s5RenderPomodoro(tasks)}
+      <div class="section-row"><h2>Yo‘nalishlar</h2><span class="section-kicker">TRACKER SNAPSHOT</span></div><div class="grid grid-3">${S5_TRACKS.slice(0,3).map(tr=>{const ts=tasks.filter(t=>t.trackId===tr.id),st=s5Stats(ts);return `<button class="card card-pad s5-mini-track" data-action="s5-filter-track" data-track="${tr.id}"><div class="eyebrow">${tr.group}</div><b>${esc(tr.title)}</b><div class="s5-progress"><span style="width:${st.pct}%;background:${tr.color}"></span></div><div class="small muted">${st.completed}/${st.total} · ${st.pct}%</div></button>`}).join('')}</div>`;
+  }
+
+  function s5RenderPomodoro(tasks) {
+    const t = state.pomodoro || s5DefaultPomodoro();
+    const selectedTaskId = t.taskId || tasks.find(x => ['pending','in_progress'].includes(s5Status(x)))?.id || '';
+    const taskOptions = tasks.filter(x => !['completed','skipped','cancelled'].includes(s5Status(x))).map(x => `<option value="${esc(x.id)}" ${x.id === selectedTaskId ? 'selected' : ''}>${esc(x.title)}</option>`).join('');
+    const remaining = s5RemainingSeconds();
+    const mm = String(Math.floor(remaining/60)).padStart(2,'0'), ss = String(remaining%60).padStart(2,'0');
+    const progress = t.durationSec ? Math.max(0, Math.min(100, (1 - remaining / t.durationSec) * 100)) : 0;
+    return `<div class="section-row"><h2>Fokus taymeri</h2><span class="section-kicker">POMODORO / TIME TRACKING</span></div><section class="card card-pad s5-pomodoro"><div class="s5-pomo-left"><div class="eyebrow">${t.mode === 'focus' ? 'FOCUS SESSION' : 'BREAK SESSION'}</div><div class="s5-timer-display num" id="s5TimerDisplay">${mm}:${ss}</div><div class="s5-progress"><span id="s5TimerProgress" style="width:${progress}%"></span></div><div class="small muted" id="s5TimerCaption">${t.running ? 'Taymer ishlayapti — boshqa bo‘limga o‘tsang ham davom etadi.' : t.mode === 'focus' ? 'Fokus vaqtini tanla va vazifa bilan bog‘la.' : 'Tanaffus vaqti. Bu fokus daqiqalariga qo‘shilmaydi.'}</div></div><div class="s5-pomo-controls"><div class="field"><label for="s5FocusTask">Bog‘langan vazifa</label><select id="s5FocusTask" ${t.running ? 'disabled' : ''}><option value="">Vazifani tanlang</option>${taskOptions}</select></div><div class="s5-pomo-presets"><button class="btn btn-sm ${t.durationSec===1500&&t.mode==='focus'?'btn-dark':''}" data-action="s5-pomo-preset" data-mode="focus" data-minutes="25">25 daq</button><button class="btn btn-sm ${t.durationSec===3000&&t.mode==='focus'?'btn-dark':''}" data-action="s5-pomo-preset" data-mode="focus" data-minutes="50">50 daq</button><button class="btn btn-sm ${t.mode==='break'?'btn-dark':''}" data-action="s5-pomo-preset" data-mode="break" data-minutes="5">5 daq tanaffus</button></div><div class="s5-pomo-buttons"><button class="btn btn-dark" data-action="s5-pomo-toggle">${t.running ? 'Pauza' : 'Boshlash'}</button><button class="btn" data-action="s5-pomo-stop">Sessiyani saqlash</button><button class="btn btn-ghost" data-action="s5-pomo-reset">Qayta boshlash</button></div></div></section>`;
+  }
+  function s5RemainingSeconds() {
+    const t = state.pomodoro || s5DefaultPomodoro();
+    if (!t.running || !t.startedAt) return Math.max(0, Number(t.remainingSec) || 0);
+    return Math.max(0, Math.ceil((Number(t.deadlineAt) - Date.now()) / 1000));
+  }
+  function s5ElapsedSeconds() {
+    const t = state.pomodoro || s5DefaultPomodoro();
+    const active = t.running && t.startedAt ? Math.max(0, Math.floor((Date.now() - Number(t.startedAt)) / 1000)) : 0;
+    return Math.max(0, Number(t.elapsedBefore) || 0) + active;
+  }
+  function s5PersistPomodoro() { state.pomodoro.updatedAt = new Date().toISOString(); saveState(); }
+  function s5CommitFocusSession(completed = false) {
+    const t = state.pomodoro;
+    const elapsed = s5ElapsedSeconds();
+    const task = t.taskId ? s5FindTask(t.taskId) : null;
+    if (t.mode === 'focus' && elapsed > 0) {
+      const session = { id: `focus-${Date.now()}-${Math.random().toString(36).slice(2,6)}`, date: selectedDate, taskId: task?.id || null, taskTitle: task?.title || 'Bog‘langan vazifa yo‘q', trackId: task?.trackId || null, mode: 'focus', plannedSeconds: t.durationSec, actualSeconds: elapsed, startedAt: t.sessionStartedAt || new Date(Date.now()-elapsed*1000).toISOString(), endedAt: new Date().toISOString(), completed: !!completed };
+      state.focusSessions.push(session);
+      if (task) {
+        const old = s5Record(task);
+        state.records[task.id] = { ...old, date: task.date, title: task.title, category: task.category, trackId: task.trackId, status: old.status === 'completed' ? 'completed' : 'in_progress', focusSeconds: (Number(old.focusSeconds) || 0) + elapsed, actualSeconds: (Number(old.actualSeconds) || 0) + elapsed, updatedAt: new Date().toISOString() };
+      }
+    }
+    state.pomodoro = s5DefaultPomodoro();
+    s5PersistPomodoro();
+    render();
+    toast(t.mode === 'focus' ? `Fokus sessiyasi saqlandi: ${durationLabel(Math.round(elapsed/60))}.` : 'Tanaffus yakunlandi.');
+  }
+  function s5TimerComplete() {
+    if (!state.pomodoro.running) return;
+    const t = state.pomodoro;
+    t.elapsedBefore = Number(t.elapsedBefore || 0) + Math.max(0, Math.floor((Date.now() - Number(t.startedAt || Date.now())) / 1000));
+    t.remainingSec = 0; t.running = false; t.startedAt = null; t.deadlineAt = null;
+    if (t.mode === 'focus') {
+      // Commit uses the already accumulated elapsed time; no additional active segment remains.
+      const total = t.elapsedBefore;
+      const task = t.taskId ? s5FindTask(t.taskId) : null;
+      if (total > 0) {
+        state.focusSessions.push({ id: `focus-${Date.now()}`, date: selectedDate, taskId: task?.id || null, taskTitle: task?.title || 'Bog‘langan vazifa yo‘q', trackId: task?.trackId || null, mode: 'focus', plannedSeconds: t.durationSec, actualSeconds: total, startedAt: t.sessionStartedAt || new Date(Date.now()-total*1000).toISOString(), endedAt: new Date().toISOString(), completed: true });
+        if (task) { const old=s5Record(task); state.records[task.id]={...old,date:task.date,title:task.title,category:task.category,trackId:task.trackId,status:old.status==='completed'?'completed':'in_progress',focusSeconds:(Number(old.focusSeconds)||0)+total,actualSeconds:(Number(old.actualSeconds)||0)+total,updatedAt:new Date().toISOString()}; }
+      }
+      state.pomodoro = s5DefaultPomodoro();
+      saveState(); render(); toast('Pomodoro yakunlandi. Fokus vaqti vazifaga yozildi.');
+    } else {
+      state.pomodoro = s5DefaultPomodoro(); saveState(); render(); toast('Tanaffus tugadi. Keyingi fokusga tayyorlan.');
+    }
+  }
+  function s5StartPauseTimer() {
+    const t = state.pomodoro;
+    if (t.running) {
+      const remaining = s5RemainingSeconds();
+      const elapsed = Math.max(0, Number(t.durationSec) - remaining - Number(t.elapsedBefore || 0));
+      t.elapsedBefore = Number(t.elapsedBefore || 0) + Math.max(0, Math.floor((Date.now() - Number(t.startedAt || Date.now()))/1000));
+      t.remainingSec = remaining; t.running = false; t.startedAt = null; t.deadlineAt = null;
+      s5PersistPomodoro(); s5UpdateTimerUI(); return;
+    }
+    if (t.mode === 'focus') {
+      const selectedTask = document.getElementById('s5FocusTask')?.value || t.taskId;
+      if (!selectedTask || !s5FindTask(selectedTask)) { toast('Fokus sessiyasidan oldin vazifani tanlang.'); return; }
+      if (['completed','skipped','cancelled'].includes(s5Status(s5FindTask(selectedTask)))) { toast('Bu vazifa faol emas. Boshqa vazifani tanlang.'); return; }
+      t.taskId = selectedTask;
+    }
+    if (!t.remainingSec || t.remainingSec <= 0) t.remainingSec = t.durationSec;
+    t.running = true; t.startedAt = Date.now(); t.deadlineAt = Date.now() + t.remainingSec * 1000;
+    if (!t.sessionStartedAt) t.sessionStartedAt = new Date().toISOString();
+    s5PersistPomodoro(); s5UpdateTimerUI();
+  }
+  function s5StopTimer() {
+    const t = state.pomodoro;
+    if (t.running) {
+      t.elapsedBefore = Number(t.elapsedBefore || 0) + Math.max(0, Math.floor((Date.now() - Number(t.startedAt || Date.now()))/1000));
+      t.running = false; t.startedAt = null; t.deadlineAt = null;
+    }
+    if (t.mode === 'focus' && t.elapsedBefore >= 60) s5CommitFocusSession(false);
+    else { state.pomodoro = s5DefaultPomodoro(); saveState(); render(); toast('Sessiya saqlanmadi: 1 daqiqadan kam fokus vaqti.'); }
+  }
+  function s5SetPomodoro(mode, minutes) {
+    if (state.pomodoro.running) { toast('Avval joriy taymerni pauza qil.'); return; }
+    const mins = Math.max(1, Math.min(120, Number(minutes) || 25));
+    state.pomodoro = { ...s5DefaultPomodoro(), mode: mode === 'break' ? 'break' : 'focus', durationSec: mins*60, remainingSec: mins*60, taskId: state.pomodoro.taskId || '' };
+    saveState(); render();
+  }
+  function s5UpdateTimerUI() {
+    const display = document.getElementById('s5TimerDisplay');
+    if (!display) return;
+    const remaining = s5RemainingSeconds();
+    display.textContent = `${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
+    const p = document.getElementById('s5TimerProgress');
+    if (p) p.style.width = `${Math.max(0, Math.min(100, (1 - remaining / state.pomodoro.durationSec) * 100))}%`;
+    const caption = document.getElementById('s5TimerCaption');
+    if (caption) caption.textContent = state.pomodoro.running ? 'Taymer ishlayapti — bo‘lim almashtirsang ham davom etadi.' : 'Fokus vaqti faqat saqlangan sessiyalarda haqiqiy vaqtga qo‘shiladi.';
+  }
+  function s5TimerTick() {
+    if (!state.pomodoro.running) return;
+    if (s5RemainingSeconds() <= 0) { s5TimerComplete(); return; }
+    s5UpdateTimerUI();
+  }
+  function s5StartTimerTicker() {
+    if (s5TimerInterval) clearInterval(s5TimerInterval);
+    s5TimerInterval = setInterval(s5TimerTick, 500);
+  }
+
+  function s5Render() {
+    if (route === 'tasks') { updateHeader(); document.getElementById('viewRoot').innerHTML = s5RenderTasks(); }
+    else if (route === 'trackers') { updateHeader(); document.getElementById('viewRoot').innerHTML = s5RenderTrackers(); }
+    else s5OriginalRender();
+    s5UpdateTimerUI();
+  }
+  updateHeader = function () {
+    s5OriginalUpdateHeader();
+    const names = { tasks: 'Vazifalar', trackers: 'Trackers' };
+    if (names[route]) document.getElementById('crumbCurrent').textContent = names[route];
+    document.querySelectorAll('[data-route]').forEach(b => b.classList.toggle('active', b.dataset.route === route));
+  };
+  render = s5Render;
+  renderToday = s5RenderToday;
+  renderSettings = function () {
+    return s5OriginalSettings().replaceAll('Stage 4', 'Stage 5').replaceAll('Kalendar va rejalar', 'Core App · v0.5').replace('localStorage xotirasi', 'localStorage xotirasi (schema v2, oldingi versiyalardan ko‘chiriladigan)').replace('IndexedDB, Service Worker va production PWA tekshiruvlari keyingi bosqichlarda amalga oshiriladi.', 'Stage 5 Core App faol: vazifalar, trackerlar, ballar va Pomodoro birlashtirilgan. IndexedDB va installable PWA keyingi bosqichlarda amalga oshiriladi.');
+  };
+  renderEca = function () {
+    const base = s5OriginalEca();
+    const all = s5GetAllTasks();
+    const mini = `<div class="section-row"><h2>ECA natijalari</h2><span class="section-kicker">FOUR ACTIVITY TRACKERS</span></div><div class="grid grid-4 s5-eca-stats">${S5_TRACKS.filter(x=>x.group==='ECA').map(t=>{const a=all.filter(x=>x.trackId===t.id),st=s5Stats(a);return `<button class="card card-pad s5-mini-track" data-action="s5-filter-track" data-track="${t.id}"><div class="eyebrow">${t.group}</div><b>${esc(t.title)}</b><div class="s5-progress"><span style="width:${st.pct}%;background:${t.color}"></span></div><div class="small muted">${st.completed}/${st.total} bajarildi · ${st.pct}%</div></button>`}).join('')}</div>`;
+    return base + mini;
+  };
+  renderAnalytics = function () {
+    const base = s5OriginalAnalytics();
+    const sessions = state.focusSessions.filter(x => x.mode === 'focus');
+    const total = sessions.reduce((n,x)=>n+(Number(x.actualSeconds)||0),0);
+    const count = sessions.length;
+    const s = `<div class="section-row"><h2>Fokus vaqti — real o‘lchov</h2><span class="section-kicker">${count} SESSIYA</span></div><section class="card card-pad"><div class="grid grid-3"><div><div class="metric-label">Jami fokus</div><div class="metric-value num">${durationLabel(Math.round(total/60))}</div></div><div><div class="metric-label">Pomodoro sessiyalari</div><div class="metric-value num">${count}</div></div><div><div class="metric-label">Sessiya o‘rtachasi</div><div class="metric-value num">${count ? durationLabel(Math.round(total/60/count)) : '—'}</div></div></div><div class="small muted" style="margin-top:8px">Faqat yakunlangan yoki qo‘lda saqlangan fokus sessiyalari qo‘shiladi. Tanaffuslar hisoblanmaydi.</div></section>`;
+    return base + s;
+  };
+  renderMore = function () {
+    return s5OriginalMore().replace('<div class="grid grid-2">', '<div class="grid grid-2"><button class="card card-pad" data-action="s5-open-tasks" style="text-align:left"><div class="eyebrow">05</div><h2 class="section-title">Vazifalar ↗</h2><p class="small muted">Status, muddat, ustuvorlik va baholash.</p></button><button class="card card-pad" data-action="s5-open-trackers" style="text-align:left"><div class="eyebrow">06</div><h2 class="section-title">Learning Trackers ↗</h2><p class="small muted">ECA, English va matematika ko‘rsatkichlari.</p></button>');
+  };
+
+  // Add navigation routes without changing Stage 4 calendar or template data.
+  const sideNav = document.getElementById('sideNav');
+  if (sideNav && !sideNav.querySelector('[data-route="tasks"]')) {
+    const b = document.createElement('button'); b.className='nav-btn'; b.dataset.route='tasks'; b.innerHTML='<span class="nav-symbol">✓</span> Vazifalar';
+    sideNav.insertBefore(b, sideNav.querySelector('[data-route="calendar"]'));
+  }
+  if (sideNav && !sideNav.querySelector('[data-route="trackers"]')) {
+    const b = document.createElement('button'); b.className='nav-btn'; b.dataset.route='trackers'; b.innerHTML='<span class="nav-symbol">◉</span> Trackers';
+    sideNav.insertBefore(b, sideNav.querySelector('[data-route="analytics"]'));
+  }
+  const mobileNav = document.getElementById('mobileNav');
+  if (mobileNav && !mobileNav.querySelector('[data-route="tasks"]')) {
+    const b = document.createElement('button'); b.dataset.route='tasks'; b.innerHTML='<span class="nav-symbol">✓</span>Vazifalar';
+    mobileNav.insertBefore(b, mobileNav.querySelector('[data-route="calendar"]'));
+  }
+  if (mobileNav) mobileNav.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))';
+  const chip = document.querySelector('.offline-chip'); if (chip) chip.innerHTML = '<i class="dot"></i> StudyOS · v1.2.1';
+  const profileSub = document.querySelector('.profile-sub'); if (profileSub) profileSub.textContent = 'StudyOS · v1.2.1';
+
+  // Actions. Existing Stage 4 actions fall through unchanged.
+  handleAction = function (btn) {
+    const a = btn.dataset.action, id = btn.dataset.id;
+    if (a === 's5-open-tasks') { navigate('tasks'); return; }
+    if (a === 's5-open-trackers') { navigate('trackers'); return; }
+    if (a === 's5-add-task') { s5TaskModal(); return; }
+    if (a === 's5-save-task') { s5SaveTask(btn); return; }
+    if (a === 's5-edit-task') { s5EditTask(id); return; }
+    if (a === 's5-delete-task') { s5DeleteTask(id); return; }
+    if (a === 's5-save-score') { s5SaveScore(id); return; }
+    if (a === 's5-set-status') {
+      if (s5SetTaskStatus(id, btn.dataset.status)) { render(); toast(`Vazifa holati: ${s5TaskStatusLabel(btn.dataset.status)}.`); }
+      return;
+    }
+    if (a === 's5-filter-track') { s5TaskScope='all'; s5TaskTrack=btn.dataset.track || 'all'; s5TaskQuery=''; navigate('tasks'); return; }
+    if (a === 's5-pomo-preset') { s5SetPomodoro(btn.dataset.mode, Number(btn.dataset.minutes)*1); return; }
+    if (a === 's5-pomo-toggle') { s5StartPauseTimer(); render(); return; }
+    if (a === 's5-pomo-stop') { s5StopTimer(); return; }
+    if (a === 's5-pomo-reset') { if (state.pomodoro.running) { toast('Taymerni avval pauza qiling.'); return; } const old=state.pomodoro; state.pomodoro={...s5DefaultPomodoro(),mode:old.mode,durationSec:old.durationSec,remainingSec:old.durationSec,taskId:old.taskId||''}; saveState(); render(); return; }
+    s5OriginalHandleAction(btn);
+  };
+
+  // Quick add on the top bar uses the full Core App form.
+  const quickAdd = document.getElementById('quickAddBtn');
+  if (quickAdd) { const freshQuickAdd = quickAdd.cloneNode(true); quickAdd.replaceWith(freshQuickAdd); freshQuickAdd.addEventListener('click', () => s5TaskModal()); }
+  addTaskModal = s5TaskModal;
+
+  // Route controls and form controls.
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 's5TaskScope') { s5TaskScope=e.target.value; render(); }
+    if (e.target.id === 's5TaskTrackFilter') { s5TaskTrack=e.target.value; render(); }
+    if (e.target.id === 's5FocusTask') { if (!state.pomodoro.running) { state.pomodoro.taskId=e.target.value; saveState(); } }
+  });
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 's5TaskSearch') {
+      s5TaskQuery=e.target.value;
+      const q=s5TaskQuery.toLowerCase().trim();
+      document.querySelectorAll('[data-task-row]').forEach(row=>{ row.hidden = !!q && !row.textContent.toLowerCase().includes(q); });
+      const count=document.querySelector('.section-row .section-kicker'); if(count) count.textContent=`${Array.from(document.querySelectorAll('[data-task-row]')).filter(x=>!x.hidden).length} TA NATIJA`;
+    }
+  });
+
+  // Import is intercepted in capture phase so Stage 4's schema-1 handler cannot strip Core App fields.
+  document.addEventListener('change', async function (e) {
+    if (e.target.id !== 'importFile') return;
+    e.stopImmediatePropagation();
+    const file=e.target.files?.[0]; if(!file) return;
+    try {
+      const payload=JSON.parse(await file.text());
+      const incoming=payload.state || payload;
+      if (!incoming || typeof incoming !== 'object' || !incoming.records || !Array.isArray(incoming.customTasks) || !Array.isArray(incoming.errors)) throw new Error('invalid backup');
+      if (!confirm('Backupdagi ma’lumotlarni joriy StudyOS ma’lumotlari bilan almashtirasizmi?')) return;
+      state=s5NormalizeState(incoming); saveState(); render(); toast('StudyOS backup muvaffaqiyatli tiklandi.');
+    } catch (err) { toast('Backup fayli noto‘g‘ri yoki buzilgan.'); }
+    finally { e.target.value=''; }
+  }, true);
+
+  exportJSON = function () {
+    const payload={app:'StudyOS Core App',version:S5_VERSION,schemaVersion:2,exportedAt:new Date().toISOString(),timezone:'Asia/Tashkent',range:{start:'2026-12-23',end:'2027-05-31'},state};
+    downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'studyos-core-backup-v1.1.0.json');
+    toast('Core App JSON backup tayyor.');
+  };
+  exportCSV = function () {
+    const rows=[['date','task_id','task','track_id','category','status','priority','planned_minutes','actual_minutes_reported','focus_seconds','quality','usefulness','due_date','note']];
+    for(const task of s5GetAllTasks()){
+      const r=s5Record(task);
+      rows.push([task.date,task.id,task.title,task.trackId,task.category,r.status||'pending',task.priority,task.minutes,s5ActualMinutes(task),s5ActualFocusSeconds(task),r.quality??'',r.usefulness??'',task.dueDate,r.note||task.note||'']);
+    }
+    const csv=rows.map(row=>row.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+    downloadBlob(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'studyos-core-tasks-v1.2.1.csv');
+    toast('Barcha vazifalar CSV formatida eksport qilindi.');
+  };
+
+  // Reset must reset the new schema as well.
+  const oldHandleAction = handleAction;
+  handleAction = function (btn) {
+    if (btn.dataset.action === 'reset-data') {
+      if (!confirm('Barcha vazifa natijalari, baholar, fokus sessiyalari, xatolar va reviewlar o‘chirilsinmi? Kalendar va rejalar saqlanadi.')) return;
+      const preservedSettings = state.settings || {}; state=s5NormalizeState({settings:preservedSettings}); saveState(); render(); toast('StudyOS ish ma’lumotlari tozalandi. Rejalar saqlangan.'); return;
+    }
+    oldHandleAction(btn);
+  };
+
+  // Upgrade completion stats so skipped/cancelled items are excluded consistently.
+  completionStats = function (date) {
+    const tasks=plannedTasks(date).map(s5Meta);
+    const included=tasks.filter(t=>!['skipped','cancelled'].includes(s5Status(t)));
+    const done=included.filter(t=>s5Status(t)==='completed').length;
+    return {total:included.length,done,pct:included.length?Math.round(done/included.length*100):0};
+  };
+
+  // Add a track summary link to the existing More panel and update route names.
+  updateHeader();
+  s5StartTimerTicker();
+  render();
+})();
+
+</script>
+<link rel="stylesheet" href="analytics-error.css">
+<script src="analytics-error.js"></script>
+<link rel="stylesheet" href="reliability.css">
+<script src="reliability.js"></script>
+<script src="./stage9.js"></script>
+</body>
+</html>

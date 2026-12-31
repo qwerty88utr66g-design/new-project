@@ -1,0 +1,3 @@
+StudyOS v1.2.1
+Master workload and 2027 roadmap update — 2026-12-31
+Existing app architecture and storage schema preserved.

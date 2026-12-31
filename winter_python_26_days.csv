@@ -1,0 +1,27 @@
+﻿date,weekday,day_status,topic,deliverable
+2026-12-23,Chorshanba,standard,"Python muhiti, editor, terminal va birinchi dastur",Ishlaydigan Hello World; terminaldan ishga tushirish; faylni saqlash.
+2026-12-24,Payshanba,standard,Variables va asosiy data types,"int, float, str, bool; type() va oddiy type conversion mashqlari."
+2026-12-25,Juma,standard,"Input, output va strings","input(), print(), f-string va matnni qayta ishlash mini-dasturi."
+2026-12-26,Shanba,standard,Operators va expressions,"Arithmetic, comparison, logical operators bo‘yicha mashqlar."
+2026-12-27,Yakshanba,light_review,Yengil review: 1-blok,"23–26 dekabr mavzularidan mini-test, xato qaydi va tuzatish."
+2026-12-28,Dushanba,standard,"if, elif, else",Shartli mantiq bo‘yicha 5–8 mustaqil mashq.
+2026-12-29,Seshanba,standard,Boolean va logical operators,"Murakkab shartlar, and/or/not va truth-table mashqlari."
+2026-12-30,Chorshanba,standard,while loops,"Takrorlash, stop condition va cheksiz siklni oldini olish."
+2026-12-31,Payshanba,personal_rest,Yangi yil arafasi — to‘liq rejasiz shaxsiy dam kuni,"Majburiy Python, IOAI, matematika, English/Writing yoki ECA yo‘q. Vazifa 0; missed-task, streak yoki completion jarimasi yo‘q."
+2027-01-01,Juma,light_review,Yengil review va rasmiy bayram kuni,"Qisqa, ixtiyoriy takrorlash; yangi og‘ir mavzu yo‘q."
+2027-01-02,Shanba,standard,Functions va parameters,Parametrli funksiyalar to‘plami; kichik masalalarni funksiyalarga ajratish.
+2027-01-03,Yakshanba,light_review,Yengil review: conditions va loops,if/else va sikllar bo‘yicha mini-test; Error Log.
+2027-01-04,Dushanba,standard,"return, scope va function design",Bir nechta funksiyadan tashkil topgan kichik dastur.
+2027-01-05,Seshanba,standard,Lists va tuples,"Indexing, slicing, append, iteration va tuple mashqlari."
+2027-01-06,Chorshanba,standard,Dictionaries va sets,"Key-value, lookup, unikal qiymatlar va amaliy mashqlar."
+2027-01-07,Payshanba,standard,Exceptions va error handling,try/except/else/finally; foydalanuvchi inputini himoyalash.
+2027-01-08,Juma,standard,Debugging va traceback o‘qish,Ataylab xato qo‘yilgan dasturda sababni topish va tuzatish.
+2027-01-09,Shanba,standard,"Modules, imports va project structure",Kodini bir necha modulga ajratilgan mini-loyiha.
+2027-01-10,Yakshanba,light_review,Yengil review: functions va collections,"Functions, list, dict bo‘yicha mini-test va xato tahlili."
+2027-01-11,Dushanba,standard,Standard library asoslari,"pathlib, datetime, math kabi modullar bilan amaliy mashqlar."
+2027-01-12,Seshanba,standard,File I/O,"Faylga yozish, fayldan o‘qish, with open() ishlatish."
+2027-01-13,Chorshanba,standard,CSV va JSON,"CSV/JSON ma’lumotni o‘qish, tekshirish va qayta yozish."
+2027-01-14,Payshanba,standard,Unit testing asoslari,Kichik funksiyalar uchun assert va unittest asoslari.
+2027-01-15,Juma,standard,"OOP: class, object, methods","Oddiy class, object, attribute va method yozish."
+2027-01-16,Shanba,standard,Mini-loyiha: CSV data analyzer,"Python’da CSV o‘qish, tozalash, agregatsiya va natija jadvali; kod, test, README."
+2027-01-17,Yakshanba,light_review,Final review va diagnostic,Fundamental mavzular bo‘yicha yakuniy diagnostika va keyingi IOAI/Python roadmap.

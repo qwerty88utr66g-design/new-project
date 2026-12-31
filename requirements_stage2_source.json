@@ -1,0 +1,1234 @@
+{
+  "product": "StudyOS",
+  "version": "1.2.1",
+  "timezone": "Asia/Tashkent",
+  "plans": [
+    {
+      "id": "winter_special",
+      "name": "Qishki maxsus reja",
+      "start": "2026-12-23",
+      "end": "2027-01-17",
+      "inclusive_days": 26,
+      "python_ioai_minutes": 130,
+      "secondary_eca_minutes": 45,
+      "eca_total_minutes": 175,
+      "math_minutes": "80 min (Dush/Cho/Jum), 105 min (Sesh/Pay/Shan)",
+      "english_minutes": 190,
+      "personal_writing_minutes": 30,
+      "historical_preservation": "23–30 dekabr 2026 oldingi schedule va user records saqlanadi; 31 dekabr locked rest."
+    },
+    {
+      "id": "school_day",
+      "name": "Maktab bor kunlari",
+      "start": "2027-01-18",
+      "end": "2027-05-25",
+      "weekly_school_days": [
+        "Dushanba",
+        "Seshanba",
+        "Chorshanba",
+        "Payshanba",
+        "Juma",
+        "Shanba"
+      ],
+      "python_ioai_minutes": "90 min M/W/F + ECA 30; 120 min Tue/Thu/Sat",
+      "eca_total_minutes": 120,
+      "math_minutes": "80 min (Dush/Cho/Jum), 105 min (Sesh/Pay/Shan)",
+      "english_minutes": 180,
+      "english_breakdown": "Listening 15 + English core 115 + course/homework 50",
+      "personal_writing_minutes": 30
+    },
+    {
+      "id": "no_school",
+      "name": "Maktab yo‘q kunlari",
+      "trigger": "Yakshanba, 21–27 mart bahorgi ta’til, tasdiqlangan maktab dam kuni va 26–31 may",
+      "python_ioai_minutes": 130,
+      "secondary_eca_minutes": 45,
+      "eca_total_minutes": 175,
+      "math_minutes": "80 min (Dush/Cho/Jum), 105 min (Sesh/Pay/Shan)",
+      "english_minutes": 190,
+      "english_breakdown": "English core 115 + course/homework 75",
+      "personal_writing_minutes": 30
+    }
+  ],
+  "schedule_templates": {
+    "winter_standard": [
+      [
+        "21:40",
+        "06:00",
+        "Uyqu — 8 soat 20 daqiqa"
+      ],
+      [
+        "06:00",
+        "06:20",
+        "Uyg‘onish va tayyorgarlik"
+      ],
+      [
+        "06:20",
+        "08:30",
+        "Python + IOAI — 130 daqiqa"
+      ],
+      [
+        "08:30",
+        "09:15",
+        "Nonushta va dam — 45 daqiqa"
+      ],
+      [
+        "09:15",
+        "10:00",
+        "Open-Data Analysis — dataset / source tahlili — 45 daqiqa"
+      ],
+      [
+        "10:00",
+        "10:45",
+        "Tanaffus — 45 daqiqa"
+      ],
+      [
+        "10:45",
+        "11:00",
+        "Tayyorgarlik / o‘tish — 15 daqiqa"
+      ],
+      [
+        "11:00",
+        "12:30",
+        "Futbol / sayr / faol dam — 90 daqiqa"
+      ],
+      [
+        "12:30",
+        "13:55",
+        "Tushlik va dam — 85 daqiqa"
+      ],
+      [
+        "14:00",
+        "15:20",
+        "Mustaqil matematika — 80 daqiqa"
+      ],
+      [
+        "15:20",
+        "16:00",
+        "Review va Error Log — 40 daqiqa"
+      ],
+      [
+        "16:00",
+        "16:40",
+        "Uy ishlari — 40 daqiqa"
+      ],
+      [
+        "16:40",
+        "17:05",
+        "Moslashuvchan vaqt / dam — 25 daqiqa"
+      ],
+      [
+        "17:05",
+        "19:00",
+        "English — asosiy blok, 115 daqiqa"
+      ],
+      [
+        "19:00",
+        "19:05",
+        "O‘tish — 5 daqiqa"
+      ],
+      [
+        "19:05",
+        "19:35",
+        "Kechki ovqat — 30 daqiqa"
+      ],
+      [
+        "19:35",
+        "19:40",
+        "O‘tish — 5 daqiqa"
+      ],
+      [
+        "19:40",
+        "20:10",
+        "Personal Writing — 30 daqiqa"
+      ],
+      [
+        "20:10",
+        "21:25",
+        "English kursi va mustaqil amaliyot — 75 daqiqa"
+      ],
+      [
+        "21:25",
+        "21:40",
+        "Uyquga tayyorgarlik — 15 daqiqa"
+      ]
+    ],
+    "school_day": [
+      [
+        "21:00",
+        "05:00",
+        "Uyqu — 8 soat"
+      ],
+      [
+        "05:00",
+        "05:20",
+        "Uyg‘onish va tayyorgarlik"
+      ],
+      [
+        "05:20",
+        "06:50",
+        "Python / IOAI — 90 daqiqa"
+      ],
+      [
+        "06:50",
+        "07:20",
+        "Open-Data tahlili — 30 daqiqa"
+      ],
+      [
+        "07:20",
+        "07:50",
+        "Nonushta va maktabga tayyorgarlik"
+      ],
+      [
+        "07:50",
+        "13:15",
+        "Maktab — 325 daqiqa"
+      ],
+      [
+        "13:15",
+        "13:55",
+        "Tushlik va dam — 40 daqiqa"
+      ],
+      [
+        "14:00",
+        "15:20",
+        "Mustaqil matematika — 80 daqiqa"
+      ],
+      [
+        "15:20",
+        "15:45",
+        "Review — 25 daqiqa"
+      ],
+      [
+        "15:45",
+        "16:00",
+        "English Listening — 15 daqiqa"
+      ],
+      [
+        "16:00",
+        "16:40",
+        "Uy ishlari — 40 daqiqa"
+      ],
+      [
+        "16:40",
+        "17:05",
+        "Tanaffus / o‘tish — 25 daqiqa"
+      ],
+      [
+        "17:05",
+        "19:00",
+        "English — asosiy blok, 115 daqiqa"
+      ],
+      [
+        "19:00",
+        "19:05",
+        "O‘tish — 5 daqiqa"
+      ],
+      [
+        "19:05",
+        "19:35",
+        "Kechki ovqat — 30 daqiqa"
+      ],
+      [
+        "19:35",
+        "19:40",
+        "O‘tish — 5 daqiqa"
+      ],
+      [
+        "19:40",
+        "20:10",
+        "Personal Writing — 30 daqiqa"
+      ],
+      [
+        "20:10",
+        "21:00",
+        "English kursi va homework — 50 daqiqa"
+      ]
+    ],
+    "no_school_regular": [
+      [
+        "21:40",
+        "06:00",
+        "Uyqu — 8 soat 20 daqiqa"
+      ],
+      [
+        "06:00",
+        "06:20",
+        "Uyg‘onish va tayyorgarlik"
+      ],
+      [
+        "06:20",
+        "08:30",
+        "Python + IOAI — 130 daqiqa"
+      ],
+      [
+        "08:30",
+        "09:15",
+        "Nonushta va dam — 45 daqiqa"
+      ],
+      [
+        "09:15",
+        "10:00",
+        "Open-Data Analysis — dataset / source tahlili — 45 daqiqa"
+      ],
+      [
+        "10:00",
+        "10:45",
+        "Tanaffus — 45 daqiqa"
+      ],
+      [
+        "10:45",
+        "11:00",
+        "Tayyorgarlik / o‘tish — 15 daqiqa"
+      ],
+      [
+        "11:00",
+        "12:30",
+        "Futbol / sayr / faol dam — 90 daqiqa"
+      ],
+      [
+        "12:30",
+        "13:55",
+        "Tushlik va dam — 85 daqiqa"
+      ],
+      [
+        "14:00",
+        "15:20",
+        "Mustaqil matematika — 80 daqiqa"
+      ],
+      [
+        "15:20",
+        "16:00",
+        "Review va Error Log — 40 daqiqa"
+      ],
+      [
+        "16:00",
+        "16:40",
+        "Uy ishlari — 40 daqiqa"
+      ],
+      [
+        "16:40",
+        "17:05",
+        "Moslashuvchan vaqt / dam — 25 daqiqa"
+      ],
+      [
+        "17:05",
+        "19:00",
+        "English — asosiy blok, 115 daqiqa"
+      ],
+      [
+        "19:00",
+        "19:05",
+        "O‘tish — 5 daqiqa"
+      ],
+      [
+        "19:05",
+        "19:35",
+        "Kechki ovqat — 30 daqiqa"
+      ],
+      [
+        "19:35",
+        "19:40",
+        "O‘tish — 5 daqiqa"
+      ],
+      [
+        "19:40",
+        "20:10",
+        "Personal Writing — 30 daqiqa"
+      ],
+      [
+        "20:10",
+        "21:25",
+        "English kursi va mustaqil amaliyot — 75 daqiqa"
+      ],
+      [
+        "21:25",
+        "21:40",
+        "Uyquga tayyorgarlik — 15 daqiqa"
+      ]
+    ],
+    "sunday_light": [
+      [
+        "22:00",
+        "06:00",
+        "Uyqu — 8 soat"
+      ],
+      [
+        "06:00",
+        "06:20",
+        "Uyg‘onish va tayyorgarlik"
+      ],
+      [
+        "06:20",
+        "07:20",
+        "Python / IOAI — yengil review, 60 daqiqa"
+      ],
+      [
+        "07:20",
+        "08:30",
+        "Nonushta va dam — 70 daqiqa"
+      ],
+      [
+        "08:30",
+        "09:30",
+        "Matematika review — 60 daqiqa"
+      ],
+      [
+        "09:30",
+        "11:30",
+        "Futbol / oila / faol dam — 120 daqiqa"
+      ],
+      [
+        "11:30",
+        "12:10",
+        "Uy ishlari — 40 daqiqa"
+      ],
+      [
+        "12:10",
+        "12:30",
+        "Erkin vaqt — 20 daqiqa"
+      ],
+      [
+        "12:30",
+        "14:00",
+        "Tushlik va dam — 90 daqiqa"
+      ],
+      [
+        "14:00",
+        "15:00",
+        "English review — 60 daqiqa"
+      ],
+      [
+        "15:00",
+        "15:30",
+        "Personal Writing — 30 daqiqa"
+      ],
+      [
+        "15:30",
+        "16:00",
+        "Tanaffus — 30 daqiqa"
+      ],
+      [
+        "16:00",
+        "16:50",
+        "Ixtiyoriy o‘qish — 50 daqiqa"
+      ],
+      [
+        "16:50",
+        "18:20",
+        "Oila / sport / erkin vaqt — 90 daqiqa"
+      ],
+      [
+        "18:20",
+        "19:05",
+        "Erkin vaqt — 45 daqiqa"
+      ],
+      [
+        "19:05",
+        "19:35",
+        "Kechki ovqat — 30 daqiqa"
+      ],
+      [
+        "19:35",
+        "19:40",
+        "O‘tish — 5 daqiqa"
+      ],
+      [
+        "19:40",
+        "20:00",
+        "Haftalik review — 20 daqiqa"
+      ],
+      [
+        "20:00",
+        "22:00",
+        "Erkin vaqt va uyquga tayyorgarlik — 120 daqiqa"
+      ]
+    ],
+    "holiday_unplanned": []
+  },
+  "winter_curriculum": [
+    {
+      "date": "2026-12-23",
+      "day_status": "standard",
+      "deliverable": "Ishlaydigan Hello World; terminaldan ishga tushirish; faylni saqlash.",
+      "topic": "Python muhiti, editor, terminal va birinchi dastur",
+      "weekday": "Chorshanba"
+    },
+    {
+      "date": "2026-12-24",
+      "day_status": "standard",
+      "deliverable": "int, float, str, bool; type() va oddiy type conversion mashqlari.",
+      "topic": "Variables va asosiy data types",
+      "weekday": "Payshanba"
+    },
+    {
+      "date": "2026-12-25",
+      "day_status": "standard",
+      "deliverable": "input(), print(), f-string va matnni qayta ishlash mini-dasturi.",
+      "topic": "Input, output va strings",
+      "weekday": "Juma"
+    },
+    {
+      "date": "2026-12-26",
+      "day_status": "standard",
+      "deliverable": "Arithmetic, comparison, logical operators bo‘yicha mashqlar.",
+      "topic": "Operators va expressions",
+      "weekday": "Shanba"
+    },
+    {
+      "date": "2026-12-27",
+      "day_status": "light_review",
+      "deliverable": "23–26 dekabr mavzularidan mini-test, xato qaydi va tuzatish.",
+      "topic": "Yengil review: 1-blok",
+      "weekday": "Yakshanba"
+    },
+    {
+      "date": "2026-12-28",
+      "day_status": "standard",
+      "deliverable": "Shartli mantiq bo‘yicha 5–8 mustaqil mashq.",
+      "topic": "if, elif, else",
+      "weekday": "Dushanba"
+    },
+    {
+      "date": "2026-12-29",
+      "day_status": "standard",
+      "deliverable": "Murakkab shartlar, and/or/not va truth-table mashqlari.",
+      "topic": "Boolean va logical operators",
+      "weekday": "Seshanba"
+    },
+    {
+      "date": "2026-12-30",
+      "day_status": "standard",
+      "deliverable": "Takrorlash, stop condition va cheksiz siklni oldini olish.",
+      "topic": "while loops",
+      "weekday": "Chorshanba"
+    },
+    {
+      "date": "2026-12-31",
+      "day_status": "personal_rest",
+      "deliverable": "Majburiy Python, IOAI, matematika, English/Writing yoki ECA yo‘q. Vazifa 0; missed-task, streak yoki completion jarimasi yo‘q.",
+      "topic": "Yangi yil arafasi — to‘liq rejasiz shaxsiy dam kuni",
+      "weekday": "Payshanba"
+    },
+    {
+      "date": "2027-01-01",
+      "day_status": "light_review",
+      "deliverable": "Qisqa, ixtiyoriy takrorlash; yangi og‘ir mavzu yo‘q.",
+      "topic": "Yengil review va rasmiy bayram kuni",
+      "weekday": "Juma"
+    },
+    {
+      "date": "2027-01-02",
+      "day_status": "standard",
+      "deliverable": "Parametrli funksiyalar to‘plami; kichik masalalarni funksiyalarga ajratish.",
+      "topic": "Functions va parameters",
+      "weekday": "Shanba"
+    },
+    {
+      "date": "2027-01-03",
+      "day_status": "light_review",
+      "deliverable": "if/else va sikllar bo‘yicha mini-test; Error Log.",
+      "topic": "Yengil review: conditions va loops",
+      "weekday": "Yakshanba"
+    },
+    {
+      "date": "2027-01-04",
+      "day_status": "standard",
+      "deliverable": "Bir nechta funksiyadan tashkil topgan kichik dastur.",
+      "topic": "return, scope va function design",
+      "weekday": "Dushanba"
+    },
+    {
+      "date": "2027-01-05",
+      "day_status": "standard",
+      "deliverable": "Indexing, slicing, append, iteration va tuple mashqlari.",
+      "topic": "Lists va tuples",
+      "weekday": "Seshanba"
+    },
+    {
+      "date": "2027-01-06",
+      "day_status": "standard",
+      "deliverable": "Key-value, lookup, unikal qiymatlar va amaliy mashqlar.",
+      "topic": "Dictionaries va sets",
+      "weekday": "Chorshanba"
+    },
+    {
+      "date": "2027-01-07",
+      "day_status": "standard",
+      "deliverable": "try/except/else/finally; foydalanuvchi inputini himoyalash.",
+      "topic": "Exceptions va error handling",
+      "weekday": "Payshanba"
+    },
+    {
+      "date": "2027-01-08",
+      "day_status": "standard",
+      "deliverable": "Ataylab xato qo‘yilgan dasturda sababni topish va tuzatish.",
+      "topic": "Debugging va traceback o‘qish",
+      "weekday": "Juma"
+    },
+    {
+      "date": "2027-01-09",
+      "day_status": "standard",
+      "deliverable": "Kodini bir necha modulga ajratilgan mini-loyiha.",
+      "topic": "Modules, imports va project structure",
+      "weekday": "Shanba"
+    },
+    {
+      "date": "2027-01-10",
+      "day_status": "light_review",
+      "deliverable": "Functions, list, dict bo‘yicha mini-test va xato tahlili.",
+      "topic": "Yengil review: functions va collections",
+      "weekday": "Yakshanba"
+    },
+    {
+      "date": "2027-01-11",
+      "day_status": "standard",
+      "deliverable": "pathlib, datetime, math kabi modullar bilan amaliy mashqlar.",
+      "topic": "Standard library asoslari",
+      "weekday": "Dushanba"
+    },
+    {
+      "date": "2027-01-12",
+      "day_status": "standard",
+      "deliverable": "Faylga yozish, fayldan o‘qish, with open() ishlatish.",
+      "topic": "File I/O",
+      "weekday": "Seshanba"
+    },
+    {
+      "date": "2027-01-13",
+      "day_status": "standard",
+      "deliverable": "CSV/JSON ma’lumotni o‘qish, tekshirish va qayta yozish.",
+      "topic": "CSV va JSON",
+      "weekday": "Chorshanba"
+    },
+    {
+      "date": "2027-01-14",
+      "day_status": "standard",
+      "deliverable": "Kichik funksiyalar uchun assert va unittest asoslari.",
+      "topic": "Unit testing asoslari",
+      "weekday": "Payshanba"
+    },
+    {
+      "date": "2027-01-15",
+      "day_status": "standard",
+      "deliverable": "Oddiy class, object, attribute va method yozish.",
+      "topic": "OOP: class, object, methods",
+      "weekday": "Juma"
+    },
+    {
+      "date": "2027-01-16",
+      "day_status": "standard",
+      "deliverable": "Python’da CSV o‘qish, tozalash, agregatsiya va natija jadvali; kod, test, README.",
+      "topic": "Mini-loyiha: CSV data analyzer",
+      "weekday": "Shanba"
+    },
+    {
+      "date": "2027-01-17",
+      "day_status": "light_review",
+      "deliverable": "Fundamental mavzular bo‘yicha yakuniy diagnostika va keyingi IOAI/Python roadmap.",
+      "topic": "Final review va diagnostic",
+      "weekday": "Yakshanba"
+    }
+  ],
+  "transition_day_tasks": {
+    "date": "2027-01-18",
+    "label": "Maktab jadvaliga o‘tish",
+    "mode": "school_day",
+    "note": "Bu qishki 26 kunning ichiga kirmaydi.",
+    "tasks": [
+      "Maktab jadvaliga qaytish",
+      "20–30 daqiqalik Python diagnostic ECA blokining ichida",
+      "Haftalik IOAI/Python maqsadlarini belgilash"
+    ]
+  },
+  "eca": {
+    "priority": "Python / IOAI — mavjud bitta ECA track; Python fundamental tayyorgarligi AI olimpiadasi tayyorgarligiga tayanch.",
+    "school_day_total_minutes": 120,
+    "school_day_rotation": {
+      "Dushanba": [
+        {
+          "id": "python_ioai",
+          "title": "Python / IOAI — 90 daqiqa",
+          "minutes": 90
+        },
+        {
+          "id": "open_data",
+          "title": "Open-Data tahlili — 30 daqiqa",
+          "minutes": 30
+        }
+      ],
+      "Seshanba": [
+        {
+          "id": "python_ioai",
+          "title": "Python / IOAI — 120 daqiqa",
+          "minutes": 120
+        }
+      ],
+      "Chorshanba": [
+        {
+          "id": "python_ioai",
+          "title": "Python / IOAI — 90 daqiqa",
+          "minutes": 90
+        },
+        {
+          "id": "pwa",
+          "title": "Independent PWA — mustaqil coding / bugfix, 30 daqiqa",
+          "minutes": 30
+        }
+      ],
+      "Payshanba": [
+        {
+          "id": "python_ioai",
+          "title": "Python / IOAI — 120 daqiqa",
+          "minutes": 120
+        }
+      ],
+      "Juma": [
+        {
+          "id": "python_ioai",
+          "title": "Python / IOAI — 90 daqiqa",
+          "minutes": 90
+        },
+        {
+          "id": "club",
+          "title": "IT/AI Community Club — tayyorgarlik, 30 daqiqa",
+          "minutes": 30
+        }
+      ],
+      "Shanba": [
+        {
+          "id": "python_ioai",
+          "title": "Python / IOAI — 120 daqiqa",
+          "minutes": 120
+        }
+      ]
+    },
+    "non_school_rotation": {
+      "Dushanba": {
+        "id": "open_data",
+        "title": "Open-Data Analysis — dataset / source tahlili",
+        "minutes": 45
+      },
+      "Seshanba": {
+        "id": "club",
+        "title": "IT/AI Community Club — dars tayyorlash",
+        "minutes": 45
+      },
+      "Chorshanba": {
+        "id": "pwa",
+        "title": "Independent PWA — coding / bugfix",
+        "minutes": 45
+      },
+      "Payshanba": {
+        "id": "open_data",
+        "title": "Open-Data Analysis — tahlil / maqola",
+        "minutes": 45
+      },
+      "Juma": {
+        "id": "club",
+        "title": "IT/AI Community Club — material / learner follow-up",
+        "minutes": 45
+      },
+      "Shanba": {
+        "id": "pwa",
+        "title": "Independent PWA — testing / sifat yaxshilash",
+        "minutes": 45
+      }
+    },
+    "winter_standard_minutes": 175,
+    "winter_standard_split": "Python/IOAI 130 + second ECA 45",
+    "no_school_standard_minutes": 175,
+    "no_school_standard_split": "Python/IOAI 130 + second ECA 45",
+    "sunday": "Python/IOAI yengil review 60 min; boshqa ECA majburiy emas.",
+    "activities": [
+      "Independent Data-Driven Product Development",
+      "Python / IOAI Preparation",
+      "Open-Data Analysis & Data Journalism",
+      "IT/AI Community Club"
+    ]
+  },
+  "math": {
+    "regular_day_minutes": 80,
+    "tutoring_minutes": 105,
+    "regular_days": [
+      "Dushanba",
+      "Chorshanba",
+      "Juma"
+    ],
+    "tutoring_days": [
+      "Seshanba",
+      "Payshanba",
+      "Shanba"
+    ],
+    "sunday_minutes": 60,
+    "review_minutes_after_regular": 40,
+    "review_minutes_after_tutoring": 15
+  },
+  "english": {
+    "school_day_total_minutes": 180,
+    "school_day_breakdown": {
+      "listening": 15,
+      "english_core": 115,
+      "course_homework": 50
+    },
+    "winter_and_no_school_total_minutes": 190,
+    "winter_no_school_breakdown": {
+      "english_core": 115,
+      "course_homework": 75
+    },
+    "sunday_total_minutes": 60,
+    "writing_included": false,
+    "personal_writing_minutes": 30,
+    "note": "Personal Writing alohida Writing kategoriya va vaqt sifatida hisoblanadi; English academic workload jami ichiga qo‘shilmaydi."
+  },
+  "calendar_rules": {
+    "confirmed_public_holidays": [
+      "2027-01-01",
+      "2027-03-08",
+      "2027-03-21",
+      "2027-05-09"
+    ],
+    "pending_policy": "Rasmiy ish taqvimi dalillari qayd etiladi, ammo maktab darslari faqat maktab/ta’lim organi tasdig‘i bilan o‘zgartiriladi. Pending sana bazaviy template ichida qoladi.",
+    "precedence": [
+      "Locked personal exception",
+      "Winter special range",
+      "Confirmed no-school/holiday/spring break",
+      "Sunday light",
+      "School weekdays through May25",
+      "Post-school no-school standard"
+    ],
+    "school_week": "Dushanba–shanba (oddiy umumta’lim maktabi uchun bazaviy taxmin); yakshanba yengil.",
+    "school_year_baseline_end": "2027-05-25",
+    "special_user_rest": [
+      "2026-12-31"
+    ],
+    "spring_break": {
+      "end": "2027-03-27",
+      "inclusive_days": 7,
+      "start": "2027-03-21"
+    },
+    "additional_non_working_days_2027": [
+      {
+        "date": "2027-01-02",
+        "scope": "six_day_workweek_employees",
+        "official_status": "confirmed_by_PF-286",
+        "school_status": "school_calendar_not_applicable_to_personal_winter_plan",
+        "personal_plan_action": "Keep the user’s planned winter study template; it is not a school attendance day."
+      },
+      {
+        "date": "2027-03-10",
+        "scope": "all_employees",
+        "official_status": "confirmed_by_PF-286",
+        "school_status": "school_calendar_confirmation_pending",
+        "personal_plan_action": "Keep baseline school-day mode until the school calendar is confirmed."
+      },
+      {
+        "date": "2027-05-10",
+        "scope": "holiday_transfer_for_all_employees",
+        "official_status": "confirmed_by_PF-286",
+        "school_status": "school_calendar_confirmation_pending",
+        "personal_plan_action": "Keep baseline school-day mode until the school calendar is confirmed."
+      },
+      {
+        "date": "2027-05-18",
+        "scope": "all_employees",
+        "official_status": "confirmed_by_PF-286",
+        "school_status": "school_calendar_confirmation_pending",
+        "personal_plan_action": "Keep baseline school-day mode until the school calendar is confirmed."
+      },
+      {
+        "date": "2027-05-19",
+        "scope": "six_day_workweek_employees",
+        "official_status": "confirmed_by_PF-286",
+        "school_status": "school_calendar_confirmation_pending",
+        "personal_plan_action": "Keep baseline school-day mode until the school calendar is confirmed."
+      },
+      {
+        "date": "2027-05-22",
+        "scope": "five_day_workweek_transfer_only",
+        "official_status": "confirmed_by_PF-286",
+        "school_status": "six_day_school_schedule_needs_school_confirmation",
+        "personal_plan_action": "Do not apply the five-day workweek transfer automatically to a six-day school timetable."
+      }
+    ]
+  },
+  "pending_verification": [
+    {
+      "action": "O‘zbekiston musulmonlari idorasi, vakolatli davlat xabari va maktab e’lonini tekshiring; faqat tasdiqlangan maktab sanasiga override bering.",
+      "baseline_mode": "school_day",
+      "candidate_date": "2027-03-09",
+      "candidate_window": [
+        "2027-03-09",
+        "2027-03-10"
+      ],
+      "event": "Ramazon hayiti — diniy bayram sanasi alohida rasmiy tasdiq kutmoqda",
+      "id": "eid_al_fitr_2027",
+      "note": "Ramazon hayitining aniq sanasi diniy va davlat e’lonlari bilan tasdiqlanadi. 10-mart PF-286 bo‘yicha barcha xodimlar uchun qo‘shimcha dam kuni sifatida allaqachon belgilangan, ammo bu maktab dars jadvalini avtomatik tasdiqlamaydi. 9-mart va maktab kalendari alohida tekshiriladi.",
+      "status": "pending_verification"
+    },
+    {
+      "action": "Maktabning rasmiy e’lonini tekshiring; dars bo‘lmasligi tasdiqlansa, 10-mayni maktabsiz rejimga o‘tkazing.",
+      "baseline_mode": "school_day",
+      "candidate_date": "2027-05-10",
+      "candidate_window": [
+        "2027-05-10"
+      ],
+      "event": "9-may yakshanbaga to‘g‘ri kelishi sabab dam olish kunining ko‘chirilishi",
+      "id": "may10_transfer_2027",
+      "note": "PF-286-son Farmon bilan 9-may yakshanbaga tushgani sabab dam olish kuni 10-may dushanbaga ko‘chirilishi rasmiy tasdiqlangan. Biroq maktab o‘quv jadvali ish taqvimidan farq qilishi mumkin; shu sababli StudyOS maktab rejimini hozircha o‘zgartirmaydi.",
+      "status": "pending_verification"
+    },
+    {
+      "action": "Rasmiy Hayit sanasi va maktab e’lonini tekshiring; 16–19-maydagi shablonlarni faqat tasdiqlangan maktab jadvaliga muvofiq o‘zgartiring.",
+      "baseline_mode": "sunday_light_on_16_school_day_on_17",
+      "candidate_date": "2027-05-16",
+      "candidate_window": [
+        "2027-05-16",
+        "2027-05-17"
+      ],
+      "event": "Qurbon hayiti va ehtimoliy ko‘chirilgan dam kuni — taxminiy sanalar",
+      "id": "eid_adha_2027",
+      "note": "16–17-may Qurbon hayiti va ko‘chirilgan dam bo‘yicha dastlabki prognoz, rasmiy diniy bayram sanasi emas. PF-286 bilan 18-may barcha xodimlar va 19-may olti kunlik ish haftasi xodimlari uchun dam kuni belgilangan; bu maktab dars jadvalini avtomatik aniqlamaydi.",
+      "status": "pending_verification"
+    },
+    {
+      "action": "Maktabning rasmiy o‘quv taqvimidan har bir tegishli sanani tasdiqlang; tasdiq bo‘lmaguncha bazaviy shablonni saqlang.",
+      "baseline_mode": "no_change_until_confirmed",
+      "candidate_date": null,
+      "candidate_window": [
+        "2027-03-10",
+        "2027-05-10",
+        "2027-05-18",
+        "2027-05-19",
+        "2027-05-22"
+      ],
+      "event": "PF-286 — 2027-yil qo‘shimcha dam olish va ko‘chirish kunlari rasmiy tasdiqlangan; maktab jadvaliga taalluqliligi tekshiruvda",
+      "id": "presidential_extra_days_2027",
+      "note": "PF-286-son Farmon 29.12.2026 kuni qabul qilingan va 30.12.2026 kuchga kirgan. Ish haftasi turiga qarab 10-mart, 18-may, 2-yanvar (6 kunlik hafta), 19-may (6 kunlik hafta), 10-may ko‘chirilgan bayram kuni va 5 kunlik ish haftasi uchun 22-may/19-may ko‘chirishini belgilaydi. Maktab taqvimi avtomatik xulosa qilinmaydi.",
+      "status": "partially_confirmed_school_calendar_pending"
+    },
+    {
+      "action": "Maktab e’lon qilgan jadvalga muvofiq Calendar date override kiriting.",
+      "baseline_mode": "school_specific_override_required",
+      "candidate_date": null,
+      "candidate_window": [
+        "2027-05-25",
+        "2027-05-31"
+      ],
+      "event": "9-sinf yakuniy imtihonlari va maktab tadbirlari",
+      "id": "grade9_exam_calendar",
+      "note": "Maktabning aniq imtihon kunlari foydalanuvchi tomonidan taqdim etilmagan. 25–31 may oralig‘idagi tegishli qatorlarda ogohlantirish turadi; sanalar uydirilmaydi.",
+      "status": "pending_verification"
+    }
+  ],
+  "special_date_overrides": [
+    {
+      "completion_denominator_included": false,
+      "counts_against_streak": false,
+      "date": "2026-12-31",
+      "label": "31-dekabr — shaxsiy rejasiz dam olish kuni",
+      "locked": true,
+      "mode": "holiday_unplanned",
+      "planned_tasks": 0,
+      "scheduled_study_minutes": 0,
+      "tracked_as_missed": false
+    }
+  ],
+  "design_system_version": "stage2-inspired student-first editorial UI",
+  "annual_roadmap": {
+    "start": "2027-01-01",
+    "end": "2027-12-31",
+    "separate_from_operational_calendar": true,
+    "note": "2027 annual roadmap alohida learning/milestone yo‘l xaritasi. Operational calendar 2027-05-31 da tugaydi; iyun–dekabr kunlari 160 kunlik kalendarga qo‘shilmaydi. Rejalar diagnostika, kurs nashri va rasmiy musobaqa e’lonlariga qarab moslashtiriladi.",
+    "tracks": [
+      {
+        "id": "python_ai",
+        "title": "Python → Data foundations → AI / IOAI",
+        "months": [
+          {
+            "month": "January",
+            "focus": "23.12–17.01 Python 26 kunlik fundamental yo‘l xaritasini tugatish; 18.01 dan CS50P darslari va problem sets.",
+            "milestone": "Python basics va 26 kunlik diagnostika; CS50P davom etadi."
+          },
+          {
+            "month": "February",
+            "focus": "CS50P chuqur amaliyot: functions, loops, collections, exceptions, file I/O, testing, OOP, debugging.",
+            "milestone": "Mustaqil yechilgan problem sets va Error Log retest."
+          },
+          {
+            "month": "March",
+            "focus": "CS50P yakunlashga intilish; qiyin mavzularni qayta ko‘rish, final project, GitHub va README.",
+            "milestone": "Kurs yakuni diagnostikasi; tez tugatish majburiy emas."
+          },
+          {
+            "month": "April",
+            "focus": "Independent Python: standard library, modules, CSV/JSON, testing, Git/GitHub va kichik loyiha.",
+            "milestone": "Yordamga ortiqcha tayanmasdan yozilgan loyiha."
+          },
+          {
+            "month": "May",
+            "focus": "Data processing: CSV/JSON, cleaning, transformation, aggregation, basic APIs, testing va documentation.",
+            "milestone": "Kamida bitta mustaqil data mini-project; operational calendar 31-mayda tugaydi."
+          },
+          {
+            "month": "June",
+            "focus": "Python mastery checkpoint: yangi masala, funksiyalar, collections, CSV/JSON, exceptions, tests va project.",
+            "milestone": "30-iyun mustaqil diagnostika; fundamentning yakuni emas."
+          },
+          {
+            "month": "July",
+            "focus": "CS50 AI 50: faqat amalda chiqarilgan chapter/materiallarni o‘rganish; mavjud content nashr jadvalini tekshirish.",
+            "milestone": "Faqat chiqarilgan materiallar bo‘yicha konspekt va amaliy tushuncha; hali chiqmagan chapter taxmin qilinmaydi."
+          },
+          {
+            "month": "August",
+            "focus": "Jupyter, NumPy, Pandas, DataFrame, data cleaning, Matplotlib, probability va statistics fundamentals.",
+            "milestone": "Data analysis notebook."
+          },
+          {
+            "month": "September",
+            "focus": "Classical ML: supervised learning, regression, classification, train/test split, metrics va scikit-learn.",
+            "milestone": "Bitta classical ML loyiha."
+          },
+          {
+            "month": "October",
+            "focus": "Decision Trees, Random Forest, KNN, Logistic Regression, overfitting, cross-validation va model selection.",
+            "milestone": "Model comparison va evaluation hisoboti."
+          },
+          {
+            "month": "November",
+            "focus": "Deep Learning fundamentals: tensors, neural networks, activation/loss, gradient descent, backprop concepts, PyTorch basics.",
+            "milestone": "Kichik o‘quv modeli va tushuntiruvchi notebook."
+          },
+          {
+            "month": "December",
+            "focus": "IOAI 2028 preparation: Python, probability, statistics, combinatorics, classical ML, model evaluation, CV/NLP introduction, PyTorch basics, mock tasks.",
+            "milestone": "2027 yil yakuniy diagnostic va 2028 syllabus asosida yangilanadigan tayyorgarlik."
+          }
+        ]
+      },
+      {
+        "id": "english",
+        "title": "English → IELTS → SAT Reading & Writing",
+        "months": [
+          {
+            "month": "January",
+            "focus": "1–4 yanvar mustaqil review; 5-yanvardan IELTS Booster ELITE. B1 grammar, vocabulary, Reading/Listening/Speaking/Writing.",
+            "milestone": "Boshlang‘ich diagnostika va zaifliklar ro‘yxati."
+          },
+          {
+            "month": "February",
+            "focus": "IELTS Booster intensiv: teacher darslari, Speaking Clubs, platforma vazifalari, grammar, vocabulary va barcha IELTS skills.",
+            "milestone": "Haftalik error analysis va revision."
+          },
+          {
+            "month": "March",
+            "focus": "Ikki oylik intensiv yakuniy test — kursning haqiqiy sanasiga qarab; natijaga asoslangan keyingi daraja.",
+            "milestone": "Test natijasi; B2/IELTS darajasi avtomatik belgilanmaydi."
+          },
+          {
+            "month": "April",
+            "focus": "Kurs keyingi bosqichi tasdiqlansa davom ettirish; IELTS Academic Reading, Listening, Writing Task 1/2, Speaking 1–3.",
+            "milestone": "Writing feedback va speaking mock."
+          },
+          {
+            "month": "May",
+            "focus": "Academic reading, listening accuracy, writing feedback, speaking practice, grammar accuracy, vocabulary in context.",
+            "milestone": "Birinchi to‘liq IELTS diagnostikasi."
+          },
+          {
+            "month": "June",
+            "focus": "IELTS readiness: full Reading/Listening, Writing Task 1/2, Speaking mock va full mocks.",
+            "milestone": "Yozgi IELTS readiness qarori."
+          },
+          {
+            "month": "July",
+            "focus": "IELTS imtihoniga diagnostika yetarli bo‘lsa kirish; yetarli bo‘lmasa zaif skillni mustahkamlash.",
+            "milestone": "IELTS natijasi yoki keyingi tayyorlanish qarori; 7.0–7.5 maqsad, kafolat emas."
+          },
+          {
+            "month": "August",
+            "focus": "IELTS tugagan bo‘lsa SAT Reading/Writing ga o‘tish; aks holda IELTS tayyorgarligini davom ettirish.",
+            "milestone": "SAT formatiga tanishuv yoki IELTS rejasini davom ettirish."
+          },
+          {
+            "month": "September",
+            "focus": "Digital SAT Reading and Writing: reading comprehension, grammar, transitions, rhetorical synthesis.",
+            "milestone": "Timed section diagnostics."
+          },
+          {
+            "month": "October",
+            "focus": "Academic text analysis, vocabulary, writing clarity, argument analysis va SAT timed practice.",
+            "milestone": "Error patterns kamayishi."
+          },
+          {
+            "month": "November",
+            "focus": "SAT Reading and Writing full sections, grammar revision, reading accuracy va timed practice.",
+            "milestone": "Full-section progress checkpoint."
+          },
+          {
+            "month": "December",
+            "focus": "English level diagnostic, IELTS natijasi, SAT RW natijalari, vocabulary, writing samples va speaking progression.",
+            "milestone": "2028 English strategiyasi."
+          }
+        ]
+      },
+      {
+        "id": "mathematics",
+        "title": "Mathematics foundations for CS, AI and SAT",
+        "months": [
+          {
+            "month": "January",
+            "focus": "Algebra, equations, inequalities, functions, graphs va logic.",
+            "milestone": "Boshlang‘ich mavzu diagnostikasi."
+          },
+          {
+            "month": "February",
+            "focus": "Algebraic fluency, equations, inequalities va structured problem solving.",
+            "milestone": "Zaif mavzularni qayta testlash."
+          },
+          {
+            "month": "March",
+            "focus": "Functions, graphs, logic va multi-step reasoning.",
+            "milestone": "Mustaqil masala yechish."
+          },
+          {
+            "month": "April",
+            "focus": "Probability, statistics, combinatorics va algebra review.",
+            "milestone": "Probability/statistics fundamentals."
+          },
+          {
+            "month": "May",
+            "focus": "Advanced algebra, functions, mathematical reasoning va problem solving.",
+            "milestone": "Maktab yakuni review."
+          },
+          {
+            "month": "June",
+            "focus": "Probability, statistics, combinatorics va Python/ML bilan bog‘langan matematika.",
+            "milestone": "Matematika checkpoint."
+          },
+          {
+            "month": "July",
+            "focus": "Linear algebra fundamentals, vectors, matrices va probability.",
+            "milestone": "Vektor/matritsa asoslari."
+          },
+          {
+            "month": "August",
+            "focus": "Statistics, linear algebra va ML uchun matematik asoslar.",
+            "milestone": "ML mathematics notebook."
+          },
+          {
+            "month": "September",
+            "focus": "SAT Math diagnostic va matematika fundamenti.",
+            "milestone": "SAT Math baseline."
+          },
+          {
+            "month": "October",
+            "focus": "Probability, statistics va combinatorics amaliy masalalari.",
+            "milestone": "IOAI mathematics review."
+          },
+          {
+            "month": "November",
+            "focus": "Linear algebra, probability va mathematical problem solving.",
+            "milestone": "Mock-task analysis."
+          },
+          {
+            "month": "December",
+            "focus": "IOAI foundations, SAT Math review va 2028 matematika strategiyasi.",
+            "milestone": "Yil yakuni mastery audit."
+          }
+        ]
+      }
+    ],
+    "eca": [
+      {
+        "id": "pwa",
+        "title": "Independent Data-Driven Product Development",
+        "phases": [
+          {
+            "period": "January–March",
+            "focus": "Muammoni aniqlash, foydalanuvchi ehtiyoji, scope, prototype va texnik talablar."
+          },
+          {
+            "period": "April–June",
+            "focus": "Python backend asoslari, SQL/database, API, testing va MVP."
+          },
+          {
+            "period": "July–September",
+            "focus": "Bitta pilot user group bilan sinov, feedback, bug fixing va reliability."
+          },
+          {
+            "period": "October–December",
+            "focus": "Mahsulotni yaxshilash, hujjatlashtirish, GitHub va foydalanuvchi natijasini o‘lchash."
+          }
+        ]
+      },
+      {
+        "id": "ioai",
+        "title": "Python / IOAI Preparation",
+        "phases": [
+          {
+            "period": "January–June",
+            "focus": "Python, algorithmic thinking, math, probability, statistics va problem solving."
+          },
+          {
+            "period": "July–August",
+            "focus": "Jupyter, NumPy, Pandas, classical AI/ML fundamentals."
+          },
+          {
+            "period": "September–October",
+            "focus": "Classical ML, scikit-learn, model evaluation va neural network concepts."
+          },
+          {
+            "period": "November–December",
+            "focus": "PyTorch basics, CV/NLP introduction, IOAI-style tasks va mock analysis."
+          }
+        ]
+      },
+      {
+        "id": "data",
+        "title": "Open-Data Analysis & Data Journalism",
+        "phases": [
+          {
+            "period": "January–March",
+            "focus": "Dataset qidirish, research question, source checking va dastlabki tahlil."
+          },
+          {
+            "period": "April–June",
+            "focus": "Data cleaning, Python analysis, visualization, reproducibility va birinchi chuqur tahlil."
+          },
+          {
+            "period": "July–September",
+            "focus": "Tahlilni yaxshilash, maqola tayyorlash/nashrga tayyorlash va feedback."
+          },
+          {
+            "period": "October–December",
+            "focus": "Ikkinchi chuqur tahlil, qayta ishlatiladigan kod, GitHub documentation va public communication."
+          }
+        ]
+      },
+      {
+        "id": "club",
+        "title": "IT/AI Community Club",
+        "phases": [
+          {
+            "period": "January–February",
+            "focus": "Dars materiallari, Python fundamentini mustahkamlash va tashkiliy reja."
+          },
+          {
+            "period": "March–May",
+            "focus": "5–10 o‘quvchilik kichik pilot, dars metodikasi va feedback."
+          },
+          {
+            "period": "June–August",
+            "focus": "O‘quv dasturini yaxshilash, amaliy Python topshiriqlari va kichik loyihalar."
+          },
+          {
+            "period": "September–December",
+            "focus": "Muntazam klub, o‘quvchi progressi, materiallar va yordamchi mentorlar."
+          }
+        ]
+      }
+    ]
+  }
+}

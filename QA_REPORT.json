@@ -1,0 +1,121 @@
+{
+  "product": "StudyOS",
+  "version": "1.2.1",
+  "stage": 10,
+  "status": "PASS_WITH_NATIVE_PWA_ACCEPTANCE_PENDING",
+  "canonical_sha256": "feb3f83f8129e54fb308ec963e7024f8466bd9d2ff0d8c42ceb08c00883a738c",
+  "date_count": 160,
+  "mode_counts": {
+    "winter_standard": 20,
+    "sunday_light": 24,
+    "holiday_unplanned": 1,
+    "school_day": 103,
+    "no_school_regular": 12
+  },
+  "automated_tests": {
+    "python_single_source": {
+      "passed": 21,
+      "total": 21,
+      "status": "PASS"
+    },
+    "isolated_chromium_integration": {
+      "passed": 23,
+      "total": 23,
+      "status": "PASS",
+      "checks": [
+        "160-day canonical source syncs to IndexedDB with matching SHA-256",
+        "title and runtime initialise without errors",
+        "default date uses Asia/Tashkent today and stays within operational range",
+        "five existing workspaces preserved",
+        "application opens on locked 31-Dec rest day",
+        "winter plan uses 130+45=175 and updated day sample",
+        "original 26-day Python curriculum still visible",
+        "annual 2027 roadmap included in existing Plans workspace",
+        "school schedule shows 80/105 math and exact 180 English plus separate Writing",
+        "no-school 45-minute second ECA and Sunday light schedule displayed",
+        "160-day engine diagnostics zero issues",
+        "winter/school/tutoring/Sunday/New Year totals verified",
+        "daily calendar uses exact date-specific 80/105 math blocks",
+        "2027 Personal Writing has its separate 30-minute task",
+        "1-Jan optional review creates no completion tasks",
+        "all 2027 daily task counts match canonical trackable blocks",
+        "31-Dec user JSON backup restores all 22 historical records without changing the locked rest day",
+        "calendar can return to protected 23-Dec history",
+        "pending school calendar verification is visible without overriding mode",
+        "exactly four ECA trackers and two academic trackers preserved",
+        "existing analytics, Error Log and backup tabs remain available",
+        "mobile viewport has no horizontal overflow",
+        "standalone HTML includes full CSS/JS and updated canonical data"
+      ],
+      "indexeddb": "test adapter; native device acceptance remains required"
+    },
+    "service_worker_simulation": {
+      "passed": 6,
+      "total": 6,
+      "status": "PASS",
+      "checks": [
+        "versioned shell cache install",
+        "activation cleanup and claim",
+        "cache-first static resource",
+        "canonical schedule source cached",
+        "offline navigation fallback to index.html",
+        "non-GET request bypass"
+      ]
+    },
+    "backup_integrity": {
+      "status": "PASS",
+      "checksum": "sha256:88dda72cb1c9f2b711719d01f7efdbd04b96d0428f86788033c1e18bfbb18085",
+      "records": 22,
+      "historical_dates": [
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "actual_minutes_reported": 1645,
+      "note": "2026-12-26 has no recorded item in the original backup and was not fabricated."
+    },
+    "total_passed": 50,
+    "total_tests": 50
+  },
+  "pdf": {
+    "pages": 22,
+    "rendered_and_visually_inspected": true,
+    "renderer": "pdfium",
+    "dpi": 140,
+    "visual_checks": [
+      "cover and project scope",
+      "all four daily schedule templates",
+      "Sunday schedule and ECA rotations",
+      "three 12-month academic roadmaps",
+      "four ECA annual development plans",
+      "26-day Python curriculum",
+      "all 160 operational calendar dates",
+      "official and school verification notes",
+      "technical integrity and QA page"
+    ]
+  },
+  "standalone_html": {
+    "single_file": true,
+    "external_scripts": 0,
+    "external_stylesheets": 0,
+    "javascript_syntax": "PASS",
+    "canonical_sha256": "feb3f83f8129e54fb308ec963e7024f8466bd9d2ff0d8c42ceb08c00883a738c"
+  },
+  "native_pwa_acceptance": {
+    "status": "PENDING_USER_DEVICE_TEST",
+    "reason": "Native Chrome/Edge IndexedDB persistence and installed-PWA offline navigation require user-device testing on localhost or HTTPS. Test adapter and Service Worker simulation are not native acceptance."
+  },
+  "data_safeguards": {
+    "historical_schedule_blocks": "2026-12-23 through 2026-12-30 preserved",
+    "historical_user_records": 22,
+    "2026-12-26": "no backup record existed; none created",
+    "2026-12-31": "locked personal rest date with zero schedule blocks",
+    "public_zip_excludes_private_user_backup": true,
+    "app_does_not_reset_existing_browser_data": true
+  },
+  "issues": []
+}

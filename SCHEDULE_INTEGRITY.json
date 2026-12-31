@@ -1,0 +1,99 @@
+{
+  "product": "StudyOS",
+  "version": "1.2.1",
+  "single_source_of_truth": "canonical_schedule.json",
+  "canonical_sha256": "feb3f83f8129e54fb308ec963e7024f8466bd9d2ff0d8c42ceb08c00883a738c",
+  "date_range": {
+    "start": "2026-12-23",
+    "end": "2027-05-31",
+    "inclusive_days": 160
+  },
+  "timezone": "Asia/Tashkent",
+  "mode_counts": {
+    "winter_standard": 20,
+    "sunday_light": 24,
+    "holiday_unplanned": 1,
+    "school_day": 103,
+    "no_school_regular": 12
+  },
+  "derived_export_sha256": {
+    "schedule_160_days.csv": "65291adc86421be2a00a9014819993fcdadb9955d6cfcce252a485e14a041531",
+    "schedule_160_days.json": "b432ae5629aaceca8dadfb0bc1f97d6d879de9a31041f8d8930f76102cbd1e3c",
+    "calendar_160_days.csv": "38ce3d5845fcbc12b886f9be00fe8b0fc32e1698a45f0312d401c1adf7d58bda",
+    "calendar_160_days.json": "6bbc63e9c0120cdee258e995823861e09333dfc0e886d65d27c49425ef3df80f",
+    "schedule_blocks_160_days.csv": "adb73710d1495afd9888943dbc49c1d379c82d562d737cfbe8018f372e303ceb",
+    "winter_python_26_days.csv": "da96995a41bf4be395516b2f1cf8491f7d5e5692fcab0531c4d6aa4de87144c4"
+  },
+  "winter_block": {
+    "dates": 26,
+    "standard": 20,
+    "light": 5,
+    "locked_personal_rest": 1,
+    "transition": "2027-01-18",
+    "new_workload_from": "2027-01-01",
+    "historical_preserved_through": "2026-12-30"
+  },
+  "school_day": {
+    "eca_minutes": 120,
+    "python_ioai_minutes_mwf": 90,
+    "secondary_eca_minutes_mwf": 30,
+    "python_ioai_minutes_tts": 120,
+    "math_minutes_mwf": 80,
+    "math_minutes_tts": 105,
+    "english_minutes": 180,
+    "english_split_minutes": [
+      15,
+      115,
+      50
+    ],
+    "personal_writing_minutes": 30
+  },
+  "winter_no_school_standard": {
+    "python_ioai_minutes": 130,
+    "secondary_eca_minutes": 45,
+    "eca_total_minutes": 175,
+    "math_minutes_mwf": 80,
+    "math_minutes_tts": 105,
+    "english_minutes": 190,
+    "english_split_minutes": [
+      115,
+      75
+    ],
+    "personal_writing_minutes": 30,
+    "sleep_minutes": 500
+  },
+  "sunday_light": {
+    "python_minutes": 60,
+    "math_minutes": 60,
+    "english_minutes": 60,
+    "personal_writing_minutes": 30,
+    "weekly_review_minutes": 20,
+    "optional_reading_minutes": 50,
+    "secondary_eca_minutes": 0
+  },
+  "december_31_2026": {
+    "locked": true,
+    "task_count": 0,
+    "tracked_minutes": 0,
+    "blocks": 0
+  },
+  "january_1_2027": {
+    "all_tasks_optional": true,
+    "task_count": 0,
+    "tracked_minutes": 0
+  },
+  "diagnostics": {
+    "dates": 160,
+    "unique_dates": 160,
+    "overlaps": 0,
+    "issues": 0
+  },
+  "pending_school_calendar_dates": [
+    "2027-03-10",
+    "2027-05-10",
+    "2027-05-18",
+    "2027-05-19",
+    "2027-05-22",
+    "2027-05-25..2027-05-31"
+  ]
+}

@@ -1,0 +1,161 @@
+﻿date,weekday,phase,day_type,effective_mode,schedule_template,public_holiday_event,calendar_flags,verification_status,verification_ids,calendar_note,mode_source
+2026-12-23,Chorshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2026-12-24,Payshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2026-12-25,Juma,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2026-12-26,Shanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2026-12-27,Yakshanba,Qishki maxsus blok,Yengil qishki kun,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2026-12-28,Dushanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2026-12-29,Seshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2026-12-30,Chorshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2026-12-31,Payshanba,Qishki maxsus blok,Shaxsiy rejasiz dam olish,holiday_unplanned,holiday_unplanned,,['locked_personal_rest'],confirmed,[],Shaxsiy rejasiz dam olish; rasmiy davlat bayrami emas.,personal_locked_exception
+2027-01-01,Juma,Qishki maxsus blok,Yangi yil — ixtiyoriy yengil review,sunday_light,sunday_light,Yangi yil,['confirmed_public_holiday'],confirmed,[],"Faqat ixtiyoriy, yengil review. Yangi og‘ir mavzu va majburiy vazifa yo‘q; vazifa bajarilmasa progress jazosi yo‘q.",winter_new_year_optional_review
+2027-01-02,Shanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,PF-286: 6 kunlik ish haftasidagi xodimlar uchun qo‘shimcha dam kuni; foydalanuvchining shaxsiy winter study plan o‘zgarmaydi.,['pf286_employee_rest_personal_plan_unchanged'],confirmed,[],Maktab ta’tili davri. PF-286 ish taqvimi bo‘yicha 6 kunlik ish haftasidagi xodimlar uchun dam; foydalanuvchining shaxsiy qishki o‘qish rejasi saqlanadi.,calendar_rule
+2027-01-03,Yakshanba,Qishki maxsus blok,Yengil qishki kun,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-01-04,Dushanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-05,Seshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-06,Chorshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-07,Payshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-08,Juma,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-09,Shanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-10,Yakshanba,Qishki maxsus blok,Yengil qishki kun,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-01-11,Dushanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-12,Seshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-13,Chorshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-14,Payshanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-15,Juma,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-16,Shanba,Qishki maxsus blok,Qishki standart kun,winter_standard,winter_standard,,[],confirmed,[],,calendar_rule
+2027-01-17,Yakshanba,Qishki maxsus blok,Yengil qishki kun,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-01-18,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-19,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-20,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-21,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-22,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-23,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-24,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-01-25,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-26,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-27,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-28,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-29,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-30,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-01-31,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-02-01,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-02,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-03,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-04,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-05,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-06,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-07,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-02-08,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-09,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-10,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-11,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-12,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-13,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-14,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-02-15,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-16,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-17,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-18,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-19,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-20,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-21,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-02-22,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-23,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-24,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-25,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-26,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-27,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-02-28,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-03-01,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-02,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-03,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-04,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-05,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-06,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-07,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-03-08,Dushanba,Maktab davri,Rasmiy bayram — maktab yo‘q,no_school_regular,no_school_regular,Xotin-qizlar kuni,['confirmed_public_holiday'],confirmed,[],,calendar_rule
+2027-03-09,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,['pending_verification'],pending_verification,['eid_al_fitr_2027'],"9–10 mart 2027 prognoz oynasi. Bu ikki sana rasmiy tasdiqlangan deb qabul qilinmaydi; 9 va 10 mart bazaviy school_day shablonida qoladi, lekin ikkalasi ham pending_verification bilan belgilanadi. Rasmiy sanani O‘zbekiston musulmonlari idorasi va vakolatli davlat e’loni tasdiqlashi kerak.",official_baseline_with_pending_flags
+2027-03-10,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,"['pending_verification', 'school_calendar_confirmation_pending']",pending_verification,"['eid_al_fitr_2027', 'pf286_school_calendar']","9–10 mart 2027 prognoz oynasi. Bu ikki sana rasmiy tasdiqlangan deb qabul qilinmaydi; 9 va 10 mart bazaviy school_day shablonida qoladi, lekin ikkalasi ham pending_verification bilan belgilanadi. Rasmiy sanani O‘zbekiston musulmonlari idorasi va vakolatli davlat e’loni tasdiqlashi kerak. PF-286 bo‘yicha barcha xodimlar uchun qo‘shimcha dam kuni. Maktab o‘quvchilari uchun dars bo‘lmasligi maktab taqvimi bilan tasdiqlanishi kerak; hozircha bazaviy school_day saqlanadi. PF-286 bo‘yicha barcha xodimlar uchun qo‘shimcha dam kuni. Maktab o‘quvchilari uchun dars bo‘lmasligi maktab taqvimi bilan tasdiqlanishi kerak; hozircha bazaviy school_day saqlanadi. PF-286 bo‘yicha barcha xodimlar uchun qo‘shimcha dam kuni. Maktab o‘quvchilari uchun dars bo‘lmasligi maktab taqvimi bilan tasdiqlanishi kerak; hozircha bazaviy school_day saqlanadi.",official_baseline_with_pending_flags
+2027-03-11,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-12,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-13,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-14,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-03-15,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-16,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-17,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-18,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-19,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-20,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-21,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,Navro‘z,['confirmed_public_holiday'],confirmed,[],,calendar_rule
+2027-03-22,Dushanba,Maktab davri,Bahorgi ta’til — maktab yo‘q,no_school_regular,no_school_regular,,['spring_break'],confirmed,[],,calendar_rule
+2027-03-23,Seshanba,Maktab davri,Bahorgi ta’til — maktab yo‘q,no_school_regular,no_school_regular,,['spring_break'],confirmed,[],,calendar_rule
+2027-03-24,Chorshanba,Maktab davri,Bahorgi ta’til — maktab yo‘q,no_school_regular,no_school_regular,,['spring_break'],confirmed,[],,calendar_rule
+2027-03-25,Payshanba,Maktab davri,Bahorgi ta’til — maktab yo‘q,no_school_regular,no_school_regular,,['spring_break'],confirmed,[],,calendar_rule
+2027-03-26,Juma,Maktab davri,Bahorgi ta’til — maktab yo‘q,no_school_regular,no_school_regular,,['spring_break'],confirmed,[],,calendar_rule
+2027-03-27,Shanba,Maktab davri,Bahorgi ta’til — maktab yo‘q,no_school_regular,no_school_regular,,['spring_break'],confirmed,[],,calendar_rule
+2027-03-28,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-03-29,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-30,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-03-31,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-01,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-02,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-03,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-04,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-04-05,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-06,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-07,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-08,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-09,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-10,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-11,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-04-12,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-13,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-14,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-15,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-16,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-17,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-18,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-04-19,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-20,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-21,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-22,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-23,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-24,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-25,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-04-26,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-27,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-28,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-29,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-04-30,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-01,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-02,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-05-03,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-04,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-05,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-06,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-07,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-08,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-09,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,Xotira va qadrlash kuni,['confirmed_public_holiday'],confirmed,[],,calendar_rule
+2027-05-10,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,"['pending_verification', 'school_calendar_confirmation_pending']",pending_verification,"['may10_transfer_2027', 'pf286_school_calendar']","Mehnat kodeksi 208-moddasiga ko‘ra ishlanmaydigan bayram yakshanba kabi dam olish kuniga to‘g‘ri kelsa, dam olish kuni keyingi ish kuniga ko‘chiriladi. 9-may 2027-yil yakshanba; shu sabab 10-may uchun ko‘chirish huquqiy jihatdan kutiladi. Biroq maktabning o‘quv jadvali va 2027-yil bo‘yicha yakuniy rasmiy e’lon tekshirilmaguncha bu relizda baseline school_day saqlanadi va sana pending_verification bo‘ladi. PF-286 bo‘yicha 9-may yakshanbaga tushgani sabab dam olish kuni ko‘chirilgan. Maktab jadvali bilan tasdiqlanmaguncha school_day bazaviy shabloni saqlanadi. PF-286 bo‘yicha 9-may yakshanbaga tushgani sabab dam olish kuni ko‘chirilgan. Maktab jadvali bilan tasdiqlanmaguncha school_day bazaviy shabloni saqlanadi. PF-286 bo‘yicha 9-may yakshanbaga tushgani sabab dam olish kuni ko‘chirilgan. Maktab jadvali bilan tasdiqlanmaguncha school_day bazaviy shabloni saqlanadi.",official_baseline_with_pending_flags
+2027-05-11,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-12,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-13,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-14,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-15,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-16,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,['pending_verification'],pending_verification,['eid_adha_2027'],"16-may 2027-yil yakshanba uchun dastlabki Hayit prognozi; 17-may esa bayram 16-mayga tasdiqlansa ko‘chirilishi mumkin bo‘lgan keyingi kun. Ikkala sana ham pending_verification: 16-may bazaviy sunday_light, 17-may bazaviy school_day bo‘lib qoladi.",official_baseline_with_pending_flags
+2027-05-17,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,['pending_verification'],pending_verification,['eid_adha_2027'],"16-may 2027-yil yakshanba uchun dastlabki Hayit prognozi; 17-may esa bayram 16-mayga tasdiqlansa ko‘chirilishi mumkin bo‘lgan keyingi kun. Ikkala sana ham pending_verification: 16-may bazaviy sunday_light, 17-may bazaviy school_day bo‘lib qoladi.",official_baseline_with_pending_flags
+2027-05-18,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,['school_calendar_confirmation_pending'],pending_verification,['pf286_school_calendar'],PF-286 bo‘yicha barcha xodimlar uchun qo‘shimcha dam kuni. Maktab taqvimi alohida tasdiqlanishi kerak; hozircha school_day saqlanadi. PF-286 bo‘yicha barcha xodimlar uchun qo‘shimcha dam kuni. Maktab taqvimi alohida tasdiqlanishi kerak; hozircha school_day saqlanadi. PF-286 bo‘yicha barcha xodimlar uchun qo‘shimcha dam kuni. Maktab taqvimi alohida tasdiqlanishi kerak; hozircha school_day saqlanadi.,calendar_rule
+2027-05-19,Chorshanba,Maktab davri,Maktab kuni,school_day,school_day,,['school_calendar_confirmation_pending'],pending_verification,['pf286_school_calendar'],PF-286 bo‘yicha olti kunlik ish haftasida ishlaydiganlar uchun qo‘shimcha dam kuni. Maktab jadvali tasdiqlanmaguncha school_day saqlanadi. PF-286 bo‘yicha olti kunlik ish haftasida ishlaydiganlar uchun qo‘shimcha dam kuni. Maktab jadvali tasdiqlanmaguncha school_day saqlanadi. PF-286 bo‘yicha olti kunlik ish haftasida ishlaydiganlar uchun qo‘shimcha dam kuni. Maktab jadvali tasdiqlanmaguncha school_day saqlanadi.,calendar_rule
+2027-05-20,Payshanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-21,Juma,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-22,Shanba,Maktab davri,Maktab kuni,school_day,school_day,,['school_calendar_confirmation_pending'],pending_verification,['pf286_school_calendar'],PF-286 dagi ko‘chirish besh kunlik ish haftasiga tegishli. Olti kunlik maktab jadvaliga avtomatik ko‘chirilmaydi; maktab taqvimi bilan tekshirish kerak. PF-286 dagi 22-maydan 19-mayga ko‘chirish 5 kunlik ish haftasiga tegishli; maktabning 6 kunlik jadvaliga avtomatik tatbiq qilinmaydi. PF-286 dagi ko‘chirish besh kunlik ish haftasiga tegishli. Olti kunlik maktab jadvaliga avtomatik ko‘chirilmaydi; maktab taqvimi bilan tekshirish kerak. PF-286 dagi 22-maydan 19-mayga ko‘chirish 5 kunlik ish haftasiga tegishli; maktabning 6 kunlik jadvaliga avtomatik tatbiq qilinmaydi. PF-286 dagi ko‘chirish besh kunlik ish haftasiga tegishli. Olti kunlik maktab jadvaliga avtomatik ko‘chirilmaydi; maktab taqvimi bilan tekshirish kerak. PF-286 dagi 22-maydan 19-mayga ko‘chirish 5 kunlik ish haftasiga tegishli; maktabning 6 kunlik jadvaliga avtomatik tatbiq qilinmaydi.,calendar_rule
+2027-05-23,Yakshanba,Maktab davri,Yakshanba — yengil,sunday_light,sunday_light,,[],confirmed,[],,calendar_rule
+2027-05-24,Dushanba,Maktab davri,Maktab kuni,school_day,school_day,,[],confirmed,[],,calendar_rule
+2027-05-25,Seshanba,Maktab davri,Maktab kuni,school_day,school_day,,"['pending_verification', 'grade9_exam_dates_pending']",pending_verification,['grade9_exam_calendar'],Maktabning aniq imtihon kunlari foydalanuvchi tomonidan taqdim etilmagan. 25–31 may oralig‘idagi tegishli qatorlarda ogohlantirish turadi; sanalar uydirilmaydi. 9-sinf yakuniy imtihon/tadbir sanalari maktab e’loni bilan tasdiqlanishi kerak; hozircha bazaviy rejim o‘zgarmaydi.,official_baseline_with_pending_flags
+2027-05-26,Chorshanba,Maktabdan keyingi blok,Maktabdan keyingi davr,no_school_regular,no_school_regular,,['grade9_exam_dates_pending'],pending_verification,['grade9_exam_calendar'],9-sinf yakuniy imtihon/tadbir sanalari maktab e’loni bilan tasdiqlanishi kerak; hozircha bazaviy rejim o‘zgarmaydi.,official_baseline_with_pending_flags
+2027-05-27,Payshanba,Maktabdan keyingi blok,Maktabdan keyingi davr,no_school_regular,no_school_regular,,['grade9_exam_dates_pending'],pending_verification,['grade9_exam_calendar'],9-sinf yakuniy imtihon/tadbir sanalari maktab e’loni bilan tasdiqlanishi kerak; hozircha bazaviy rejim o‘zgarmaydi.,official_baseline_with_pending_flags
+2027-05-28,Juma,Maktabdan keyingi blok,Maktabdan keyingi davr,no_school_regular,no_school_regular,,['grade9_exam_dates_pending'],pending_verification,['grade9_exam_calendar'],9-sinf yakuniy imtihon/tadbir sanalari maktab e’loni bilan tasdiqlanishi kerak; hozircha bazaviy rejim o‘zgarmaydi.,official_baseline_with_pending_flags
+2027-05-29,Shanba,Maktabdan keyingi blok,Maktabdan keyingi davr,no_school_regular,no_school_regular,,['grade9_exam_dates_pending'],pending_verification,['grade9_exam_calendar'],9-sinf yakuniy imtihon/tadbir sanalari maktab e’loni bilan tasdiqlanishi kerak; hozircha bazaviy rejim o‘zgarmaydi.,official_baseline_with_pending_flags
+2027-05-30,Yakshanba,Maktabdan keyingi blok,Yakshanba — yengil,sunday_light,sunday_light,,['grade9_exam_dates_pending'],pending_verification,['grade9_exam_calendar'],9-sinf yakuniy imtihon/tadbir sanalari maktab e’loni bilan tasdiqlanishi kerak; hozircha bazaviy rejim o‘zgarmaydi.,official_baseline_with_pending_flags
+2027-05-31,Dushanba,Maktabdan keyingi blok,Maktabdan keyingi davr,no_school_regular,no_school_regular,,"['pending_verification', 'grade9_exam_dates_pending']",pending_verification,['grade9_exam_calendar'],Maktabning aniq imtihon kunlari foydalanuvchi tomonidan taqdim etilmagan. 25–31 may oralig‘idagi tegishli qatorlarda ogohlantirish turadi; sanalar uydirilmaydi. 9-sinf yakuniy imtihon/tadbir sanalari maktab e’loni bilan tasdiqlanishi kerak; hozircha bazaviy rejim o‘zgarmaydi.,official_baseline_with_pending_flags

@@ -1,0 +1,177 @@
+/* StudyOS Stage 9 — Student-first IA and plan presentation */
+:root{--s9-ink:#151615;--s9-paper:#f7f6f2;--s9-line:#e2e0d8;--s9-muted:#6d706b;--s9-coral:#f04b3d;--s9-green:#173e31;--s9-blue:#2d50d7;--s9-sand:#e9d9c8;--s9-purple:#8b72bb}
+/* Exactly five primary destinations. Utility actions live in the header/results, not as extra navigation. */
+#sideNav{gap:6px}
+#sideNav .nav-btn{min-height:46px;padding:11px 12px;font-size:13px;border-radius:7px}
+#sideNav .nav-btn.active{background:#151615;box-shadow:inset 3px 0 var(--s9-coral)}
+#mobileNav{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#mobileNav button{min-width:0;min-height:52px;font-size:10px;font-weight:650;border-radius:7px}
+#mobileNav button.active{background:#f1f0eb;color:#151615}
+#mobileNav .nav-symbol{font-size:18px}
+.top-actions{gap:8px}
+.s9-top-tool{height:36px;min-width:38px;padding:0 11px;border:1px solid var(--line);background:#fff;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:750;color:var(--ink)}
+.s9-top-tool:hover{border-color:#9c9a91;background:#faf9f6}
+.s9-top-tool .s9-gear{font-size:15px}
+.s9-content-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 20px}
+.s9-content-intro h2{margin:0;font-size:clamp(26px,3.1vw,42px);line-height:1;letter-spacing:-.065em}
+.s9-content-intro p{margin:8px 0 0;max-width:670px;color:var(--muted);font-size:13px;line-height:1.65}
+.s9-eyebrow{font:10px var(--mono);letter-spacing:.13em;color:var(--s9-coral);text-transform:uppercase;margin-bottom:10px}
+.s9-plan-tabs,.s9-result-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 16px}
+.s9-plan-tab,.s9-result-tab{border:1px solid var(--line);background:rgba(255,255,255,.72);color:#5c5e59;border-radius:5px;padding:10px 15px;min-height:42px;font-size:12px;font-weight:760;display:inline-flex;align-items:center;gap:9px}
+.s9-plan-tab .num{font-size:10px;color:var(--muted)}
+.s9-plan-tab.active,.s9-result-tab.active{background:#151615;border-color:#151615;color:#fff}
+.s9-plan-tab.active .num{color:#d7d6d0}
+.s9-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+.s9-plan-card{border:1px solid var(--line);border-radius:7px;background:#fff;text-align:left;padding:17px;min-width:0;cursor:pointer;position:relative;overflow:hidden;transition:transform .16s,border-color .16s,box-shadow .16s}
+.s9-plan-card:hover{transform:translateY(-2px);border-color:#a9a79f;box-shadow:0 12px 26px rgba(20,22,20,.07)}
+.s9-plan-card.active{outline:2px solid #151615;outline-offset:1px}
+.s9-plan-color{height:5px;position:absolute;inset:0 0 auto}
+.s9-plan-number{font:42px/.95 var(--mono);letter-spacing:-.09em;margin:11px 0 13px;color:#161816}
+.s9-plan-card h3{font-size:18px;line-height:1.13;letter-spacing:-.045em;margin:0 0 8px}
+.s9-plan-card p{font-size:11px;line-height:1.55;color:var(--muted);margin:10px 0 13px;min-height:52px}
+.s9-plan-card .s9-plan-dates{font:10px var(--mono);color:#686a65}
+.s9-plan-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.s9-plan-facts span{font-size:10px;font-weight:720;padding:5px 7px;background:#f2f1ec;border-radius:3px}
+.s9-plan-detail{border:1px solid var(--line);background:#fff;border-radius:7px;overflow:hidden;margin-top:14px}
+.s9-plan-detail-head{padding:22px 23px;background:#171917;color:#fff;display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.s9-plan-detail-head h3{font-size:clamp(23px,3vw,34px);letter-spacing:-.06em;line-height:1;margin:8px 0 7px}
+.s9-plan-detail-head p{font-size:12px;color:rgba(255,255,255,.68);margin:0;max-width:660px;line-height:1.55}
+.s9-plan-detail-head .s9-plan-date-range{font:11px var(--mono);color:#f5d7a2;white-space:nowrap}
+.s9-plan-detail-body{padding:20px 22px 22px}
+.s9-plan-section{margin-top:22px}
+.s9-plan-section:first-child{margin-top:0}
+.s9-plan-section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 0 10px}
+.s9-plan-section-head h4{font-size:15px;letter-spacing:-.035em;margin:0}
+.s9-plan-section-head span{font:9px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.s9-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:5px;background:#fff}
+.s9-table{border-collapse:collapse;width:100%;min-width:560px;font-size:11px}
+.s9-table th{font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#777970;background:#f4f3ee;padding:11px 12px;text-align:left;white-space:nowrap;position:sticky;top:0}
+.s9-table td{padding:10px 12px;border-top:1px solid #eeede8;vertical-align:top;line-height:1.45}
+.s9-table td:first-child{font:10px var(--mono);white-space:nowrap;color:#54564f;width:130px}
+.s9-table td:last-child{white-space:nowrap;color:#676962;font-size:10px}
+.s9-table tr.s9-rest-row td{background:#f3f0e8;color:#514b40}
+.s9-table tr.s9-python-row td:nth-child(2){font-weight:760;color:#173e31}
+.s9-curriculum-table{min-width:760px}
+.s9-curriculum-table td:first-child{width:112px}
+.s9-curriculum-table td:nth-child(2){width:180px;font-weight:720}
+.s9-curriculum-table td:nth-child(3){white-space:normal;min-width:320px}
+.s9-curriculum-table td:nth-child(4){white-space:normal;min-width:280px}
+.s9-date-chip{display:inline-flex;align-items:center;gap:6px;font:10px var(--mono);padding:4px 7px;background:#f1f0eb;border-radius:3px}
+.s9-plan-note{border-left:3px solid var(--s9-coral);background:#f7f4ef;padding:13px 15px;border-radius:0 4px 4px 0;font-size:11px;color:#555851;line-height:1.65;margin-top:13px}
+.s9-plan-note strong{color:#20221f}
+.s9-transition{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #cbd6f3;background:#f1f4fc;padding:15px 17px;border-radius:5px;margin-top:15px}
+.s9-transition b{font-size:13px}
+.s9-transition p{font-size:11px;color:#555f75;margin:4px 0 0;line-height:1.5}
+.s9-holiday{background:#181a18;color:white;border-radius:6px;padding:17px 19px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.s9-holiday strong{font-size:16px;display:block;letter-spacing:-.03em}
+.s9-holiday p{font-size:11px;color:rgba(255,255,255,.68);margin:5px 0 0;line-height:1.5}
+.s9-holiday-number{font:48px/.9 var(--mono);letter-spacing:-.1em;color:#f1d25c}
+.s9-calendar-schedule{margin-top:17px;border:1px solid var(--line);background:#fff;border-radius:7px;overflow:hidden}
+.s9-calendar-schedule-head{padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.s9-calendar-schedule-head h3{font-size:17px;letter-spacing:-.04em;margin:0}
+.s9-calendar-schedule-body{padding:15px 18px}
+.s9-calendar-block{display:grid;grid-template-columns:108px minmax(0,1fr) 100px;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid #efeee9}
+.s9-calendar-block:last-child{border-bottom:0}
+.s9-calendar-time{font:10px var(--mono);color:#62645e;white-space:nowrap}
+.s9-calendar-title{font-size:12px;font-weight:700;line-height:1.35}
+.s9-calendar-kind{font-size:10px;color:var(--muted);margin-top:3px}
+.s9-calendar-duration{text-align:right;font:10px var(--mono);color:var(--muted)}
+.s9-calendar-hint{font-size:11px;line-height:1.6;color:#5f625b;background:#f6f5f0;border-radius:4px;padding:11px 13px;margin-top:12px}
+.s9-activity-intro{border-radius:6px;background:#171917;color:#fff;padding:22px;margin-bottom:18px;display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
+.s9-activity-intro h2{font-size:clamp(27px,4vw,43px);letter-spacing:-.065em;line-height:.98;margin:8px 0}
+.s9-activity-intro p{font-size:12px;color:rgba(255,255,255,.68);max-width:620px;margin:0;line-height:1.6}
+.s9-activity-intro .s9-activity-count{font:50px/.9 var(--mono);color:#f1d25c;letter-spacing:-.09em}
+.s9-track-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:28px 0 12px}
+.s9-track-heading h3{font-size:18px;letter-spacing:-.04em;margin:0}
+.s9-track-heading span{font:9px var(--mono);color:var(--muted);letter-spacing:.08em}
+.s9-results-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 18px}
+.s9-results-tab{border:1px solid transparent;background:transparent;padding:9px 12px;border-radius:4px;color:#656760;font-size:11px;font-weight:760;min-height:40px}
+.s9-results-tab.active{background:#171917;color:#fff;border-color:#171917}
+.s9-inline-tasks{margin-top:25px;padding-top:22px;border-top:2px solid #171917}
+.s9-inline-tasks .page-head{margin-bottom:14px}
+.s9-inline-tasks .display-sm{font-size:25px}
+.s9-empty-plan{padding:22px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:5px;background:#faf9f6}
+.s9-plan-meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}
+.s9-plan-meta{padding:13px 14px;background:#f5f4ef;border-radius:4px}
+.s9-plan-meta span{font-size:9px;color:var(--muted);display:block}
+.s9-plan-meta b{font:16px var(--mono);display:block;margin-top:5px}
+.s9-nav-foot{border-top:1px solid var(--line);padding:13px 8px 0;margin-top:14px;font-size:10px;color:var(--muted);line-height:1.55}
+.s9-inline-link{border:0;background:transparent;color:#274ac1;font-size:11px;font-weight:750;text-decoration:underline;text-underline-offset:3px;padding:0}
+.s9-pill-note{display:inline-flex;align-items:center;border:1px solid var(--line);padding:5px 8px;border-radius:999px;font-size:10px;color:#62645e;background:#fff}
+@media(max-width:1120px){.s9-plan-grid{grid-template-columns:1fr 1fr}.s9-plan-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.s9-content-intro{align-items:flex-start;flex-direction:column}.s9-plan-grid{grid-template-columns:1fr}.s9-plan-card p{min-height:0}.s9-plan-detail-head{flex-direction:column;padding:18px}.s9-plan-detail-body{padding:15px}.s9-calendar-schedule-head{align-items:flex-start;flex-direction:column}.s9-calendar-block{grid-template-columns:82px minmax(0,1fr);gap:8px}.s9-calendar-duration{grid-column:2;text-align:left}.s9-activity-intro{align-items:flex-start;flex-direction:column}.s9-activity-intro .s9-activity-count{font-size:38px}.s9-plan-meta-grid{grid-template-columns:1fr 1fr}.s9-top-tool{height:38px}.top-actions .offline-chip{display:none}}
+@media(max-width:520px){.s9-plan-tabs,.s9-result-tabs{display:grid;grid-template-columns:1fr}.s9-plan-tab,.s9-result-tab{width:100%;justify-content:flex-start}.s9-plan-detail-head h3{font-size:25px}.s9-plan-meta-grid{grid-template-columns:1fr 1fr}.s9-holiday{align-items:flex-start}.s9-holiday-number{font-size:36px}.s9-calendar-block{grid-template-columns:76px minmax(0,1fr)}#mobileNav button{font-size:9px}.s9-top-tool{padding:0 9px}.s9-top-tool span:not(.s9-gear){display:none}}
+
+
+/* Stage 9 final polish: student-first clarity, readable plans and five-section navigation. */
+:root{--s9-student-focus:#173e31;--s9-student-blue:#2d50d7;--s9-student-coral:#ef5144}
+#sideNav .nav-btn{min-height:46px;font-size:13px;letter-spacing:-.01em;border-radius:6px}
+#sideNav .nav-btn.active{box-shadow:inset 3px 0 0 #f1d25c}
+.brand-sub{letter-spacing:.12em}
+.s9-plan-card{min-height:224px;padding:20px 19px 17px}
+.s9-plan-card h3{font-size:19px}
+.s9-plan-card p{font-size:12px;line-height:1.6}
+.s9-plan-card.active{box-shadow:0 0 0 2px #171917,0 12px 30px rgba(17,18,22,.08)}
+.s9-plan-detail{box-shadow:0 10px 30px rgba(17,18,22,.045)}
+.s9-plan-detail-head{min-height:150px;padding:26px 28px}
+.s9-plan-detail-body{padding:24px 26px 27px}
+.s9-table{font-size:12px}
+.s9-table td{font-size:12px;padding:11px 13px}
+.s9-table td:first-child{font-size:11px}
+.s9-table td:last-child{font-size:11px}
+.s9-table th{font-size:10px;padding:12px 13px}
+.s9-plan-note{font-size:12px}
+.s9-results-tab[aria-pressed="true"],.s9-plan-card[aria-pressed="true"]{outline-offset:2px}
+.s9-calendar-schedule{box-shadow:0 8px 24px rgba(18,18,18,.04)}
+.s9-calendar-block{padding:12px 0}
+.s9-calendar-title{font-size:13px}
+.s9-activity-intro{padding:clamp(20px,3vw,30px)}
+.s9-top-tool{min-height:42px}
+@media(max-width:850px){
+  #mobileNav button{font-size:10px;font-weight:700;min-height:50px;padding-top:5px}
+  #mobileNav .nav-symbol{font-size:18px}
+  .s9-plan-detail-head{padding:21px}
+  .s9-plan-detail-body{padding:16px}
+  .s9-plan-card{min-height:0}
+}
+@media(max-width:560px){
+  .s9-table{font-size:12px}
+  .s9-table td{font-size:12px;padding:10px}
+  .s9-table th{font-size:9px;padding:10px}
+  .s9-plan-meta b{font-size:14px}
+  .s9-content-intro h2{font-size:30px}
+  .s9-results-tabs{grid-template-columns:1fr}
+  .s9-top-tool{width:42px;padding:0}
+  .s9-top-tool span:not(.s9-gear){display:none}
+}
+
+/* Stage 9 correction — the resolver is an internal Calendar capability, not a sixth workspace. */
+.s9-focus-card{margin:14px 0;border-left:4px solid var(--s9-coral);background:#fffdf8}
+.s9-focus-title{font-size:20px;font-weight:760;letter-spacing:-.035em;margin-top:7px;line-height:1.2}
+.s9-calendar-controls{margin-top:15px;border:1px solid var(--line);background:#fff;border-radius:7px;overflow:hidden}
+.s9-calendar-controls>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 17px;min-height:58px}
+.s9-calendar-controls>summary::-webkit-details-marker{display:none}
+.s9-calendar-controls>summary:after{content:'＋';font-size:18px;color:var(--s9-muted);margin-left:10px}
+.s9-calendar-controls[open]>summary:after{content:'−'}
+.s9-calendar-controls>summary b,.s9-calendar-controls>summary small{display:block}
+.s9-calendar-controls>summary b{font-size:13px;letter-spacing:-.02em}
+.s9-calendar-controls>summary small{font-size:10px;color:var(--muted);margin-top:3px}
+.s9-controls-count{font:10px var(--mono);color:var(--muted);white-space:nowrap}
+.s9-calendar-controls-body{padding:15px 17px 17px;border-top:1px solid var(--line)}
+.s9-override-form{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(220px,1.2fr);gap:12px;align-items:end}
+.s9-override-field span{display:block;font-size:10px;font-weight:760;color:#5e605a;margin-bottom:6px}
+.s9-override-field select,.s9-override-field input{width:100%;min-height:43px;padding:9px 11px;border:1px solid var(--line);border-radius:5px;background:#fff;font:12px var(--sans);color:var(--ink)}
+.s9-override-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.s9-override-locked{display:flex;flex-direction:column;gap:4px;padding:13px 14px;background:#f3f0e8;border-left:3px solid #d2b56a;border-radius:4px}
+.s9-override-locked b{font-size:12px}.s9-override-locked span{font-size:11px;color:var(--muted);line-height:1.5}
+.s9-override-list-title{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:17px 0 6px}
+.s9-override-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #efeee9}
+.s9-override-row b,.s9-override-row span{display:block}.s9-override-row b{font:11px var(--mono)}.s9-override-row span{font-size:10px;color:var(--muted);margin-top:3px}
+@media(max-width:650px){.s9-override-form{grid-template-columns:1fr}.s9-override-actions{grid-column:auto}.s9-calendar-controls>summary{align-items:flex-start;flex-direction:column}.s9-override-row{align-items:flex-start;flex-direction:column}.s9-override-row .btn{width:100%}}
+
+
+/* Stage 10 — clearer student-first plan presentation */
+.s10-pending{margin-top:18px;border:1px solid #d8bd77;background:#fff9e9;border-radius:8px;padding:16px 18px}
+.s10-pending-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.s10-status{font:9px var(--mono);letter-spacing:.08em;background:#f0dfb8;color:#76561b;padding:5px 8px;border-radius:999px}.s10-pending-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-top:1px solid #eedfb9}.s10-pending-row b{font-size:12px}.s10-pending-row p{font-size:11px;line-height:1.55;color:#6e6653;margin:4px 0 0}.s10-pending-row>span{font:9px var(--mono);color:#85661f;white-space:nowrap}.s10-pending-inline{margin:12px 0;padding:12px 14px;border-left:4px solid #d2a94e;background:#fff8e6;border-radius:0 6px 6px 0}.s10-pending-inline b{font-size:12px}.s10-pending-inline p{margin:5px 0;font-size:11px;line-height:1.55;color:#6e6653}.s10-pending-inline span{font:9px var(--mono);letter-spacing:.06em;color:#85661f}
+.s9-plan-card{min-height:215px}.s9-plan-card p{min-height:65px}.s9-plan-meta-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.s9-table td{font-size:11px}.s9-table td:first-child{width:118px}.s9-plan-detail-head{padding:26px clamp(18px,3vw,28px)}.s9-plan-detail-body{padding:clamp(15px,2vw,24px)}.s9-plan-tabs button,.s9-results-tabs button{min-height:44px}.s9-calendar-block{min-height:54px}.s9-calendar-time,.s9-calendar-duration{font-size:11px}
+@media(max-width:760px){.s9-plan-grid{grid-template-columns:1fr}.s9-plan-detail-head{flex-direction:column}.s9-plan-date-range{white-space:normal!important}.s9-plan-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s10-pending-row{grid-template-columns:1fr}.s10-pending-row>span{white-space:normal}.s9-calendar-block{grid-template-columns:84px minmax(0,1fr);gap:8px}.s9-calendar-duration{grid-column:2;text-align:left}.s9-plan-section-head{align-items:flex-start;flex-direction:column}}

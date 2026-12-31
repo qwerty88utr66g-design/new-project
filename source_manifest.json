@@ -1,0 +1,13 @@
+{
+  "version": "1.2.1",
+  "canonical_file": "canonical_schedule.json",
+  "sha256": "feb3f83f8129e54fb308ec963e7024f8466bd9d2ff0d8c42ceb08c00883a738c",
+  "timezone": "Asia/Tashkent",
+  "date_range": {
+    "end": "2027-05-31",
+    "inclusive_days": 160,
+    "start": "2026-12-23"
+  },
+  "single_source_policy": "All calendar/schedule/PDF/app/PWA/IndexedDB exports are generated from canonical_schedule.json.",
+  "generated_on": "2026-12-31"
+}

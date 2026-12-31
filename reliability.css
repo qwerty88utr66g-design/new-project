@@ -1,0 +1,25 @@
+.s7-storage-card{margin-top:18px;border-top:3px solid var(--forest)}
+.s7-storage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.s7-storage-head .section-title{margin:8px 0 7px}
+.s7-storage-head .pill{max-width:100%;white-space:normal}
+.s7-storage-head [data-mode="indexeddb"]{color:var(--success);border-color:rgba(36,122,87,.3);background:#eef6f0}
+.s7-storage-head [data-mode="degraded"]{color:var(--danger);border-color:rgba(178,58,50,.3);background:#fbefed}
+.s7-storage-metrics{margin-top:20px}
+.s7-mini{background:#f3f2ed;border:1px solid var(--line);padding:15px;display:flex;flex-direction:column;gap:5px;min-height:82px}
+.s7-mini strong{font-size:15px;letter-spacing:-.03em}
+.s7-mini small{font-size:10px;color:var(--muted)}
+.s7-storage-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.s7-storage-actions .btn{min-height:44px}
+.s7-storage-details{font-size:11px;color:var(--muted);margin-top:12px;overflow-wrap:anywhere}
+.s7-snapshot-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.s7-snapshot-list{display:grid;gap:8px;margin-top:13px}
+.s7-snapshot-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);padding:10px 12px;background:#fff}
+.s7-snapshot-copy{min-width:0;display:grid;gap:3px}
+.s7-snapshot-copy strong{font-size:11px;overflow-wrap:anywhere}
+.s7-snapshot-copy small{font-size:10px;color:var(--muted)}
+.s7-warning{padding:12px 14px;background:#f4eee4;border-left:3px solid var(--yellow);font-size:11px;color:#5e5140;margin-top:17px}
+#s7InstallBtn:disabled{opacity:.45;cursor:not-allowed}
+#s7HeaderStatus[data-mode="offline"]{color:var(--warning)}
+@media(max-width:720px){.s7-storage-head{display:grid}.s7-storage-actions{display:grid;grid-template-columns:1fr 1fr}.s7-storage-actions .btn{width:100%;padding:10px 8px}.s7-snapshot-row{align-items:flex-start}.s7-snapshot-row .btn{flex-shrink:0}.s7-storage-metrics{grid-template-columns:1fr 1fr}.s7-mini:last-child{grid-column:1/-1}}
+.s7-storage-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:720px){.s7-storage-metrics{grid-template-columns:1fr 1fr}.s7-mini:last-child{grid-column:auto}}

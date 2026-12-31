@@ -1,0 +1,60 @@
+{
+  "product": "StudyOS",
+  "version": "1.2.1",
+  "stage": 10,
+  "update": "Master workload + 2027 roadmap",
+  "release_date": "2026-12-31",
+  "date_range": {
+    "start": "2026-12-23",
+    "end": "2027-05-31",
+    "inclusive_days": 160
+  },
+  "timezone": "Asia/Tashkent",
+  "primary_workspaces": [
+    "Bugun",
+    "Kalendar",
+    "Rejalar",
+    "Faoliyatlar",
+    "Natijalar"
+  ],
+  "single_source_of_truth": "canonical_schedule.json",
+  "canonical_sha256": "feb3f83f8129e54fb308ec963e7024f8466bd9d2ff0d8c42ceb08c00883a738c",
+  "calendar_mode_counts": {
+    "winter_standard": 20,
+    "sunday_light": 24,
+    "holiday_unplanned": 1,
+    "school_day": 103,
+    "no_school_regular": 12
+  },
+  "eca_tracks": [
+    "Python / IOAI",
+    "Independent PWA Development",
+    "Open-Data Analysis & Data Journalism",
+    "IT/AI Community Club"
+  ],
+  "outputs": [
+    "canonical_schedule.json",
+    "schedule-source.js",
+    "calendar_160_days.csv",
+    "calendar_160_days.json",
+    "schedule_160_days.csv",
+    "schedule_160_days.json",
+    "schedule_blocks_160_days.csv",
+    "winter_python_26_days.csv",
+    "StudyOS_Stage10_Student_Planner_v1.2.1.html",
+    "StudyOS_Stage10_Yagona_Manba_Toliq_Reja_va_Kalendar.pdf",
+    "ROADMAP_2027.md"
+  ],
+  "native_pwa_acceptance": "PENDING_USER_DEVICE_TEST; see LOCAL_PWA_CHECKLIST.md",
+  "qa": {
+    "python_single_source": "21/21 PASS",
+    "browser_integration": "23/23 PASS",
+    "service_worker_simulation": "6/6 PASS",
+    "automated_total": "50/50 PASS",
+    "user_backup_checksum": "PASS",
+    "user_backup_restore": "22 historical records restored in isolated test",
+    "native_pwa_acceptance": "pending user-device test"
+  },
+  "user_data_policy": "The user JSON backup is not included in this public source package. Existing browser IndexedDB data is not reset. Keep an external backup.",
+  "github_pages": "Static HTTPS deployment supported; see README.md"
+}
