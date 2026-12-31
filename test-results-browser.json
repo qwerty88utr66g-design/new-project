@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "version": "1.2.1",
+  "passed": 23,
+  "total": 23,
+  "checks": [
+    "160-day canonical source syncs to IndexedDB with matching SHA-256",
+    "title and runtime initialise without errors",
+    "default date uses Asia/Tashkent today and stays within operational range",
+    "five existing workspaces preserved",
+    "application opens on locked 31-Dec rest day",
+    "winter plan uses 130+45=175 and updated day sample",
+    "original 26-day Python curriculum still visible",
+    "annual 2027 roadmap included in existing Plans workspace",
+    "school schedule shows 80/105 math and exact 180 English plus separate Writing",
+    "no-school 45-minute second ECA and Sunday light schedule displayed",
+    "160-day engine diagnostics zero issues",
+    "winter/school/tutoring/Sunday/New Year totals verified",
+    "daily calendar uses exact date-specific 80/105 math blocks",
+    "2027 Personal Writing has its separate 30-minute task",
+    "1-Jan optional review creates no completion tasks",
+    "all 2027 daily task counts match canonical trackable blocks",
+    "31-Dec user JSON backup restores all 22 historical records without changing the locked rest day",
+    "calendar can return to protected 23-Dec history",
+    "pending school calendar verification is visible without overriding mode",
+    "exactly four ECA trackers and two academic trackers preserved",
+    "existing analytics, Error Log and backup tabs remain available",
+    "mobile viewport has no horizontal overflow",
+    "standalone HTML includes full CSS/JS and updated canonical data"
+  ],
+  "indexeddb": "test adapter; native user-device acceptance still required",
+  "backup_restore": "22 historical records restored in isolated browser test when STUDYOS_USER_BACKUP is provided"
+}
