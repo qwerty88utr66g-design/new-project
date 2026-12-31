@@ -1,0 +1,254 @@
+name: StudyOS - Validate and Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: studyos-github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache-dependency-path: ""
+
+      - name: Locate or safely extract StudyOS source
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ZIP_PATH="$GITHUB_WORKSPACE/StudyOS_Master_Update_2026-12-31_GitHub.zip"
+          EXTRACT_DIR="$RUNNER_TEMP/studyos-source"
+
+          if [[ -f "$ZIP_PATH" ]]; then
+            echo "Release ZIP found. Extracting..."
+            rm -rf "$EXTRACT_DIR"
+            mkdir -p "$EXTRACT_DIR"
+
+            python3 - "$ZIP_PATH" "$EXTRACT_DIR" <<'PY'
+          import pathlib, sys, zipfile
+
+          archive = pathlib.Path(sys.argv[1])
+          destination = pathlib.Path(sys.argv[2]).resolve()
+
+          with zipfile.ZipFile(archive) as zf:
+              for item in zf.infolist():
+                  target = (destination / item.filename).resolve()
+                  if not target.is_relative_to(destination):
+                      raise SystemExit(f"Unsafe archive path: {item.filename}")
+              zf.extractall(destination)
+          PY
+
+            if [[ -f "$EXTRACT_DIR/index.html" ]]; then
+              SOURCE_DIR="$EXTRACT_DIR"
+            else
+              mapfile -t CANDIDATES < <(
+                find "$EXTRACT_DIR" -mindepth 1 -maxdepth 1 -type d -exec test -f '{}/index.html' \; -print
+              )
+              if [[ ${#CANDIDATES[@]} -ne 1 ]]; then
+                echo "ERROR: Project root index.html not found."
+                exit 1
+              fi
+              SOURCE_DIR="${CANDIDATES[0]}"
+            fi
+          else
+            echo "Using extracted repository files..."
+            SOURCE_DIR="$GITHUB_WORKSPACE"
+          fi
+
+          echo "STUDYOS_SOURCE=$SOURCE_DIR" >> "$GITHUB_ENV"
+          echo "StudyOS source: $SOURCE_DIR"
+
+      - name: Verify file structure and canonical hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python3 - "$STUDYOS_SOURCE" <<'PY'
+          import hashlib, json, pathlib, re, sys
+          from urllib.parse import unquote, urlsplit
+
+          root = pathlib.Path(sys.argv[1]).resolve()
+
+          required = [
+              "index.html",
+              "canonical_schedule.json",
+              "schedule-source.js",
+              "source_manifest.json",
+              "RELEASE_MANIFEST.json",
+              "ROADMAP_2027.md",
+              "service-worker.js",
+              "manifest.webmanifest",
+              ".nojekyll",
+              "stage9.js",
+              "stage9.css",
+              "analytics-error.js",
+              "analytics-error.css",
+              "reliability.js",
+              "reliability.css",
+              "assets/icon-192.png",
+              "assets/icon-512.png",
+              "calendar_160_days.csv",
+              "calendar_160_days.json",
+              "schedule_160_days.csv",
+              "schedule_160_days.json",
+              "schedule_blocks_160_days.csv",
+              "winter_python_26_days.csv",
+              "StudyOS_Stage10_Student_Planner_v1.2.1.html",
+              "StudyOS_Stage10_Yagona_Manba_Toliq_Reja_va_Kalendar.pdf",
+              "tests/test_single_source.py",
+              "tests/test_stage10_browser.py",
+              "tests/test_service_worker.cjs",
+          ]
+
+          missing = [name for name in required if not (root / name).is_file()]
+          if missing:
+              print("ERROR: Missing required files:")
+              for name in missing:
+                  print(" -", name)
+              raise SystemExit(1)
+
+          canonical = (root / "canonical_schedule.json").read_bytes()
+          digest = hashlib.sha256(canonical).hexdigest()
+
+          source_manifest = json.loads((root / "source_manifest.json").read_text(encoding="utf-8"))
+          release_manifest = json.loads((root / "RELEASE_MANIFEST.json").read_text(encoding="utf-8"))
+          source_js = (root / "schedule-source.js").read_text(encoding="utf-8")
+
+          if source_manifest.get("sha256") != digest:
+              raise SystemExit("ERROR: source_manifest SHA-256 mismatch.")
+          if release_manifest.get("canonical_sha256") != digest:
+              raise SystemExit("ERROR: RELEASE_MANIFEST SHA-256 mismatch.")
+          if digest not in source_js:
+              raise SystemExit("ERROR: schedule-source.js is outdated.")
+
+          html = (root / "index.html").read_text(encoding="utf-8")
+          missing_refs = []
+          for raw in re.findall(r'''(?:src|href)=["']([^"']+)["']''', html, flags=re.I):
+              parsed = urlsplit(raw)
+              if parsed.scheme or parsed.netloc or not parsed.path:
+                  continue
+              local = (root / unquote(parsed.path.lstrip("/"))).resolve()
+              if not local.is_relative_to(root) or not local.exists():
+                  missing_refs.append(raw)
+
+          if missing_refs:
+              raise SystemExit("ERROR: Missing HTML references: " + ", ".join(missing_refs))
+
+          print("PASS: Required project files")
+          print("PASS: Canonical SHA-256")
+          print("PASS: HTML local references")
+          print("PASS: Project folder structure")
+          print("PASS: Source manifest")
+          PY
+
+      - name: Install Playwright and Chromium
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Run canonical schedule tests
+        working-directory: ${{ env.STUDYOS_SOURCE }}
+        run: |
+          python3 -m unittest discover -s tests -p 'test_single_source.py' -v
+
+      - name: Run browser integration tests
+        working-directory: ${{ env.STUDYOS_SOURCE }}
+        run: |
+          python3 tests/test_stage10_browser.py
+
+      - name: Run Service Worker tests
+        working-directory: ${{ env.STUDYOS_SOURCE }}
+        run: |
+          node tests/test_service_worker.cjs
+
+      - name: Prepare GitHub Pages files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SITE_DIR="$RUNNER_TEMP/studyos-pages"
+          rm -rf "$SITE_DIR"
+          mkdir -p "$SITE_DIR"
+
+          python3 - "$STUDYOS_SOURCE" "$SITE_DIR" <<'PY'
+          import pathlib, shutil, sys
+
+          source = pathlib.Path(sys.argv[1]).resolve()
+          target = pathlib.Path(sys.argv[2]).resolve()
+
+          shutil.copytree(
+              source,
+              target,
+              dirs_exist_ok=True,
+              ignore=shutil.ignore_patterns(
+                  ".git",
+                  ".github",
+                  "StudyOS_Master_Update_2026-12-31_GitHub.zip",
+              ),
+          )
+
+          if not (target / "index.html").is_file():
+              raise SystemExit("ERROR: index.html is not at Pages root.")
+          if not (target / ".nojekyll").is_file():
+              raise SystemExit("ERROR: .nojekyll is missing.")
+
+          for path in target.rglob("*"):
+              if path.is_symlink():
+                  raise SystemExit(f"ERROR: Symbolic link not supported: {path}")
+
+          count = sum(path.is_file() for path in target.rglob("*"))
+          print("PASS: GitHub Pages root verified.")
+          print(f"Files copied: {count}")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/studyos-pages
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
